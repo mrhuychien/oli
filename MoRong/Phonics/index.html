@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sổ tay Phonics</title>
+<meta name="claude:search" content="Sổ tay Phonics cho học sinh tiểu học, phần mở rộng tiếng Anh theo lối ghép âm: âm đầu của các chữ cái, nguyên âm ngắn a e i o u, hai chữ một âm sh ch th ng ck wh ph, chữ e kì diệu, đôi nguyên âm ai ay ee ea oa ow igh, các âm oo ar or er ir ur ou oi oy và từ hay gặp. 231 từ có hình và tiếng đọc, 109 câu, đề nghe chọn từ, điền chữ, tìm từ cùng âm, tìm vần, ghép âm. 43 bài.">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="sotay.css">
+<style>:root{--acc:#C2410C;--acc-d:#9a3412;--acc-l:#ffedd5}</style>
+</head><body>
+<div class="st" id="app">
+ <header class="st-top">
+  <button class="st-ic" id="st-back" type="button" aria-label="Quay lại" hidden>⬅</button>
+  <div class="st-title"><b>Sổ tay Phonics</b><small id="st-sub"></small></div>
+  <div class="st-sao" id="st-sao" title="Tổng số sao đã đạt">⭐ 0</div>
+  <button class="st-ic" id="st-read" type="button" aria-label="Bật hoặc tắt đọc to">🗣️</button>
+ </header>
+ <main id="st-main"></main>
+</div>
+<a id="bk-hub" href="https://claude.ai/artifact/NpwRFHFfZCFeqbdGgKfFqc#mo-rong" target="_top" title="Về Đảo Mở rộng trong Tủ sổ tay">🗂️ Tủ sổ tay</a>
+<script src="tts.js"></script>
+<script src="sotay-ph.js"></script>
+<script src="data.js"></script>
+<script src="sotay.js"></script>
+<script id="bk-sametab">(function(){
+function go(e){var a=e.currentTarget,u=a.href;if(window.top===window)return;e.preventDefault();var gone=false;
+addEventListener('pagehide',function(){gone=true},{once:true});
+try{window.top.location.href=u}catch(err){}
+setTimeout(function(){if(!gone&&document.visibilityState==='visible')window.open(u,'_blank','noopener')},900)}
+function bind(){document.querySelectorAll('a[href^="https://claude.ai/"]').forEach(function(a){if(a.dataset.st)return;a.dataset.st=1;a.target='_top';a.removeAttribute('rel');a.addEventListener('click',go)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+})();</script>
+</body></html>

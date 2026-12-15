@@ -1,0 +1,153 @@
+/* Oli – kiểu dáng của hệ thống nhiệm vụ và thúc đẩy, dùng chung cho Tủ sổ tay, sổ tay, trò chơi và trang Hồ sơ của bản gộp.
+   Mọi lớp đều bắt đầu bằng «oli-» để không đụng kiểu dáng sẵn có của từng trang. */
+body{--o-ink:#24303F;--o-mo:#5C6878;--o-vien:#D4E4F1;--o-nen:#F2F8FD;--o-xp:#F5A623;--o-lua:#FF7A1A;--o-go:#198557;--o-go-d:#15784E;
+  --o-display:var(--display,'Baloo 2','Nunito',system-ui,sans-serif);--o-body:var(--body,'Nunito',system-ui,sans-serif)}
+/* thanh tiến độ */
+.oli-thanh{display:block;height:12px;border-radius:99px;background:#E4EEF6;overflow:hidden;min-width:60px}
+.oli-thanh i{display:block;height:100%;border-radius:99px;background:var(--o-xp);transition:width .5s ease-out}
+.oli-thanh.oli-to{height:16px}
+p.oli-ghi{margin:6px 0 0;font:700 13.5px/1.35 var(--o-body);color:var(--o-mo)}
+.oli-cach{margin-top:10px!important}
+/* nút */
+.oli-nut{font:800 16px/1 var(--o-display);color:var(--o-ink);background:#fff;border:2px solid var(--o-vien);border-bottom-width:4px;border-radius:13px;padding:8px 14px 6px;cursor:pointer;white-space:nowrap}
+.oli-nut:active{transform:translateY(2px);border-bottom-width:2px}
+.oli-nut.oli-chinh{background:var(--o-go);border-color:var(--o-go-d);color:#fff}
+.oli-nut[aria-disabled=true]{opacity:.6}
+.oli-nut[aria-pressed=true]{background:#FFF6D6;border-color:#E3B341}
+.oli-x{width:38px;height:38px;border-radius:50%;border:0;background:#EEF4F9;color:var(--o-ink);font:800 22px/1 var(--o-display);cursor:pointer;flex:none;padding:0}
+.oli-dlg :focus-visible,.oli-noi :focus-visible,.oli-o4 :focus-visible,.oli-hangnut :focus-visible,.oli-c:focus-visible{outline:3px solid #24303F;outline-offset:2px}
+/* hộp thoại */
+.oli-dlg{border:0;padding:0;border-radius:24px;width:min(94vw,560px);max-width:none;max-height:92vh;max-height:min(92dvh,760px);background:#fff;color:var(--o-ink);font:700 16px/1.4 var(--o-body);box-shadow:0 24px 70px rgba(10,40,70,.45);overflow:hidden}
+.oli-dlg::backdrop{background:rgba(12,42,72,.55)}
+.oli-dlg[open]{display:flex}
+#oli-mung{width:min(92vw,400px)}
+.oli-hop{display:flex;flex-direction:column;min-height:0;width:100%}
+.oli-dau{display:flex;align-items:center;gap:10px;padding:10px 12px 8px 14px;background:linear-gradient(#E8F6E9,#fff)}
+.oli-dau img{width:46px;height:46px;object-fit:contain}
+.oli-dau h2{font:800 26px/1 var(--o-display);margin:0;flex:1;color:#17603F;background:none;-webkit-text-fill-color:currentColor}
+.oli-so{font:800 16px/1 var(--o-display);background:#fff;border-radius:99px;padding:6px 12px;box-shadow:0 2px 0 var(--o-vien);white-space:nowrap}
+.oli-tabs{display:flex;gap:4px;padding:0 10px;border-bottom:2px solid var(--o-vien)}
+.oli-tabs button{flex:1;border:0;background:none;font:800 15.5px/1 var(--o-display);color:var(--o-mo);padding:10px 4px 9px;border-bottom:4px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap}
+.oli-tabs button[aria-selected=true]{color:var(--o-go-d);border-bottom-color:var(--o-go)}
+.oli-nd{padding:12px 14px 16px;overflow:auto;display:grid;gap:10px;align-content:start;overscroll-behavior:contain}
+.oli-khoi{border:2px solid var(--o-vien);border-radius:16px;padding:10px 12px 12px;background:#fff}
+.oli-khoi h3{font:800 18px/1.15 var(--o-display);margin:0 0 8px;color:var(--o-ink)}
+.oli-khoi h3 small{font:700 13.5px/1 var(--o-body);color:var(--o-mo)}
+.oli-chao{background:#EFF9F0;border-color:#BFE3C5}
+.oli-chao p{margin:0;font:700 15px/1.35 var(--o-body)}
+.oli-chao ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:3px;font:700 14.5px/1.3 var(--o-body)}
+.oli-muc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.oli-muc button{border:2px solid var(--o-vien);border-bottom-width:4px;border-radius:12px;background:var(--o-nen);padding:7px 2px 5px;cursor:pointer;color:var(--o-ink)}
+.oli-muc button b{display:block;font:800 15.5px/1.1 var(--o-display)}
+.oli-muc button small{display:block;font:700 11.5px/1.2 var(--o-body);color:var(--o-mo)}
+.oli-muc button[aria-pressed=true]{background:#FFF6D6;border-color:#E3B341}
+/* lịch chuỗi: trang vở ô li */
+.oli-lich{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;max-width:330px;margin:2px auto 0;text-align:center}
+.oli-lich span{font:700 12px/1.3 var(--o-body);color:var(--o-mo)}
+.oli-lich i{aspect-ratio:1;border-radius:8px;border:2px solid var(--o-vien);background:#fff;display:grid;place-items:center;font:800 15px/1 var(--o-display);font-style:normal;color:#fff}
+.oli-lich i.oli-hoc{background:var(--o-lua);border-color:#D95F00}
+.oli-lich i.oli-giu{background:#DCEEFF;border-color:#8CC3F5;font-size:13px}
+.oli-lich i.oli-mai{border-style:dashed;background:transparent}
+.oli-lich i.oli-nay{box-shadow:0 0 0 3px #24303F}
+/* nhiệm vụ */
+.oli-nvs{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.oli-nvs li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--o-nen);border:2px solid var(--o-vien);border-radius:13px;padding:7px 10px;text-align:left;margin:0}
+.oli-nvs .oli-e{font-size:22px;line-height:1}
+.oli-nvs .oli-t b{display:block;font:800 15px/1.2 var(--o-display);margin-bottom:4px;color:var(--o-ink)}
+.oli-nvs .oli-s{font:800 14px/1 var(--o-display);color:var(--o-mo);font-variant-numeric:tabular-nums}
+.oli-nvs li.oli-xong{background:#E8F6EE;border-color:#A9DDC0}
+.oli-nvs li.oli-xong .oli-s{color:var(--o-go-d);font-size:18px}
+.oli-nvs li.oli-xong .oli-thanh i{background:var(--o-go)}
+/* huy hiệu */
+.oli-hh{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.oli-h1{border:2px solid #F0D488;background:#FFFBEA;border-radius:16px;padding:10px 10px 9px;text-align:center;display:grid;gap:3px}
+.oli-h1 .oli-e{font-size:34px;line-height:1.1}
+.oli-h1 b{font:800 16px/1.15 var(--o-display)}
+.oli-h1 small{font:700 12px/1.25 var(--o-body);color:var(--o-mo)}
+.oli-h1.oli-chua{border-color:var(--o-vien);background:var(--o-nen)}
+.oli-h1.oli-chua .oli-e{filter:grayscale(1);opacity:.55}
+/* cửa hàng */
+p.oli-vi{margin:0;font:800 17px/1.2 var(--o-display);text-align:center}
+.oli-hang{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}
+.oli-mon{border:2px solid var(--o-vien);border-radius:14px;background:var(--o-nen);padding:9px 8px;text-align:center;display:grid;gap:5px;justify-items:center;align-content:start}
+.oli-mon .oli-e{font-size:34px;line-height:1.1}
+.oli-mon .oli-e.oli-mau{width:46px;height:46px;border-radius:50%;background:#E0663A;display:grid;place-items:center;font-size:25px;margin:8px 0 9px;border:3px solid #fff}
+.oli-mon b{font:800 15px/1.15 var(--o-display)}
+.oli-mon small{font:700 12px/1.25 var(--o-body);color:var(--o-mo)}
+.oli-mon.oli-co{background:#E8F6EE;border-color:#A9DDC0}
+.oli-mon .oli-da{font:800 14px/1 var(--o-display);color:var(--o-go-d);padding:8px 0 6px}
+/* xếp hạng */
+.oli-bxh{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.oli-bxh li{display:grid;grid-template-columns:30px auto 1fr auto;gap:10px;align-items:center;border:2px solid var(--o-vien);border-radius:14px;padding:6px 12px 6px 8px;background:var(--o-nen);margin:0}
+.oli-bxh li.oli-toi{background:#FFF6D6;border-color:#E3B341}
+.oli-bxh .oli-thu{font:800 19px/1 var(--o-display);text-align:center}
+.oli-bxh b{font:800 17px/1.1 var(--o-display);overflow-wrap:anywhere}
+.oli-bxh .oli-diem{font:800 16px/1 var(--o-display);font-variant-numeric:tabular-nums;color:#8A5200}
+.oli-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;border:3px solid #fff;box-shadow:0 2px 0 rgba(22,50,79,.18);flex:none}
+/* khung mua ở cửa hàng: dùng cho mọi hình tròn con vật */
+.oli-k-vang{box-shadow:0 0 0 3px #F5B70F,0 0 0 5px #C98A00!important}
+.oli-k-sao{box-shadow:0 0 0 3px #FFE27A,0 0 10px 5px rgba(255,214,64,.9)!important}
+.oli-k-cauvong{box-shadow:0 0 0 2px #E5484D,0 0 0 4px #F5A623,0 0 0 6px #2FB36B,0 0 0 8px #2F9BF0!important}
+.oli-k-lua{box-shadow:0 0 0 3px #FF7A1A,0 0 12px 6px rgba(255,90,0,.75)!important}
+/* sổ tay và trò chơi: dải thưởng ở màn kết quả (một dải trên hàng nút, một dải nhiệm vụ dưới hàng nút) */
+.oli-thuong{margin:2px 0 14px;display:grid;gap:9px;text-align:left}
+.oli-thuong.oli-sau{margin:16px 0 0}
+.oli-vien{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.oli-vien span{font:800 17px/1 var(--o-display);border-radius:99px;padding:8px 13px 6px;background:#FFF3D6;color:#8A5200;white-space:nowrap}
+.oli-vien .oli-lua{background:#EEF2F6;color:#5C6878}
+.oli-vien .oli-lua.oli-moi{background:#FFE5D0;color:#B34700;animation:oli-nay .6s ease-out .3s both}
+.oli-vien .oli-ngoc{background:#DCEEFF;color:#15589A}
+.oli-mt{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;font:700 13.5px/1.2 var(--o-body);color:var(--o-mo)}
+.oli-mt b{font:800 14px/1 var(--o-display);color:var(--o-ink);font-variant-numeric:tabular-nums}
+.oli-thuong p.oli-tde{margin:0;font:800 15.5px/1.2 var(--o-display);color:var(--o-ink);text-align:left}
+.oli-thuong p.oli-ghi{margin:0;text-align:center;font:700 13.5px/1.35 var(--o-body);color:var(--o-mo)}
+.oli-thuong .oli-nvs li{padding:5px 10px}
+@keyframes oli-nay{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* hộp chúc mừng */
+.oli-mung{padding:16px 16px 18px;display:grid;gap:9px;justify-items:stretch;text-align:left;overflow:auto}
+.oli-mung img{width:108px;height:auto;justify-self:center}
+.oli-mung p.oli-ten{margin:0;text-align:center;font:800 23px/1.1 var(--o-display);color:#17603F}
+.oli-the{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:center;border:2px solid #F0D488;background:#FFFBEA;border-radius:16px;padding:9px 12px}
+.oli-the .oli-e{font-size:32px;line-height:1}
+.oli-the b{display:block;font:800 18px/1.15 var(--o-display);color:var(--o-ink)}
+.oli-the small{display:block;font:700 13.5px/1.3 var(--o-body);color:var(--o-mo)}
+.oli-mung .oli-lich{max-width:260px}
+.oli-mung .oli-nut{justify-self:center;font-size:19px;padding:11px 30px 9px;margin-top:4px}
+/* lời báo nhanh */
+#oli-toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:90;background:#24303F;color:#fff;font:800 16px/1.25 var(--o-display);
+  padding:10px 18px 8px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s,opacity .25s;width:max-content;max-width:92vw;text-align:center}
+#oli-toast.oli-hien{transform:translate(-50%,0);opacity:1}
+/* Tủ sổ tay: thanh chỉ số */
+body.oli-on #nut-sao,body.oli-on #nut-cap,body.oli-on #nut-nv,body.oli-on #nut-tt{display:none!important}   /* sao, cấp, nhiệm vụ, thành tích cũ của tủ: Oli thay */
+body.oli-on #xoa-1,body.oli-on #xoa-2,body.oli-on #dlg-cd .fine{display:none!important}                        /* nút xoá số liệu cũ đó cũng không còn ý nghĩa */
+#oli-thanh{display:contents}
+.oli-c{cursor:pointer}
+.oli-c .oli-e{font-size:17px;line-height:1}
+.oli-c.oli-nguoi .oli-e{filter:grayscale(1);opacity:.6}
+.oli-c.oli-cmt svg{width:22px;height:22px}
+.oli-c .oli-dot{min-width:20px;height:20px;border-radius:10px;background:#D93036;color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
+.oli-c.oli-cmt .oli-dot{display:none}
+body.oli-on a.who{min-width:48px}
+/* Tủ sổ tay: lời nhắc của Oli, một dải ngay dưới thanh trên cùng; bản đồ thu lại đúng bằng chiều cao dải (theo công thức sẵn có của tủ) */
+.oli-noi{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;width:min(760px,calc(100% - 24px));margin:8px auto 0;background:#fff;color:var(--o-ink);
+  border-radius:18px;padding:6px 8px 6px 10px;box-shadow:0 3px 0 rgba(22,50,79,.16);font:700 15px/1.3 var(--o-body)}
+.oli-noi[hidden]{display:none}
+.oli-noi img{width:46px;height:46px;object-fit:contain}
+.oli-n b{float:left;margin-right:6px;font:800 15px/1.3 var(--o-display);color:#17603F}
+.oli-n p{margin:0}
+.oli-di{display:grid;justify-items:center;text-decoration:none;background:var(--o-go);color:#fff;font:800 16px/1 var(--o-display);border-radius:13px;padding:8px 12px 6px;box-shadow:0 3px 0 var(--o-go-d);white-space:nowrap;max-width:190px}
+.oli-di small{font:700 11.5px/1.2 var(--o-body);opacity:.95;margin-top:3px;max-width:166px;overflow:hidden;text-overflow:ellipsis}
+.oli-di:active{transform:translateY(2px);box-shadow:0 1px 0 var(--o-go-d)}
+.oli-noi .oli-x{width:30px;height:30px;font-size:18px}
+body.oli-coloi #ban-do{--mh:min(calc(100dvh - var(--bar) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px - var(--oli-noi,0px)),calc(100vw / 1.7768))}
+@media (max-aspect-ratio:1/1){body.oli-coloi #ban-do{--mh:min(calc(100dvh - var(--bar) - 120px - var(--oli-noi,0px)),155vw)}}
+/* trang Hồ sơ */
+.oli-o4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.oli-o4 button{background:var(--o-nen);border:2px solid var(--o-vien);border-bottom-width:4px;border-radius:16px;padding:9px 4px 7px;text-align:center;cursor:pointer;color:var(--o-ink)}
+.oli-o4 button b{display:block;font:800 clamp(19px,5vw,26px)/1 var(--o-display);font-variant-numeric:tabular-nums}
+.oli-o4 button span{display:block;font:700 12.5px/1.2 var(--o-body);color:var(--o-mo);margin-top:3px}
+.oli-hangnut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media (max-width:620px){.oli-o4{grid-template-columns:repeat(2,minmax(0,1fr))}.oli-muc{grid-template-columns:repeat(2,1fr)}.oli-tabs button{font-size:14px}}
+@media (max-width:420px){.chip.oli-cnv{display:none}.oli-c.oli-cmt .oli-dot{display:grid}}   /* màn rất hẹp: gộp nút nhiệm vụ vào nút mục tiêu để còn chỗ cho tên bé */
+@media (max-width:560px){.oli-c .oli-txt,.chip.oli-cxh{display:none}.oli-noi{gap:8px;font-size:14px}.oli-noi img{width:40px;height:40px}.oli-n b{font-size:14px}.oli-di{font-size:15px;padding:8px 10px 6px}.oli-di small{max-width:104px}}
+@media (prefers-reduced-motion:reduce){.oli-thanh i,#oli-toast{transition:none}.oli-vien .oli-lua.oli-moi{animation:none}}

@@ -1,0 +1,191 @@
+/* Sổ tay Tiền bạc cho trẻ (mở rộng, lớp 1 – 5) – nội dung tự biên soạn: làm quen với tiền, cần và muốn, tiền từ đâu ra,
+   tiết kiệm, mua sắm thông minh, tiền trong thế giới lớn. Gợi ý từ chương trình hiểu biết tài chính ở Anh và Mỹ.
+   Các phép tính với tiền do gen-mr-tien.js sinh mới mỗi lần. */
+(function(){
+const P1='Phần 1 · Tiền là gì',P2='Phần 2 · Lựa chọn',P3='Phần 3 · Kiếm tiền',P4='Phần 4 · Tiết kiệm',P5='Phần 5 · Mua sắm',P6='Phần 6 · Lớn hơn một chút',L1='Từ lớp 1',L2='Từ lớp 2',L3='Từ lớp 3',L4='Từ lớp 4',L5='Từ lớp 5';
+SOTAY_MR({grade:0,key:'sotay-tien',title:'Sổ tay Tiền bạc cho trẻ',sub:'Mở rộng · lớp 1 đến lớp 5',read:false,nq:6,loi:'Tiền từ đâu ra, tiêu thế nào cho khéo, để dành ra sao? Học cách đếm tiền, chọn thứ cần mua, tiết kiệm có mục tiêu và tránh bị lừa.',cd:[
+['Làm quen với tiền','t3w08',P1,[
+ [1,'Tiền dùng để làm gì?',[
+  ['Tiền để trao đổi','<p>Ngày xưa người ta <b>đổi hàng lấy hàng</b>: đổi gạo lấy cá, đổi vải lấy muối. Rất bất tiện!</p><p><b>Tiền</b> ra đời để việc mua bán dễ hơn: ai cũng nhận tiền và dùng tiền để mua thứ mình cần.</p>','💰'],
+  ['Tiền do lao động mà có','<p>Tiền <b>không tự nhiên có</b>. Bố mẹ phải <b>làm việc</b> mới có tiền mua thức ăn, quần áo, sách vở cho em.</p><p>Tiền của Việt Nam có đơn vị là <b>đồng</b>.</p>','👷']],
+  [['Tiền dùng để làm gì?','Để mua hàng hoá và trả công','Để làm đồ chơi','Để dán lên tường'],
+   ['Ngày xưa khi chưa có tiền, người ta mua bán bằng cách nào?','Đổi hàng lấy hàng','Không mua bán gì','Dùng thẻ ngân hàng'],
+   ['Đơn vị tiền của Việt Nam là gì?','Đồng','Đô la','Yên'],
+   ['+','Bố mẹ phải làm việc mới có tiền.'],
+   ['-','Tiền tự mọc ra trong ví của bố mẹ.','Tiền có được nhờ lao động. Ví chỉ là chỗ để tiền.'],
+   ['Vì sao tiền tiện hơn đổi hàng lấy hàng?','Vì ai cũng nhận tiền, không cần tìm đúng người có thứ mình cần','Vì tiền nặng hơn','Vì tiền ăn được'],
+   ['Ai phát hành tiền của nước ta?','Ngân hàng Nhà nước Việt Nam','Mỗi gia đình tự in','Các cửa hàng']],null,[],null,L1],
+ [2,'Các tờ tiền Việt Nam',[
+  ['Mệnh giá','<p>Số ghi trên tờ tiền gọi là <b>mệnh giá</b>. Tiền giấy đang dùng có các mệnh giá: <b>1 000, 2 000, 5 000, 10 000, 20 000, 50 000, 100 000, 200 000 và 500 000 đồng</b>.</p>',['totien',[[1000,5000,10000,50000,100000,500000]]]],
+  ['Nhìn số, đừng nhìn số tờ','<p><b>Nhiều tờ chưa chắc là nhiều tiền.</b> Một tờ 10 000 đồng có giá trị bằng <b>năm tờ</b> 2 000 đồng.</p><p>Muốn biết có bao nhiêu tiền, em phải <b>đọc mệnh giá</b> rồi cộng lại.</p>',['totien',[[10000,2000,2000,2000,2000,2000]]]]],
+  [['Số ghi trên tờ tiền gọi là gì?','Mệnh giá','Số nhà','Số thứ tự'],
+   ['Ba tờ 1 000 đồng và một tờ 5 000 đồng, bên nào nhiều tiền hơn?','Một tờ 5 000 đồng','Ba tờ 1 000 đồng','Bằng nhau'],
+   ['-','Ai cầm nhiều tờ tiền hơn thì chắc chắn có nhiều tiền hơn.','Phải xem mệnh giá: một tờ 50 000 đồng nhiều hơn mười tờ 2 000 đồng.']],null,[['dem_tien',{de:1}],['doi_tien',{de:1}]],null,L1],
+ [3,'Đếm tiền',[
+  ['Gom tờ cùng loại','<p>Xếp các tờ <b>cùng mệnh giá</b> thành một nhóm. Đếm <b>nhóm lớn trước</b>, nhóm nhỏ sau, rồi cộng lại.</p><p>2 tờ 10 000 và 3 tờ 2 000: 20 000 + 6 000 = <b>26 000 đồng</b>.</p>',['totien',[[10000,10000,2000,2000,2000]]]],
+  ['Đổi tiền','<p>Một tờ lớn đổi được nhiều tờ nhỏ <b>cùng tổng giá trị</b>: 1 tờ 50 000 đồng = 5 tờ 10 000 đồng.</p><p>Đếm lại sau khi đổi là thói quen tốt.</p>','🔄']],
+  [['Khi đếm tiền, nên đếm nhóm nào trước?','Nhóm tờ mệnh giá lớn','Nhóm tờ nhàu nhất','Nhóm nào cũng được, không cần cộng']],null,[['dem_tien',{}],['dem_tien',{lon:1}],['doi_tien',{}]],null,L2],
+ [4,'Trả tiền và nhận tiền thừa',[
+  ['Đưa nhiều hơn giá thì được trả lại','<p>Món đồ giá 7 000 đồng, em đưa tờ 10 000 đồng. Cô bán hàng <b>trả lại</b> em 10 000 − 7 000 = <b>3 000 đồng</b>.</p><p><b>Tiền trả lại = tiền đưa − giá hàng.</b></p>','🧾'],
+  ['Luôn đếm lại tiền thừa','<p>Nhận tiền thừa, em <b>đếm lại ngay tại quầy</b>. Thiếu thì lễ phép nói với cô chú bán hàng; thừa thì <b>trả lại</b>, vì đó không phải tiền của mình.</p>','🤲']],
+  [['Tiền trả lại được tính thế nào?','Tiền đưa trừ giá hàng','Tiền đưa cộng giá hàng','Giá hàng nhân đôi'],
+   ['Cô bán hàng trả thừa cho em 5 000 đồng. Em làm gì?','Trả lại cô số tiền thừa','Im lặng cầm về','Mua thêm kẹo'],
+   ['+','Nên đếm lại tiền thừa ngay tại quầy.']],null,[['tien_thua',{}]],null,L2],
+ [5,'Ôn tập: làm quen với tiền',[],[],[1,4],[]]]],
+['Cần và muốn','t3w05',P2,[
+ [6,'Thứ cần và thứ muốn',[
+  ['Thứ cần','<p><b>Thứ cần</b> là thứ phải có để sống khoẻ và học tập: <b>thức ăn, nước uống, quần áo, nhà ở, thuốc khi ốm, sách vở</b>.</p>','🍚'],
+  ['Thứ muốn','<p><b>Thứ muốn</b> là thứ có thì vui, không có vẫn sống tốt: <b>đồ chơi mới, bánh kẹo, trò chơi điện tử</b>.</p><p>Muốn không có gì sai. Nhưng tiền phải lo <b>thứ cần trước</b>, còn dư mới đến thứ muốn.</p>','🧸']],
+  [['Thứ nào là thứ cần?','Bữa cơm hằng ngày','Con rô bốt đồ chơi','Gói bim bim'],
+   ['Thứ nào là thứ muốn?','Bộ thẻ trò chơi mới','Nước uống','Áo ấm mùa đông'],
+   ['Sách giáo khoa là thứ cần hay thứ muốn?','Thứ cần','Thứ muốn','Không phải cả hai'],
+   ['+','Tiền nên lo cho thứ cần trước, thứ muốn sau.'],
+   ['-','Muốn có đồ chơi là điều xấu.','Muốn không có gì sai. Chỉ là thứ cần phải được lo trước.'],
+   ['Em đã có ba cái bút dùng tốt, lại thấy cái bút thứ tư rất đẹp. Cái bút đó là gì?','Thứ muốn','Thứ cần','Thứ bắt buộc phải mua'],
+   ['Thuốc khi bị ốm là thứ cần hay thứ muốn?','Thứ cần','Thứ muốn','Thứ để chơi']],null,[],null,L1],
+ [7,'Tiền có hạn, phải lựa chọn',[
+  ['Chọn cái này thì thôi cái kia','<p>Em có 20 000 đồng. Mua quyển truyện 20 000 đồng thì <b>không còn tiền</b> mua hộp bút màu nữa.</p><p>Mỗi lần mua là một lần <b>lựa chọn</b>: được cái này thì phải bỏ cái kia.</p>','⚖️'],
+  ['Cộng thử trước khi mua','<p>Trước khi ra quầy, em <b>cộng giá các món</b> rồi so với số tiền mình có.</p><p>Không đủ thì bớt một món, hoặc để dành thêm.</p>','🧮']],
+  [['Em chỉ đủ tiền mua một trong hai món. Em phải làm gì?','Lựa chọn món mình cần hơn','Lấy cả hai rồi chạy','Khóc đòi mẹ mua'],
+   ['+','Tiền đã tiêu vào việc này thì không dùng được cho việc khác nữa.'],
+   ['-','Tiền của bố mẹ thì tiêu bao nhiêu cũng không hết.','Tiền của ai cũng có hạn, kể cả của bố mẹ.']],null,[['du_tien',{}],['du_tien',{con:1}]],null,L2],
+ [8,'Nghĩ trước khi mua',[
+  ['Ba câu hỏi','<p>1. Mình <b>có cần</b> thứ này không?</p><p>2. Mình <b>có đủ tiền</b> không?</p><p>3. Ở nhà <b>đã có thứ giống thế</b> chưa?</p>','🤔'],
+  ['Chờ một ngày','<p>Thấy thích quá, hãy <b>chờ đến hôm sau</b>. Nếu hôm sau vẫn thấy cần thì mua cũng chưa muộn.</p><p>Rất nhiều thứ, sang hôm sau em sẽ hết muốn.</p>','⏳']],
+  [['Trước khi mua, câu nào nên tự hỏi?','Mình có cần thứ này không?','Bạn mình có không?','Cái hộp có to không?'],
+   ['Thấy món đồ rất thích nhưng chưa chắc cần. Cách làm khôn ngoan là gì?','Chờ đến hôm sau rồi quyết định','Mua ngay kẻo hết','Vay tiền bạn để mua'],
+   ['+','Nếu ở nhà đã có thứ giống thế còn dùng tốt thì chưa cần mua thêm.'],
+   ['-','Bạn có gì thì mình cũng phải mua bằng được thứ đó.','Mỗi người, mỗi nhà có nhu cầu khác nhau. Mua vì bạn có là mua không cần thiết.'],
+   ['Vì sao nên chờ một ngày trước khi mua thứ mình thích?','Vì có thể hôm sau mình hết muốn','Vì cửa hàng đóng cửa','Vì ngày mai hàng sẽ miễn phí'],
+   ['Em có 10 000 đồng, món đồ giá 15 000 đồng. Em nên làm gì?','Để dành thêm cho đủ rồi mới mua','Lấy luôn, trả sau','Đòi cô bán hàng giảm giá bằng được']],null,[],null,L3],
+ [9,'Ôn tập: cần và muốn',[],[],[6,8],[]]]],
+['Tiền từ đâu ra?','t5w08',P3,[
+ [10,'Bố mẹ đi làm để có tiền',[
+  ['Làm việc và thu nhập','<p>Người lớn <b>làm việc</b> và được trả tiền: cô giáo dạy học, bác nông dân trồng lúa, chú công nhân làm bánh, cô chủ quán bán hàng.</p><p>Tiền nhận được gọi là <b>thu nhập</b>.</p>','💼'],
+  ['Nghề nào cũng đáng quý','<p>Mỗi nghề làm ra một thứ có ích cho người khác. Bữa cơm của em có công của rất nhiều người.</p><p>Hiểu tiền do <b>mồ hôi công sức</b> mà có, em sẽ biết <b>quý trọng</b> và không lãng phí.</p>','🌾']],
+  [['Tiền người lớn nhận được nhờ làm việc gọi là gì?','Thu nhập','Tiền thừa','Quà tặng'],
+   ['Vì sao không nên lãng phí?','Vì tiền do công sức lao động mới có','Vì tiền rất nhẹ','Vì cửa hàng không thích'],
+   ['+','Bác nông dân có thu nhập nhờ trồng và bán nông sản.'],
+   ['-','Chỉ những nghề ngồi văn phòng mới đáng quý.','Nghề nào làm ra thứ có ích cho người khác cũng đáng quý.'],
+   ['Bố mẹ dùng thu nhập để làm gì trước tiên?','Lo ăn, ở, học hành cho cả nhà','Mua đồ chơi','Cất hết đi không tiêu'],
+   ['Việc nào thể hiện em quý trọng công sức của bố mẹ?','Giữ gìn đồ dùng, không đòi mua bừa','Làm hỏng đồ rồi đòi mua mới','Bỏ thừa thức ăn']],null,[],null,L1],
+ [11,'Tiền của em',[
+  ['Em cũng có tiền','<p>Em có thể có <b>tiền mừng tuổi</b>, <b>tiền tiêu vặt</b> bố mẹ cho, hoặc tiền thưởng. Đó là <b>tiền thật</b>, cần giữ cẩn thận.</p>','🧧'],
+  ['Giữ và dùng thế nào?','<p>Để tiền ở <b>một chỗ cố định</b>: ví nhỏ hoặc lợn đất. <b>Ghi lại</b> mình có bao nhiêu, đã tiêu gì.</p><p>Số tiền lớn thì <b>bàn với bố mẹ</b> trước khi tiêu.</p>','👛']],
+  [['Tiền mừng tuổi của em nên để ở đâu?','Ở một chỗ cố định như ví nhỏ hoặc lợn đất','Kẹp bừa trong vở','Để trên bàn ngoài sân'],
+   ['Muốn tiêu một khoản tiền lớn, em nên làm gì?','Bàn với bố mẹ trước','Tiêu ngay không nói với ai','Cho bạn mượn hết'],
+   ['+','Ghi lại số tiền mình có và đã tiêu giúp em không bị quên.'],
+   ['-','Tiền mừng tuổi không phải là tiền thật.','Tiền mừng tuổi là tiền thật, mua được hàng thật và cần giữ gìn.'],
+   ['Mang nhiều tiền đến lớp có nên không?','Không, chỉ mang vừa đủ khi cần','Có, mang hết để khoe','Có, để cho bạn giữ hộ'],
+   ['Tiền tiêu vặt là gì?','Khoản tiền nhỏ bố mẹ cho để em tập tự chi tiêu','Tiền nhặt được','Tiền của cô giáo']],null,[],null,L2],
+ [12,'Tự làm ra tiền: vốn và lãi',[
+  ['Gian hàng nhỏ của em','<p>Ở hội chợ của trường, em có thể bán <b>đồ tự làm</b>: thiệp, vòng tay, nước chanh. Tiền mua nguyên liệu gọi là <b>vốn</b>.</p>','🍋'],
+  ['Lãi = tiền bán được − vốn','<p>Mua nguyên liệu hết 30 000 đồng, bán được 50 000 đồng. <b>Lãi</b> là 50 000 − 30 000 = <b>20 000 đồng</b>.</p><p>Bán được ít hơn vốn thì bị <b>lỗ</b>. Vì thế phải tính giá bán trước.</p>','📈']],
+  [['Tiền bỏ ra mua nguyên liệu gọi là gì?','Vốn','Lãi','Tiền thừa'],
+   ['Bán được ít tiền hơn số vốn bỏ ra thì gọi là gì?','Lỗ','Lãi','Hoà vốn'],
+   ['+','Lãi bằng tiền bán được trừ đi tiền vốn.']],null,[['loi_nhuan',{}]],null,L4],
+ [13,'Ôn tập: tiền từ đâu ra?',[],[],[10,12],[]]]],
+['Tiết kiệm','t3w01',P4,[
+ [14,'Vì sao nên tiết kiệm?',[
+  ['Để dành cho điều lớn hơn','<p>Mỗi lần giữ lại một ít, lâu dần em có <b>khoản tiền lớn</b> để mua thứ thật sự mong muốn: xe đạp, bộ sách hay.</p>','🐷'],
+  ['Để phòng khi cần','<p>Có lúc cần tiền bất ngờ: hỏng bút, mua quà sinh nhật bạn. Có khoản để dành, em <b>không phải lo</b>.</p><p>Tiết kiệm không phải là không tiêu, mà là <b>tiêu có kế hoạch</b>.</p>','☂️']],
+  [['Tiết kiệm nghĩa là gì?','Giữ lại một phần tiền để dùng sau','Không bao giờ tiêu tiền','Tiêu hết trong một ngày'],
+   ['Lợi ích của việc để dành là gì?','Có khoản tiền lớn hơn cho thứ mình thật sự muốn','Tiền sẽ biến mất','Không có lợi gì'],
+   ['+','Có khoản để dành giúp em không lo khi cần tiền bất ngờ.'],
+   ['-','Tiết kiệm là không bao giờ được tiêu tiền.','Tiết kiệm là tiêu có kế hoạch, giữ lại một phần cho sau này.'],
+   ['Mỗi ngày bớt một ít tiền tiêu vặt bỏ lợn. Sau vài tháng em có gì?','Một khoản tiền kha khá','Không có gì','Ít tiền hơn lúc đầu'],
+   ['Thứ gì cũng nên tiết kiệm, ngoài tiền ra?','Điện, nước, giấy vở','Nụ cười','Lời cảm ơn']],null,[],null,L1],
+ [15,'Ba chiếc lọ',[
+  ['Tiêu, tiết kiệm, chia sẻ','<p>Chia tiền của em vào ba lọ: lọ <b>chi tiêu</b> cho việc hằng ngày, lọ <b>tiết kiệm</b> cho mục tiêu lớn, lọ <b>chia sẻ</b> để giúp người khác hoặc mua quà.</p>','🍯'],
+  ['Chia ngay khi nhận tiền','<p>Nhận tiền là <b>chia luôn</b>, đừng chờ tiêu thừa mới để dành. Ví dụ 10 phần: 5 phần tiết kiệm, 4 phần chi tiêu, 1 phần chia sẻ.</p><p>Tỉ lệ thế nào, em bàn với bố mẹ.</p>','➗']],
+  [['Lọ tiết kiệm dùng để làm gì?','Để dành cho mục tiêu lớn','Mua quà vặt mỗi ngày','Cho bạn vay'],
+   ['Nên chia tiền vào các lọ khi nào?','Ngay khi nhận được tiền','Khi tiêu gần hết','Cuối năm'],
+   ['Lọ chia sẻ dùng để làm gì?','Giúp người khác hoặc mua quà tặng','Mua đồ chơi cho mình','Để trang trí']],null,[['ba_lo',{}]],null,L2],
+ [16,'Đặt mục tiêu tiết kiệm',[
+  ['Mục tiêu rõ ràng','<p>«Để dành tiền» thì dễ nản. <b>«Để dành 60 000 đồng mua bộ xếp hình»</b> thì rõ: biết cần bao nhiêu, biết khi nào xong.</p>','🎯'],
+  ['Tính số tuần','<p>Mỗi tuần để dành 10 000 đồng, cần 60 000 : 10 000 = <b>6 tuần</b>.</p><p>Vẽ một <b>thanh tiến độ</b> và tô thêm mỗi tuần, em sẽ thấy mình đang đến gần.</p>','📊']],
+  [['Mục tiêu tiết kiệm nào rõ ràng nhất?','Để dành 60 000 đồng mua bộ xếp hình','Để dành thật nhiều','Để dành cho vui'],
+   ['+','Biết mỗi tuần để dành bao nhiêu thì tính được bao lâu sẽ đủ tiền.']],null,[['tiet_kiem',{}]],null,L3],
+ [17,'Kiên nhẫn chờ đợi',[
+  ['Phần thưởng đến sau','<p>Tiêu ngay thì vui một lúc. Chờ thêm vài tuần, em có <b>thứ lớn hơn và vui lâu hơn</b>.</p><p>Biết chờ là một sức mạnh, người lớn cũng phải tập.</p>','🌱'],
+  ['Mẹo để không tiêu bốc đồng','<p>Không mang nhiều tiền khi đi chơi. Dán <b>ảnh mục tiêu</b> lên lợn đất. Khi muốn mua vặt, nhẩm xem món đó bằng <b>mấy ngày để dành</b>.</p>','🧲']],
+  [['Kiên nhẫn để dành giúp em điều gì?','Mua được thứ lớn hơn mà mình thật sự muốn','Mất hết tiền','Không được mua gì'],
+   ['Mẹo nào giúp em không tiêu bốc đồng?','Không mang nhiều tiền khi đi chơi','Mang hết tiền theo người','Vay thêm tiền của bạn'],
+   ['+','Dán ảnh thứ mình muốn mua lên lợn đất giúp em nhớ mục tiêu.'],
+   ['-','Thấy thích là phải mua ngay, chờ đợi là thiệt.','Chờ đợi giúp em chọn đúng thứ mình thật sự muốn và không tiếc tiền.'],
+   ['Đang để dành mua xe đạp, em thấy quầy kẹo. Em nên nghĩ gì?','Gói kẹo này bằng mấy ngày để dành của mình?','Mua hết kẹo đi','Xe đạp không quan trọng nữa'],
+   ['Người biết chờ đợi thường thế nào?','Đạt được mục tiêu lớn hơn','Không bao giờ vui','Luôn bị thiệt']],null,[],null,L3],
+ [18,'Ôn tập: tiết kiệm',[],[],[14,17],[]]]],
+['Mua sắm thông minh','t5w06',P5,[
+ [19,'Lập danh sách trước khi mua',[
+  ['Đi chợ có danh sách','<p>Viết <b>những thứ cần mua</b> và <b>ước tính giá</b> trước khi đi. Đến nơi, mua theo danh sách thì không quên và không mua thừa.</p>','📝'],
+  ['Đọc bảng giá','<p>Xem <b>bảng giá</b>, nhân số lượng rồi cộng lại để biết phải trả bao nhiêu.</p><p>2 cái bút 4 000 đồng và 1 quyển vở 8 000 đồng: 8 000 + 8 000 = <b>16 000 đồng</b>.</p>',['banggia',[[['Cái bút chì',4000],['Quyển vở',8000],['Cục tẩy',3000]]]]]],
+  [['Vì sao nên viết danh sách trước khi đi mua?','Để không quên và không mua thừa','Để đi cho lâu','Để tốn giấy'],
+   ['+','Nên ước tính tổng số tiền trước khi ra quầy trả tiền.']],null,[['gia_tong',{}]],null,L3],
+ [20,'So sánh giá',[
+  ['Giá của một cái','<p>Gói to chưa chắc rẻ hơn. Hãy tính <b>giá của một cái</b>: lấy giá cả gói chia cho số cái.</p><p>Gói 4 chiếc giá 20 000 đồng: mỗi chiếc 5 000 đồng. Gói 6 chiếc giá 24 000 đồng: mỗi chiếc 4 000 đồng. Gói 6 chiếc <b>rẻ hơn</b>.</p>','🔍'],
+  ['Rẻ mà không dùng hết thì vẫn phí','<p>Mua gói to rẻ hơn nhưng <b>ăn không hết, để hỏng</b> thì lại thành đắt.</p><p>So giá xong, hỏi thêm: mình có <b>dùng hết</b> không?</p>','🗑️']],
+  [['Muốn biết loại nào rẻ hơn, em tính gì?','Giá của một cái','Số chữ trên bao bì','Màu của hộp'],
+   ['-','Gói to hơn thì lúc nào cũng rẻ hơn.','Phải tính giá của một cái mới biết. Mua nhiều mà không dùng hết còn bị phí.']],null,[['don_gia',{}]],null,L4],
+ [21,'Khuyến mãi và quảng cáo',[
+  ['Giảm giá phần trăm','<p>«Giảm 10%» nghĩa là mỗi 100 đồng được bớt 10 đồng. Chiếc cặp 200 000 đồng giảm 10%: bớt 20 000 đồng, còn <b>180 000 đồng</b>.</p>','🏷️'],
+  ['Rẻ mấy cũng là tiêu tiền','<p>«Mua 2 tặng 1», «chỉ hôm nay» làm em muốn mua ngay. Nhưng thứ <b>không cần</b> thì giảm giá bao nhiêu cũng là <b>tốn tiền</b>.</p><p>Quảng cáo luôn nói điều hay. Em tự hỏi lại ba câu hỏi trước khi mua.</p>','📣']],
+  [['Món đồ em không cần đang giảm giá một nửa. Mua nó thì sao?','Vẫn là tốn tiền cho thứ không cần','Là tiết kiệm được một nửa','Là được lãi'],
+   ['Quảng cáo thường nói gì về sản phẩm?','Chỉ nói điều hay','Nói cả điều hay lẫn điều dở','Chỉ nói điều dở'],
+   ['-','Chữ «chỉ hôm nay» nghĩa là em phải mua ngay.','Đó là cách thúc người mua vội. Không cần thì không mua.']],null,[['giam_gia',{}]],null,L4],
+ [22,'Hoá đơn và hạn sử dụng',[
+  ['Xem hoá đơn','<p><b>Hoá đơn</b> ghi em đã mua gì, giá bao nhiêu, tổng cộng và tiền trả lại. Xem lại ngay để biết có <b>tính nhầm</b> không.</p><p>Giữ hoá đơn để <b>đổi trả</b> khi hàng bị lỗi.</p>','🧾'],
+  ['Xem hàng trước khi trả tiền','<p>Đọc <b>hạn sử dụng</b>: hết hạn thì không mua. Kiểm tra bao bì có <b>rách, móp, hở</b> không.</p><p>Đồ dùng thì thử xem có chạy, có viết được không.</p>','🔎']],
+  [['Hoá đơn dùng để làm gì?','Kiểm tra đã mua gì, giá bao nhiêu và để đổi trả','Để gói hàng','Để vẽ tranh'],
+   ['Hộp sữa đã hết hạn sử dụng. Em làm gì?','Không mua và báo cho cô chú bán hàng','Mua vì rẻ','Uống thử một ngụm'],
+   ['+','Giữ hoá đơn giúp em đổi trả khi hàng bị lỗi.'],
+   ['-','Trả tiền xong mới cần xem hàng có bị rách, móp không.','Phải xem hàng trước khi trả tiền để đổi ngay nếu có lỗi.'],
+   ['Trên hoá đơn có dòng nào?','Tổng số tiền phải trả','Tên con vật em thích','Điểm kiểm tra của em'],
+   ['Mua bút, em nên làm gì trước khi trả tiền?','Viết thử xem bút có ra mực không','Bẻ thử xem có gãy không','Không cần xem']],null,[],null,L3],
+ [23,'Ôn tập: mua sắm thông minh',[],[],[19,22],[]]]],
+['Tiền trong thế giới lớn','t5w10',P6,[
+ [24,'Ngân hàng và tiền lãi',[
+  ['Ngân hàng làm gì?','<p><b>Ngân hàng</b> giữ tiền giúp mọi người cho an toàn và cho người cần vốn vay.</p><p>Gửi tiền vào ngân hàng một thời gian, em được trả thêm một khoản gọi là <b>tiền lãi</b>.</p>','🏦'],
+  ['Tính tiền lãi một năm','<p>Lãi suất <b>5% một năm</b> nghĩa là gửi 100 đồng, sau một năm được thêm 5 đồng.</p><p>Gửi 10 triệu đồng: lãi 10 000 000 × 5 : 100 = <b>500 000 đồng</b>.</p>','💹']],
+  [['Tiền ngân hàng trả thêm cho người gửi tiền gọi là gì?','Tiền lãi','Tiền phạt','Tiền thừa'],
+   ['+','Gửi tiền ở ngân hàng an toàn hơn để nhiều tiền mặt trong nhà.']],null,[['lai',{}]],null,L5],
+ [25,'Vay thì phải trả',[
+  ['Vay là mượn tiền','<p>Mượn bạn 5 000 đồng thì phải <b>trả đủ, đúng hẹn</b>. Đó là giữ chữ tín: lần sau bạn mới tin em.</p><p>Tốt nhất là <b>không vay để mua thứ mình muốn</b>. Hãy để dành.</p>','🤝'],
+  ['Vay ngân hàng phải trả thêm lãi','<p>Người lớn vay ngân hàng để mua nhà, làm ăn. Khi trả, họ phải trả <b>cả tiền gốc và tiền lãi</b>, nên vay nhiều là gánh nặng.</p>','⚓']],
+  [['Mượn tiền của bạn thì phải làm gì?','Trả đủ và đúng hẹn','Quên đi','Trả một nửa'],
+   ['Vay ngân hàng, khi trả phải trả những gì?','Cả tiền gốc và tiền lãi','Chỉ tiền gốc','Không phải trả'],
+   ['+','Trả nợ đúng hẹn giúp người khác tin tưởng mình.'],
+   ['-','Vay tiền bạn để mua đồ chơi là cách hay.','Vay để mua thứ mình muốn rất dễ thành nợ. Nên để dành rồi mới mua.'],
+   ['Bạn hỏi vay em một khoản lớn. Em nên làm gì?','Nói với bố mẹ trước khi quyết định','Đưa ngay hết tiền','Lấy tiền của mẹ cho bạn'],
+   ['Vì sao vay nhiều lại là gánh nặng?','Vì phải trả lại cả gốc lẫn lãi','Vì tiền vay nặng hơn','Vì không được tiêu']],null,[],null,L4],
+ [26,'Tiền không nhìn thấy',[
+  ['Thẻ, ví điện tử, mã QR','<p>Quẹt thẻ hay quét mã QR, <b>tiền thật vẫn bị trừ</b> khỏi tài khoản của bố mẹ, dù em không thấy tờ tiền nào.</p>','📱'],
+  ['Mua trong trò chơi cũng là tiêu tiền thật','<p>Vật phẩm, kim cương, lượt chơi trong trò chơi được mua bằng <b>tiền thật</b>.</p><p><b>Không tự bấm mua</b>, không nhập mật khẩu hay dùng điện thoại của bố mẹ để thanh toán khi chưa được phép.</p>','🎮']],
+  [['Quét mã QR để trả tiền thì tiền lấy từ đâu?','Từ tài khoản của người trả','Không mất đồng nào','Từ cửa hàng'],
+   ['Trò chơi mời em mua «kim cương». Em làm gì?','Không tự mua, hỏi bố mẹ','Bấm mua ngay','Nhập mật khẩu của mẹ'],
+   ['+','Mua vật phẩm trong trò chơi là tiêu tiền thật.'],
+   ['-','Trả bằng thẻ thì không tốn tiền.','Trả bằng thẻ, tiền vẫn bị trừ trong tài khoản.'],
+   ['Vì sao tiền không nhìn thấy lại dễ tiêu quá tay?','Vì không thấy ví vơi đi nên khó nhận ra','Vì nó rẻ hơn','Vì nó không có thật'],
+   ['Em có được tự dùng điện thoại của bố mẹ để thanh toán không?','Không, khi chưa được bố mẹ cho phép','Có, lúc nào cũng được','Có, nếu trò chơi yêu cầu']],null,[],null,L4],
+ [27,'Cẩn thận kẻo bị lừa',[
+  ['Những chiêu hay gặp','<p>Tin nhắn báo <b>«trúng thưởng»</b>, người lạ gọi điện xưng là công an, ngân hàng, hoặc ai đó nhờ <b>chuyển tiền gấp</b>: rất có thể là <b>lừa đảo</b>.</p>','🚨'],
+  ['Ba điều không','<p><b>Không</b> đọc cho ai <b>mật khẩu, mã OTP</b> (mã gửi về điện thoại). <b>Không</b> bấm vào đường link lạ. <b>Không</b> chuyển tiền, nạp thẻ theo lời người lạ.</p><p>Thấy lạ, <b>dừng lại và hỏi bố mẹ</b>.</p>','🛑']],
+  [['Tin nhắn báo em trúng xe máy, bảo nộp phí để nhận. Đó là gì?','Rất có thể là lừa đảo','Chắc chắn là thật','Quà của cô giáo'],
+   ['Có người gọi điện xin mã OTP vừa gửi về máy mẹ. Em làm gì?','Không đọc và báo ngay cho mẹ','Đọc cho họ','Nhắn mã qua tin nhắn'],
+   ['+','Mã OTP và mật khẩu không được đưa cho bất kì ai.'],
+   ['-','Người lạ xưng là công an gọi điện bảo chuyển tiền thì phải làm theo.','Công an không yêu cầu chuyển tiền qua điện thoại. Hãy báo bố mẹ ngay.'],
+   ['Thấy đường link lạ hứa tặng quà, em làm gì?','Không bấm và hỏi bố mẹ','Bấm vào xem','Gửi cho các bạn'],
+   ['Điều gì là dấu hiệu của lừa đảo?','Giục làm thật gấp và giữ bí mật','Nói rõ ràng, cho thời gian hỏi người thân','Mời đến cửa hàng xem trực tiếp']],null,[],null,L4],
+ [28,'Chia sẻ và cho đi',[
+  ['Tiền cũng để giúp nhau','<p>Một phần tiền của em có thể dùng để <b>giúp người gặp khó khăn</b>: ủng hộ bạn vùng lũ, góp quỹ lớp, mua quà tặng ông bà.</p>','🎁'],
+  ['Cho đi đúng cách','<p>Cho <b>vừa sức mình</b>, cho vì <b>muốn giúp</b> chứ không để khoe. Quyên góp qua <b>trường lớp, tổ chức tin cậy</b>, và hỏi bố mẹ.</p><p>Chia sẻ không chỉ bằng tiền: sách cũ, quần áo còn tốt, thời gian của em đều quý.</p>','💝']],
+  [['Lọ chia sẻ của em có thể dùng vào việc gì?','Ủng hộ các bạn vùng lũ','Mua thêm đồ chơi cho mình','Giấu đi'],
+   ['Nên quyên góp qua đâu?','Trường lớp hoặc tổ chức tin cậy','Người lạ trên mạng','Ai xin cũng đưa'],
+   ['+','Chia sẻ có thể bằng sách cũ, quần áo còn tốt chứ không chỉ bằng tiền.'],
+   ['-','Cho đi càng nhiều càng tốt, kể cả hết tiền ăn sáng.','Cho đi vừa sức mình. Tiền cho thứ cần của mình vẫn phải giữ.'],
+   ['Vì sao nên chia sẻ?','Vì giúp được người khác và mình cũng thấy vui','Vì bị bắt buộc','Vì để được khen'],
+   ['Quyên góp để khoe với bạn thì sao?','Chưa đúng, cho đi là vì muốn giúp','Rất tốt','Càng khoe càng tốt']],null,[],null,L2],
+ [29,'Ôn tập: tiền trong thế giới lớn',[],[],[24,28],[]],
+ [30,'Tổng ôn về tiền bạc',[],[],[[1,4],[6,8],[10,12],[14,17],[19,22],[24,28]],[],null,'Trộn mọi bài đã học']]]
+]});
+})();
