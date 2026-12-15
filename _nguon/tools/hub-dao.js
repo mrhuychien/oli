@@ -16,68 +16,86 @@ module.exports=(s,L,{OUT,ROOT})=>{
       if(MON.includes(k))NV[k]=Object.assign({u:'nv/'+f},kt(k),NVC[k]||{});else{const g=k.replace(/-?\d+$/,'');(CVN[g]=CVN[g]||[]).push(Object.assign({u:'nv/'+f},kt(k),NVC[k]||{}))}})}}
   repN('<link rel="stylesheet" href="fonts.css">','<link rel="stylesheet" href="fonts.css">\n<script src="dao-ve.js"></script>',1);
   const CSS=`<style>
-/* ---- Đảo Lớp vẽ bằng SVG. Trong .lop-map, 1em = 10 đơn vị bản vẽ đã nhân tỉ lệ công trình (JS đặt font-size), nên nhãn lớn nhỏ theo bản đồ ---- */
-.inner.wide.lopw{gap:10px}
+/* ---- Đảo Lớp 1–5 (newdesign): Sân khấu Diorama 3D & thẻ tên nhân vật Tactile Toybox ---- */
+.inner.wide.lopw{gap:12px}
 .lop-dau{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .lop-dau .plaque{margin:0;font-size:clamp(23px,4vw,36px);align-self:center}
-.lop-sub{margin:0;background:rgba(255,255,255,.88);border-radius:12px;padding:4px 12px;font-weight:800;font-size:14px;color:#24303F;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lop-sub{
+  margin:0;background:rgba(255,253,248,.92);backdrop-filter:blur(8px);
+  border:2px solid #FFFFFF;border-radius:15px;padding:5px 14px;
+  font-weight:800;font-size:14px;color:#18263A;
+  box-shadow:0 3.5px 0 rgba(15,55,100,.14);
+  min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 .lop-nut{margin-left:auto;display:inline-flex;gap:8px;align-items:center}
-.lop-dau .back,.lop-nut .kebtn{box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.lop-canh{border-radius:26px;overflow:hidden;background:#43B8F2;box-shadow:0 6px 0 var(--line),0 18px 30px -18px var(--shadow)}
+.lop-dau .back,.lop-nut .kebtn{box-shadow:inset 0 1.5px 0 #FFFFFF,0 4px 0 rgba(14,50,92,.18),0 8px 16px -6px rgba(10,36,72,.22)}
+.lop-canh{
+  border:4px solid rgba(255,255,255,.94);border-radius:30px;overflow:hidden;background:#3BB6F3;
+  box-shadow:0 8px 0 rgba(16,62,112,.18),0 24px 46px -16px var(--shadow);
+}
 .lop-map{position:relative;width:100%;margin:0 auto;font-size:9px;line-height:1.1;-webkit-user-select:none;user-select:none}
 .lop-map.doc{max-width:640px}
 .lop-map svg.dv{display:block;width:100%;height:auto}
 .lop-a{position:absolute;display:block;text-decoration:none;color:#fff;border-radius:2em;-webkit-tap-highlight-color:transparent;pointer-events:none}
-/* ở bố cục so le, khung của công trình hàng dưới chờm lên nhãn hàng trên: thẻ a không nhận chuột, chỉ vùng công trình (.lop-v) và nhãn (.lop-b) nhận, nhãn nằm trên */
 .lop-v{position:absolute;left:4%;right:4%;top:3%;bottom:21%;border-radius:2em;pointer-events:auto;cursor:pointer;z-index:1}
-.lop-a:focus-visible{outline:none}.lop-a:focus-visible .lop-b{outline:.32em solid #3B3F51;outline-offset:.22em}
-.lop-b{position:absolute;z-index:2;pointer-events:auto;cursor:pointer;left:50%;bottom:0;transform:translateX(-50%);background:#fff;border-radius:1.7em;padding:.52em 1.5em .4em;text-align:center;box-shadow:0 .5em 0 #C9D1DE,0 1.1em 1.3em -.5em rgba(20,80,25,.5);white-space:nowrap;transition:transform .16s,box-shadow .16s}
-.lop-b b{display:block;font-family:var(--display);font-weight:800;font-size:2.7em;line-height:1.05;color:#3B3F51}
-.lop-b small{display:block;font-weight:800;font-size:1.8em;color:#6B7285;line-height:1.2}
-.lop-tt{display:block;height:.8em;border-radius:.4em;background:#E6EAF1;margin:.3em 0 .2em;overflow:hidden}
-.lop-tt i{display:block;height:100%;border-radius:.4em;background:var(--m,#40C057)}
-.lop-a:hover .lop-b,.lop-a:focus-visible .lop-b{transform:translateX(-50%) translateY(-.45em);box-shadow:0 .5em 0 var(--m,#C9D1DE),0 1.3em 1.3em -.5em rgba(20,80,25,.5)}
-.lop-a:active .lop-b{transform:translateX(-50%) translateY(.25em);box-shadow:0 .2em 0 var(--m,#C9D1DE)}
-.lop-hn{position:absolute;z-index:3;right:4%;top:22%;background:#40C057;color:#fff;font-family:var(--display);font-weight:800;font-size:1.7em;line-height:1;padding:.36em .65em .24em;border-radius:99px;box-shadow:0 .18em 0 #2B8A3E;white-space:nowrap}
-.lop-ben{position:absolute;transform:translateY(-50%);border:0;background:#FFD43B;color:#5B4300;font-family:var(--display);font-weight:800;font-size:1.95em;line-height:1;padding:.52em .85em .38em;border-radius:1.1em;box-shadow:0 .34em 0 #E0A800;cursor:pointer;white-space:nowrap}
-.lop-ben:hover{background:#FFE066}.lop-ben:focus-visible{outline:.25em solid #3B3F51;outline-offset:.15em}
-/* rê chuột vào đảo trên bản đồ chính (và vào công trình ở Phòng chơi): bỏ viền nét đứt chạy quanh và lớp phủ trắng của bản gốc;
-   biển tên đổi màu vàng và nhích lên là đủ báo hiệu */
+.lop-a:focus-visible{outline:none}.lop-a:focus-visible .lop-b{outline:.32em solid #18263A;outline-offset:.22em}
+.lop-b{
+  position:absolute;z-index:2;pointer-events:auto;cursor:pointer;left:50%;bottom:0;transform:translateX(-50%);
+  background:linear-gradient(180deg,#FFFFFF 0%,#F7FBFF 100%);
+  border:.18em solid #FFFFFF;border-radius:1.85em;padding:.54em 1.55em .42em;text-align:center;
+  box-shadow:0 .5em 0 color-mix(in srgb,var(--m,#94A3B8) 42%,#B9C6D8),0 1.15em 1.45em -.48em rgba(14,65,24,.5);
+  white-space:nowrap;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s;
+}
+.lop-b b{display:block;font-family:var(--display);font-weight:800;font-size:2.7em;line-height:1.05;color:#1E293B}
+.lop-b small{display:block;font-weight:800;font-size:1.8em;color:#525E72;line-height:1.2}
+.lop-tt{display:block;height:.82em;border-radius:.42em;background:#E2E8F2;margin:.32em 0 .2em;overflow:hidden;box-shadow:inset 0 .08em .16em rgba(15,35,65,.12)}
+.lop-tt i{display:block;height:100%;border-radius:.42em;background:var(--m,#22B573)}
+.lop-a:hover .lop-b,.lop-a:focus-visible .lop-b{
+  transform:translateX(-50%) translateY(-.5em);
+  box-shadow:0 .54em 0 var(--m,#94A3B8),0 1.35em 1.5em -.45em rgba(14,65,24,.52);
+}
+.lop-a:active .lop-b{transform:translateX(-50%) translateY(.25em);box-shadow:0 .2em 0 var(--m,#94A3B8)}
+.lop-hn{
+  position:absolute;z-index:3;right:4%;top:22%;
+  background:linear-gradient(180deg,#28B86A 0%,#16874B 100%);color:#fff;
+  border:.12em solid #FFFFFF;
+  font-family:var(--display);font-weight:800;font-size:1.7em;line-height:1;
+  padding:.36em .68em .26em;border-radius:99px;box-shadow:0 .2em 0 #0F5E34;white-space:nowrap;
+}
+.lop-ben{
+  position:absolute;transform:translateY(-50%);
+  border:.14em solid #FFF7C8;
+  background:linear-gradient(180deg,#FFE268 0%,#FFC824 100%);
+  color:#4A3200;font-family:var(--display);font-weight:800;font-size:1.95em;line-height:1;
+  padding:.52em .88em .4em;border-radius:1.15em;
+  box-shadow:0 .35em 0 #C78D00,0 .75em 1.2em rgba(10,42,82,.26);
+  cursor:pointer;white-space:nowrap;transition:transform .14s,filter .14s;
+}
+.lop-ben:hover{filter:brightness(1.04);transform:translateY(-54%)}
+.lop-ben:focus-visible{outline:.25em solid #18263A;outline-offset:.15em}
 #map .hot polygon.on,#bmap .hot polygon.on{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);animation:none}
-/* ---- BẢN ĐỒ CHÍNH liền một khối ----
-   Tranh (tools/ban-do.py) đã vẽ sẵn ba đảo nhỏ Lớp 1, Lớp 2, Mở rộng ngay trong ảnh, có biển gỗ như các đảo lớn; chữ trên biển là .sign.nho.
-   Nền trang lấy đúng sắc trời – biển của tranh (mây trắng ở hai góc dưới như trong tranh), bốn mép tranh tan dần vào nền.
-   Mặt nạ đặt lên ảnh và lớp hiệu ứng (canvas WebGL vẽ lại cả tấm tranh), không đặt lên #map kẻo mờ cả bong bóng lời thoại, chữ biển. */
+/* ---- BẢN ĐỒ CHÍNH liền một khối ---- */
 body:has(#ban-do:not([hidden])){--sea:#1096FB;background:radial-gradient(58% 36% at 0% 100%,rgba(255,255,255,.9),rgba(255,255,255,0) 72%) fixed,radial-gradient(58% 36% at 100% 100%,rgba(255,255,255,.9),rgba(255,255,255,0) 72%) fixed,linear-gradient(0deg,rgba(255,255,255,.8) 0,rgba(255,255,255,.35) 9%,rgba(255,255,255,0) 22%) fixed,linear-gradient(180deg,#1096FB 0,#1096FB 12%,#17A3FA 50%,#2FB0F7 100%) fixed}
-/* hai bên tranh (màn rộng hơn tranh): map-trai.webp / map-phai.webp nối dài hai mép – cảnh ở mép soi gương ra ngoài, càng xa càng nhoè và
-   trong dần (làm sẵn trong ảnh). Mỗi dải rộng 35% tranh: 30% nằm ngoài mép, 5% nằm dưới mép tranh để chỗ tranh tan dần lộ ra đúng cảnh ấy. */
 .stage{position:relative}
 .stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(map-trai.webp) calc(50% - var(--mw) * .625) 0/calc(var(--mw) * .35) 100% no-repeat,url(map-phai.webp) calc(50% + var(--mw) * .625) 0/calc(var(--mw) * .35) 100% no-repeat}
-/* màn dọc (điện thoại, máy tính bảng dựng đứng): tranh rộng hơn màn và cuộn ngang nên không cần dải nối; phần dưới tranh có dòng chữ trắng
-   «Vuốt ngang…» và hàng nút đi nhanh, nên nền giữ màu xanh biển (không có mây trắng) cho chữ dễ đọc */
 @media (max-aspect-ratio:1/1){.stage::before{display:none}body:has(#ban-do:not([hidden])){background:linear-gradient(180deg,#1096FB 0,#1096FB 14%,#1E9CEC 100%) fixed}}
 #map>img,#map>.fx{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.6%,#000 97.4%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 2.6%,#000 97.4%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 95%,transparent 100%);mask-composite:intersect}
 .sign.nho{padding:.22em .5em}
-/* ---- CHỮ DỄ ĐỌC (rà 15/12 bằng tools/t-chu.js + tools/ra-chu.py: đo tương phản chữ với nền thật sau lưng chữ) ----
-   · dòng «Vuốt ngang…» dưới bản đồ (màn dọc): chữ trắng nhỏ đặt thẳng lên nền xanh → có nền sẫm bo tròn;
-   · nút xanh lá (--go): sẫm hơn một nấc để chữ trắng 16px đạt 4,6:1 (trước 3,3:1);
-   · biển gỗ của Đảo Mở rộng: gỗ sẫm hơn cho chữ trắng/vàng nổi;
-   · thẻ trò chơi trên kệ: thẻ cam dùng chữ sẫm (như thẻ vàng sẵn có), thẻ lam và hồng sẫm hơn, dòng phụ không còn mờ 90%. */
-.under p{display:table;margin:0 auto 8px;padding:3px 14px 2px;border-radius:99px;background:rgba(9,58,112,.55);text-shadow:none}
-:root{--go:#198557}
-.nhi-b{background:linear-gradient(#A26833,#7E4A1E)}
-a.game.g1{color:#24303F}
-a.game.g2{--c:#2F7BB4;--cd:#1F5F90}
-a.game.g3{--c:#C24C74;--cd:#9A3157}
+/* ---- Tương phản chữ WCAG AA ---- */
+.under p{display:table;margin:0 auto 9px;padding:4px 15px 3px;border-radius:99px;background:rgba(8,52,102,.62);border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);text-shadow:none}
+:root{--go:#158456}
+.nhi-b{background:linear-gradient(180deg,#A26833 0%,#7E4A1E 100%)}
+a.game.g1{color:#18263A}
+a.game.g2{--c:#2B75AF;--cd:#1C5A8A}
+a.game.g3{--c:#C04971;--cd:#962E53}
 .game small{opacity:1}
-/* nhân vật: nhún nhẹ, chớp mắt; rê chuột hay chuyển tiêu điểm tới thì nhảy mừng */
+/* ---- Hoạt ảnh nhân vật 3D trên Đảo Lớp ---- */
 .dv .dv-ct{transition:transform .22s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
 .dv .dv-ct.on{transform:scale(1.07)}
 .dv .dv-nv{animation:dvNhun 3.2s ease-in-out infinite;animation-delay:var(--tre,0s);transform-box:fill-box;transform-origin:50% 100%}
 @keyframes dvNhun{0%,100%{transform:translateY(0) scale(1.012,.988)}50%{transform:translateY(-4px) scale(.994,1.006)}}
 .dv .dv-ct.on .dv-nv{animation:dvVui .6s ease-in-out infinite}
 @keyframes dvVui{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-9px) rotate(-4deg)}75%{transform:translateY(-9px) rotate(4deg)}}
-/* nét mặt: bình thường hiện miệng .dv-m0; được rê chuột tới thì đổi sang miệng .dv-m1 và nhướn lông mày */
 .dv .dv-m1{display:none}.dv .dv-ct.on .dv-m1{display:inline}.dv .dv-ct.on .dv-m0{display:none}
 .dv .dv-long{transition:transform .2s;transform-box:fill-box;transform-origin:50% 50%}.dv .dv-ct.on .dv-long{transform:translateY(-2.5px)}
 .dv .dv-mat{animation:dvChop 4.2s infinite;animation-delay:var(--tre,0s);transform-box:fill-box;transform-origin:50% 50%}
@@ -89,7 +107,7 @@ a.game.g3{--c:#C24C74;--cd:#9A3157}
 #dao .lopw #ke{margin-top:8px}
 @media (max-width:939px){.lop-nut .next{display:none}}
 @media (min-width:621px){.lop-dau{flex-wrap:nowrap}.lop-dau>*{flex-shrink:0}.lop-dau .lop-sub{flex-shrink:1}}
-@media (max-width:620px){.lop-canh{border-radius:18px}.lop-dau{gap:8px}.lop-dau .plaque{font-size:24px}.lop-sub{font-size:12.5px;order:6;flex:1 1 100%;white-space:normal}.lop-nut{order:5;margin-left:auto}.lop-nut .next{display:none}}
+@media (max-width:620px){.lop-canh{border-radius:20px;border-width:3px}.lop-dau{gap:8px}.lop-dau .plaque{font-size:24px}.lop-sub{font-size:12.5px;order:6;flex:1 1 100%;white-space:normal}.lop-nut{order:5;margin-left:auto}.lop-nut .next{display:none}}
 @media (max-width:380px){.lop-dau .plaque{font-size:21px}.lop-dau .back.big{padding-left:10px;padding-right:10px}}
 @media (prefers-reduced-motion:reduce){.dv .dv-may,.dv .dv-thuyen,.dv .dv-nv,.dv .dv-mat,.dv .dv-ct.on .dv-nv{animation:none}.dv .dv-ct,.lop-b{transition:none}}
 </style>

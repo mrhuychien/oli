@@ -317,10 +317,10 @@ function canh(q){
   /* biển: nông gần bờ, sâu dần ra xa; gợn sóng; mây và bóng mây */
   let bien='';for(let i=0;i<(ngang?40:54);i++){const x=r()*W,y=r()*H;if(trong(pNong,x,y))continue;bien+=L('M'+f(x)+' '+f(y)+'q8 -7 16 0t16 0','#fff',3.4,'opacity="'+f(.25+r()*.3)+'"')}
   const veDuong=d=>L(d,BD,20,'stroke-dasharray="0.1 34" transform="translate(2.5 7)" opacity=".28"')+L(d,'#C9A24E',18,'stroke-dasharray="0.1 34" transform="translate(0 4)"')+L(d,'#FFF6D2',18,'stroke-dasharray="0.1 34"')+L(d,'#fff',7,'stroke-dasharray="0.1 34" transform="translate(-2.5 -3)" opacity=".7"');
-  const than=R(0,0,W,H,0,rad([[0,'#6FDDF5'],[.5,'#43B8F2'],[1,'#2A86DB']],.5,.5,.78))+bien+
-    P(muot(pSau,true),'#8FE6F7','opacity=".32"')+P(muot(pNong,true),'#A6EEF8','opacity=".62"')+P(muot(pBot,true),'#D3F8FC','opacity=".6"')+
+  const than=R(0,0,W,H,0,rad([[0,'#7EEBFC'],[.48,'#3BB6F3'],[1,'#1E78D1']],.5,.5,.8))+bien+
+    P(muot(pSau,true),'#97EDFB','opacity=".36"')+P(muot(pNong,true),'#B6F3FD','opacity=".66"')+P(muot(pBot,true),'#E2FCFF','opacity=".68"')+
     L(muot(pBot,true),'#fff',5,'opacity=".8" stroke-dasharray="26 22"')+
-    '<g transform="translate(0 '+(ngang?30:34)+')">'+P(muot(pCat,true),lin([[0,'#E5BC6C'],[1,'#B5823B']],0,0,0,1))+'</g>'+P(muot(pCat,true),lin([[0,'#FFF6D3'],[1,'#EFD08A']],.15,0,.85,1))+
+    '<g transform="translate(0 '+(ngang?30:34)+')">'+P(muot(pCat,true),lin([[0,'#E8BF6E'],[1,'#B07B32']],0,0,0,1))+'</g>'+P(muot(pCat,true),lin([[0,'#FFF9DF'],[1,'#F0CF84']],.15,0,.85,1))+
     '<g transform="translate(0 13)">'+P(muot(pCo,true),lin([[0,dam(B.co,.2)],[1,dam(B.co,.42)]],0,0,0,1))+'</g>'+P(muot(pCo,true),lin([[0,nhat(B.co,.26)],[.5,B.co],[1,dam(B.co,.16)]],.1,0,.9,1))+
     cat(muot(pCo,true),mang)+
     (A1('cau')?dat(xb1-34,yb1+10,1,E(0,14,74,14,bs(.32,'#0B3A7A'))+img(A1('cau')[0],128,{neo:.62,lat:true}))+dat(xb2+(ph?34:-34),yb2+10,1,E(0,14,74,14,bs(.32,'#0B3A7A'))+img(A1('cau')[0],128,{neo:.62,lat:!ph})):benTau(xb1-78,yb1,1)+benTau(xb2+(ph?78:-78),yb2,ph?-1:1))+
