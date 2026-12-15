@@ -12,9 +12,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts.css">
 <script src="dao-ve.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
 <style>
 /* Bố cục: màn hình chính là bản đồ quần đảo (ảnh minh họa 2.5D) — ba đảo theo lớp + đảo Phòng chơi; bấm đảo mở màn hình riêng có kệ sách bìa minh họa. */
 :root{
@@ -413,6 +410,8 @@ a.game.g3{--c:#C24C74;--cd:#9A3157}
 a.who{text-decoration:none;color:inherit;cursor:pointer}a.who:hover{filter:brightness(1.04)}a.who:active{transform:translateY(1px)}
 .hs-h{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.14);flex:none;background:#E0663A}
 @media (max-width:350px){.hs-h{width:30px;height:30px;font-size:18px;border-width:2px}}
+/* dòng Quyền riêng tư trong hộp Cài đặt (không dùng lớp .fine vì Oli ẩn các dòng .fine của hệ sao cũ) */
+#cd-rieng{margin:0;font-size:13.5px;line-height:1.5;font-weight:700;color:var(--muted)}#cd-rieng a{display:inline-block;margin:2px 18px 0 0;color:#1D5FA6;font-weight:800;text-underline-offset:2px;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="oli.css">
 </head><body>
@@ -484,6 +483,7 @@ a.who{text-decoration:none;color:inherit;cursor:pointer}a.who:hover{filter:brigh
   <label class="fxrow" for="o-fx"><input type="checkbox" id="o-fx"><span>Cảnh vật chuyển động<small>Sóng nước, thác chảy, thuyền bập bềnh, cờ bay, bóng cá dưới nước. Tắt nếu máy chạy chậm.</small></span></label>
   <div class="btns"><button class="btn soft" type="button" id="xoa-1">Xoá sao và nhiệm vụ trên máy này</button><button class="btn warn" type="button" id="xoa-2" hidden>Chắc chắn xoá</button></div>
   <p class="fine">Xoá chỉ ảnh hưởng sao ở Tủ sách. Nội dung, đáp án và tiến độ trong từng sổ tay giữ nguyên.</p>
+  <p id="cd-rieng">Dữ liệu của bé chỉ lưu trên máy này. <br><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="ho-so.html#phu-huynh">Sao lưu, chuyển máy, xoá dữ liệu</a></p>
 </div></dialog>
 
 <script id="du-lieu">

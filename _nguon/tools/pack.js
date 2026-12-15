@@ -11,7 +11,7 @@ if(fs.existsSync(DIST+'/Phieu-du-an-lien-mon.pdf'))fs.copyFileSync(DIST+'/Phieu-
 // mã nguồn
 fs.mkdirSync(D+'/_nguon/tools',{recursive:true});cpdir(ROOT+'/work/shared',D+'/_nguon/shared');cpdir(ROOT+'/work/data',D+'/_nguon/data');if(fs.existsSync(ROOT+'/work/gop'))cpdir(ROOT+'/work/gop',D+'/_nguon/gop');
 // Đảo Lớp: bộ vẽ nền đảo và ảnh nhân vật, cảnh vật đã cắt nền (không kèm 5 tấm ảnh gốc 2048 px, người dùng đã có)
-if(fs.existsSync(ROOT+'/work/hub/dao-ve.js')){fs.mkdirSync(D+'/_nguon/hub',{recursive:true});fs.copyFileSync(ROOT+'/work/hub/dao-ve.js',D+'/_nguon/hub/dao-ve.js');if(fs.existsSync(ROOT+'/work/hub/nv'))cpdir(ROOT+'/work/hub/nv',D+'/_nguon/hub/nv');if(fs.existsSync(ROOT+'/work/hub/bd'))cpdir(ROOT+'/work/hub/bd',D+'/_nguon/hub/bd')}
+if(fs.existsSync(ROOT+'/work/hub/dao-ve.js')){fs.mkdirSync(D+'/_nguon/hub',{recursive:true});fs.copyFileSync(ROOT+'/work/hub/dao-ve.js',D+'/_nguon/hub/dao-ve.js');if(fs.existsSync(ROOT+'/work/hub/nv'))cpdir(ROOT+'/work/hub/nv',D+'/_nguon/hub/nv');if(fs.existsSync(ROOT+'/work/hub/bd'))cpdir(ROOT+'/work/hub/bd',D+'/_nguon/hub/bd');if(fs.existsSync(ROOT+'/work/hub/fonts'))cpdir(ROOT+'/work/hub/fonts',D+'/_nguon/hub/fonts')}
 for(const f of fs.readdirSync(ROOT+'/tools')){const p=ROOT+'/tools/'+f;if(fs.statSync(p).isFile()&&/\.(js|sh|py)$/.test(f))fs.copyFileSync(p,D+'/_nguon/tools/'+f)}
 const pub={};for(const k in L)if(k[0]!=='_')pub[k]=L[k];fs.writeFileSync(D+'/_nguon/links.json',JSON.stringify(pub,null,1));
 if(fs.existsSync(DIST+'/Doi-ten-lop-3-5.md'))fs.copyFileSync(DIST+'/Doi-ten-lop-3-5.md',D+'/Doi-ten-lop-3-5.md');
@@ -36,9 +36,10 @@ Gói này gồm Tủ sổ tay (hub) bản mới, ${rows.length-2} app do Claude 
 BẢN GỘP (thư mục Ban-gop) – nên dùng bản này làm cửa vào chính
   - Một trang duy nhất chứa Tủ sổ tay + 34 sổ tay + 2 trò chơi Toán Vui lớp 1–2; liên kết giữa các trang là tương đối nên chỉ cần chia sẻ MỘT liên kết.
   - Có hồ sơ riêng cho từng bé (tối đa 8): bấm vào thẻ tên ở góc trên bên trái Tủ sổ tay để mở trang Hồ sơ học tập:
-    thêm bé, đổi bé, xem số sao, số bài đã học, bảy ngày gần đây, bài cần luyện thêm, tiến độ từng sổ tay, sao lưu và khôi phục.
-  - Tiến độ lưu trong trình duyệt của từng máy (localStorage), mỗi bé một ngăn riêng. Đổi máy hoặc xoá dữ liệu trình duyệt thì mất,
-    trừ khi đã bấm Sao lưu ở trang Hồ sơ rồi Khôi phục ở máy mới.
+    thêm bé, đổi bé, xem số sao, số bài đã học, bảy ngày gần đây, bài cần luyện thêm, tiến độ từng sổ tay; mục «Dành cho phụ huynh»
+    để chuyển hồ sơ sang máy khác, sao lưu, nhận hồ sơ, xoá sạch.
+  - Tiến độ lưu trong trình duyệt của từng máy (localStorage), mỗi bé một ngăn riêng. Đổi máy, đổi địa chỉ trang hoặc xoá dữ liệu trình duyệt thì mất,
+    trừ khi đã bấm «Chuyển sang máy khác» hoặc «Sao lưu» ở trang Hồ sơ rồi nhận lại ở nơi mới.
   - 15 app lớp 3–5 và Phòng thi của bản gốc vẫn mở ở trang riêng (tài khoản cũ) nên KHÔNG ghi được vào hồ sơ.
   - Mở Ban-gop/index.html trực tiếp trên máy tính cũng chạy (không cần mạng, trừ 15 app cũ).
   - Các trang rời (mỗi sổ tay một artifact) vẫn giữ nguyên; tiến độ ở trang rời và ở bản gộp là hai nơi lưu khác nhau.
@@ -91,6 +92,24 @@ CHỮ DỄ ĐỌC (rà 15/12/2026)
   - Cố ý để nguyên: đáp án bị làm mờ sau khi trả lời, nút khoá trong cửa hàng Oli, chữ mẫu mờ để tô, số trang trí trôi nền Toán Vui.
   - Toán Vui lớp 3–5 và các app gốc khác nằm ngoài gói nên chưa được rà.
 
+QUYỀN RIÊNG TƯ (từ 15/12/2026) – dữ liệu của bé ở lại trên máy, không tài khoản, không máy chủ giữ dữ liệu
+  - Bản gộp không gọi máy chủ nào ngoài nơi đặt trang: phông chữ Baloo 2 và Nunito nằm sẵn trong gói (trước đây Tủ sổ tay còn gọi Google Fonts).
+    tools/build-gop.js (mục 5) làm hỏng lượt dựng nếu trong gói xuất hiện địa chỉ ngoài chưa được phép.
+    ĐỪNG gắn công cụ đo lường, quảng cáo, phông chữ hay script của bên thứ ba; đặt trang ở Cloudflare Pages thì đừng bật Web Analytics
+    (tính năng ấy tự chèn một đoạn script đo lường vào trang). Nếu buộc phải thêm, hãy sửa trang Quyền riêng tư trước.
+  - Ban-gop/quyen-rieng-tu.html nói rõ Oli lưu gì, ở đâu, cái gì rời khỏi máy (tải trang, giọng đọc trực tuyến của một số trình duyệt,
+    liên kết sang 15 app cũ và Phòng thi ở claude.ai). Trang do Claude soạn theo đúng cách mã đang chạy, CHƯA có luật sư đọc, không ghi thông tin liên hệ.
+    Đưa 15 app cũ vào gói, thêm đồng bộ hay đổi cách lưu thì phải sửa trang này.
+  - Trang Hồ sơ, mục «Dành cho phụ huynh»: Chuyển sang máy khác (gửi tệp .txt qua bảng chia sẻ của máy, một hồ sơ hoặc tất cả; máy không có
+    bảng chia sẻ thì tải tệp về), Sao lưu (.json như cũ), Nhận hồ sơ (tệp .txt/.json hoặc dán nội dung; tệp nhiều hồ sơ mang nhãn «oli/nhieu-ho-so»),
+    Xoá sạch dữ liệu Oli trên máy.
+  - Cổng phụ huynh: xuất, nhận, xoá dữ liệu phải qua một phép nhân hai số có hai chữ số; đúng thì mở 10 phút, sai ba lần chờ 20 giây.
+    Chỉ là gờ giảm tốc để bé khỏi bấm nhầm (học sinh lớp 4–5 vẫn tính được), không phải khoá bảo mật.
+  - Màn tạo và sửa hồ sơ nhắc dùng tên gọi ở nhà hoặc biệt danh. Thử lại tất cả bằng tools/t-rieng.js.
+  - Phông chữ dùng theo giấy phép SIL Open Font License 1.1; tệp LICENSE-*.txt nằm cạnh tệp phông trong từng thư mục fonts/.
+  - Vì sao không làm tài khoản hay đồng bộ qua máy chủ: xem trao đổi ngày 15/12/2026 về Luật Bảo vệ dữ liệu cá nhân 91/2025 và Nghị định 356/2025
+    (ghi chú để nhớ, không phải tư vấn pháp lí).
+
 KHÔNG có trong gói: 15 app lớp 3–5 và Phòng thi của bản gốc (Toán, Tiếng Việt, Khoa học, Lịch sử và Địa lí, Tin học 3–4, Toán Vui 3–5).
 Các app đó vẫn nằm ở tài khoản cũ; hub mới vẫn liên kết tới chúng.
 
@@ -136,13 +155,15 @@ Mã nguồn (_nguon)
             nv/*.webp (25 ảnh đã cắt nền), nv/_kt.json (kích thước ảnh), nv/cfg.json (xê dịch từng nhân vật)
             bd/ (bản đồ chính dựng lại): map.webp, fx-nuoc-map.png (mặt nạ sóng nước), map-trai.webp + map-phai.webp (cảnh nối hai mép),
             bd.json (vị trí chữ trên biển gỗ và vùng bấm của ba đảo nhỏ)
-  gop/      hs.js (lớp hồ sơ từng bé), ho-so.html (trang Hồ sơ học tập), oli.js (lõi tính XP, chuỗi, nhiệm vụ, ngọc… không đụng tới trang),
+            fonts/ (bốn tệp phông độ đậm 600 chỉ Tủ sổ tay dùng; các độ đậm 700, 800 và giấy phép nằm ở shared/fonts)
+  gop/      hs.js (lớp hồ sơ từng bé), ho-so.html (trang Hồ sơ học tập, mục Dành cho phụ huynh), quyen-rieng-tu.html (trang Quyền riêng tư, không có script), oli.js (lõi tính XP, chuỗi, nhiệm vụ, ngọc… không đụng tới trang),
             oli-ui.js + oli.css (giao diện Oli trên tủ, sổ tay, trò chơi, trang Hồ sơ)
   data/     nội dung từng app (apps.js là danh mục)
   tools/    build-tv.js, build-sotay.js, build-hub.js + hub-them.js + hub-dao.js (đóng gói; hub-dao.js gắn Đảo Lớp và bản đồ chính vào tủ), cat-anh.py (cắt nền ảnh),
             ban-do.py (dựng lại bản đồ chính), t-dao.js (thử Đảo Lớp ở nhiều cỡ màn hình), t-bando.js (thử bản đồ chính), build-gop.js (bản gộp), build-phieu.js (phiếu in PDF),
             test-*.js + ph-pron.py (kiểm tra dữ liệu; test-oli.js mô phỏng nhiều ngày cho lõi Oli), t-*.js + shot.js (chạy thử bằng Chrome;
-            t-oli.js đi trọn các tình huống của Oli qua nhiều ngày bằng cách dời đồng hồ của trang)
+            t-oli.js đi trọn các tình huống của Oli qua nhiều ngày bằng cách dời đồng hồ của trang;
+            t-rieng.js thử phần quyền riêng tư: không gọi máy chủ ngoài, cổng phụ huynh, chuyển máy, nhận hồ sơ, xoá sạch)
             Đường dẫn trong các tệp đang trỏ /home/claude/bk – sửa lại khi chạy ở máy khác; build-tv.js và build-hub.js cần bản gốc trong zip cũ.
 `;
 fs.writeFileSync(D+'/DOC-TRUOC.txt',txt);

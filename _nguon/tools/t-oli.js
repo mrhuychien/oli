@@ -59,7 +59,7 @@ module.exports=async(page,shot)=>{
 
   /* ===== 3. Chọn lớp qua lời nhắc ===== */
   await Promise.all([page.waitForNavigation({waitUntil:'load'}),tap('#oli-noi .oli-di')]);await page.waitForTimeout(500);
-  a=await page.evaluate(()=>({mo:document.getElementById('dlg').open,url:location.pathname.split('/').pop()+location.hash}));ok('«Chọn lớp» mở thẳng hộp sửa hồ sơ',a.mo&&a.url==='ho-so.html',a);
+  a=await page.evaluate(()=>({mo:document.getElementById('dlg').open,url:(p=>p===''?'index.html':/\./.test(p)?p:p+'.html')(location.pathname.split('/').pop())+location.hash}));ok('«Chọn lớp» mở thẳng hộp sửa hồ sơ',a.mo&&a.url==='ho-so.html',a);
   await page.fill('#i-ten','Chip');await page.selectOption('#i-lop','1');await tap('#b-luu');await page.waitForTimeout(300);
   await go('index.html');await page.waitForTimeout(400);
   a=await page.evaluate(()=>{const n=document.getElementById('oli-noi');return {loi:n.querySelector('p').textContent,di:n.querySelector('.oli-di').getAttribute('href'),nut:n.querySelector('.oli-di').textContent}});
@@ -170,7 +170,9 @@ module.exports=async(page,shot)=>{
   await tap('#oli-dlg [data-oli="dong"]');await page.evaluate(id=>HS.chon(id),ID.chip);
 
   /* ===== 15. Sao lưu, khôi phục, xoá ===== */
-  await go('ho-so.html');await tap('#b-xuat');await page.waitForTimeout(300);
+  await go('ho-so.html');await tap('#b-xuat');await page.waitForTimeout(200);
+  a=await page.evaluate(()=>{const d=document.getElementById('dlg-ph');if(!d||!d.open)return false;const m=/(\d+) × (\d+)/.exec(document.getElementById('ph-cau').textContent);document.getElementById('ph-tl').value=String(m[1]*m[2]);document.getElementById('ph-ok').click();return !d.open});
+  ok('sao lưu phải qua cổng phụ huynh (qua một lần, các bước nhập và xoá sau đó không hỏi lại)',a===true,a);await page.waitForTimeout(300);
   a=await page.evaluate(()=>{const o=JSON.parse(document.getElementById('t-xuat').value),x=JSON.parse(o.dl.oli);const r={co:'oli' in o.dl,xp:x.xp,inv:x.inv.join()};
     o.dl.constructor='{"a":1}';o.dl.toString='1';x.gem=1e12;x.xp='<b>';x.inv=['a:🐬','xyz','<img>'];x.khung='lua';x.goal=7;x.st.fz=99;x.ach={lua:99,la:1};o.dl.oli=JSON.stringify(x);o.hoSo.ten='Bản sao';document.getElementById('t-nhap').value=JSON.stringify(o);document.getElementById('b-nhap').click();
     const h=HS.dang(),s=OLI_LOI.sach(HS.doc(h.id,'oli',null));r.rac=HS.doc(h.id,'constructor','không')+'/'+HS.doc(h.id,'toString','không');return Object.assign(r,{ten:h.ten,n:HS.ds().length,gem:s.gem,xp2:s.xp,inv2:s.inv.join(),khung:s.khung,goal:s.goal,fz:s.st.fz,lua:s.ach.lua,la:s.ach.la,id:h.id})});

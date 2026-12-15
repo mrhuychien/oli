@@ -18,17 +18,19 @@ rep('<title>Tủ Sổ Tay Học Tập</title>','<title>Oli · Tủ sổ tay họ
 rep('Tủ sổ tay học tập Chip Gấu Kiến cho học sinh tiểu học từ lớp 1 đến lớp 5: bản đồ quần đảo, mỗi hòn đảo là một lớp.','Oli – tủ sổ tay học tập cho học sinh tiểu học từ lớp 1 đến lớp 5 trong một trang: hồ sơ riêng cho từng bé, chuỗi ngày học, điểm XP, mục tiêu và nhiệm vụ mỗi ngày, ngọc, huy hiệu, xếp hạng trong nhà; bản đồ quần đảo, mỗi hòn đảo là một lớp.');
 rep('<div class="who"><img src="huong-dan.webp" alt="" width="40" height="40"><p><small>Xin chào,</small><b id="ten">Chip Gấu Kiến</b></p></div>',
     '<a class="who" href="ho-so.html" title="Mở hồ sơ học tập: đổi bé, xem thành tích" aria-label="Hồ sơ học tập"><span class="hs-h" id="hs-hinh" aria-hidden="true">🐻</span><p><small>Hồ sơ của ▸</small><b id="ten">Chip Gấu Kiến</b></p></a>');
-rep('</head><body>','<style>\n/* ---- bản gộp: thẻ hồ sơ trên thanh chào ---- */\na.who{text-decoration:none;color:inherit;cursor:pointer}a.who:hover{filter:brightness(1.04)}a.who:active{transform:translateY(1px)}\n.hs-h{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.14);flex:none;background:#E0663A}\n@media (max-width:350px){.hs-h{width:30px;height:30px;font-size:18px;border-width:2px}}\n</style>\n<link rel="stylesheet" href="oli.css">\n</head><body>');
+rep('</head><body>','<style>\n/* ---- bản gộp: thẻ hồ sơ trên thanh chào ---- */\na.who{text-decoration:none;color:inherit;cursor:pointer}a.who:hover{filter:brightness(1.04)}a.who:active{transform:translateY(1px)}\n.hs-h{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:24px;line-height:1;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.14);flex:none;background:#E0663A}\n@media (max-width:350px){.hs-h{width:30px;height:30px;font-size:18px;border-width:2px}}\n/* dòng Quyền riêng tư trong hộp Cài đặt (không dùng lớp .fine vì Oli ẩn các dòng .fine của hệ sao cũ) */\n#cd-rieng{margin:0;font-size:13.5px;line-height:1.5;font-weight:700;color:var(--muted)}#cd-rieng a{display:inline-block;margin:2px 18px 0 0;color:#1D5FA6;font-weight:800;text-underline-offset:2px;white-space:nowrap}\n</style>\n<link rel="stylesheet" href="oli.css">\n</head><body>');
 rep("if(st.ten==='Bơ Khoai')st.ten='';st.ten=st.ten||'Chip Gấu Kiến';","if(st.ten==='Bơ Khoai')st.ten='';st.ten=st.ten||'Chip Gấu Kiến';var HSO=window.HS?HS.dang():null;if(HSO)st.ten=HS.goi(HSO);");
 rep("$('#nut-cd').onclick=function(){$('#o-ten').value=st.ten;","$('#nut-cd').onclick=function(){$('#o-ten').value=HSO?HSO.ten:st.ten;");
 rep("st.ten=v||'Chip Gấu Kiến';save();paint();$('#dlg-cd').close()","if(HSO){HS.sua(HSO.id,{ten:v});HSO=HS.dang();st.ten=HS.goi(HSO)}else st.ten=v||'Chip Gấu Kiến';save();paint();$('#dlg-cd').close()");
 rep("  paint(); route();\n})();","  paint(); route();\n  if(HSO){var eh=document.getElementById('hs-hinh');if(eh){eh.textContent=HSO.hinh;eh.style.background=HSO.mau}}\n})();");
 h=h.split('Tiến độ học lưu riêng trên từng máy.').join('Tiến độ học lưu theo hồ sơ của từng bé, ngay trên máy này.');
+/* hộp Cài đặt của tủ: lối tới trang Quyền riêng tư và phần dành cho phụ huynh ở trang Hồ sơ */
+rep('<p class="fine">Xoá chỉ ảnh hưởng sao ở Tủ sách. Nội dung, đáp án và tiến độ trong từng sổ tay giữ nguyên.</p>','<p class="fine">Xoá chỉ ảnh hưởng sao ở Tủ sách. Nội dung, đáp án và tiến độ trong từng sổ tay giữ nguyên.</p>\n  <p id="cd-rieng">Dữ liệu của bé chỉ lưu trên máy này. <br><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="ho-so.html#phu-huynh">Sao lưu, chuyển máy, xoá dữ liệu</a></p>');
 /* oli.css thu bản đồ lại khi có dải lời nhắc của Oli bằng cách chép đúng hai công thức này của tủ: nếu tủ đổi thì phải sửa oli.css theo */
 for(const x of ['#ban-do{--mh:min(calc(100dvh - var(--bar) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px),calc(100vw / 1.7768));--mw:calc(var(--mh) * 1.7768)}','@media (max-aspect-ratio:1/1){#ban-do{--mh:min(calc(100dvh - var(--bar) - 120px),155vw)}}','<div class="stage" id="stage">'])
   if(h.split(x).length!==2)throw new Error('hub: công thức bản đồ đã đổi, cần sửa oli.css: '+x.slice(0,60));
 fs.writeFileSync(OUT+'/index.html',h);
-for(const f of ['hs.js','ho-so.html','oli.js','oli-ui.js','oli.css'])fs.copyFileSync(GOP+'/'+f,OUT+'/'+f);
+for(const f of ['hs.js','ho-so.html','quyen-rieng-tu.html','oli.js','oli-ui.js','oli.css'])fs.copyFileSync(GOP+'/'+f,OUT+'/'+f);
 /* ---------- 2. Mọi sổ tay chung một thư mục st/ ---------- */
 fs.mkdirSync(OUT+'/st',{recursive:true});
 const chung={};
@@ -79,6 +81,16 @@ for(const [g,dir,n,khoa,ten] of [['g1','Lop1/Toan-Vui-1','lop-1','toan1Best','To
   if(loi.length){console.error('LỖI:\n'+loi.join('\n'));process.exit(1)}
   const ks=SACH.map(x=>x.k);if(new Set(ks).size!==ks.length)throw new Error('trùng khoá sổ tay');
   fs.writeFileSync(OUT+'/hs-data.js','/* Danh mục sổ tay của bản gộp – do tools/build-gop.js sinh ra, đừng sửa tay */\nwindow.HS_NHOM='+JSON.stringify(NHOM)+';\nwindow.HS_TRO='+JSON.stringify(TRO)+';\nwindow.HS_SACH='+JSON.stringify(SACH)+';\n');
+  /* ---------- 5. Không gọi máy chủ bên ngoài ----------
+     Trang Quyền riêng tư cam kết: phông chữ, hình, script đều nằm trong gói; không quảng cáo, không công cụ đo lường của bên thứ ba.
+     Vì vậy mọi địa chỉ ngoài xuất hiện trong tệp của gói đều làm hỏng lượt dựng, trừ danh sách cho phép dưới đây.
+     Muốn thêm một địa chỉ ngoài: cân nhắc kĩ, SỬA TRANG QUYỀN RIÊNG TƯ TRƯỚC (work/gop/quyen-rieng-tu.html), rồi mới thêm vào danh sách. */
+  const NGOAI_OK=new Set(['claude.ai','www.w3.org']);   // claude.ai: liên kết <a> tới 15 app lớp 3–5 bản cũ và Phòng thi; www.w3.org: tên không gian XML của SVG, không phải lệnh tải
+  const la={};(function walk(d){for(const f of fs.readdirSync(d)){const p=d+'/'+f;if(fs.statSync(p).isDirectory()){walk(p);continue}
+    if(!/\.(html?|js|mjs|css|svg|json|webmanifest)$/i.test(f))continue;const t=fs.readFileSync(p,'utf8');
+    for(const m of t.matchAll(/\bhttps?:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gi)){const host=m[1].toLowerCase();if(!NGOAI_OK.has(host))(la[host]=la[host]||new Set()).add(p.replace(OUT+'/',''))}
+    for(const m of t.matchAll(/(?:\b(?:src|href|action|poster)\s*=\s*["']?|url\(\s*["']?|@import\s+["'])\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gi)){const host=m[1].toLowerCase();(la[host]=la[host]||new Set()).add(p.replace(OUT+'/',''))}}})(OUT);
+  if(Object.keys(la).length)throw new Error('bản gộp có địa chỉ ngoài chưa được phép (xem mục 5 của tools/build-gop.js): '+Object.keys(la).map(k=>k+' ← '+[...la[k]].slice(0,4).join(', ')).join(' | '));
   let n=0,total=0,max=0,maxf='';(function walk(d){for(const f of fs.readdirSync(d)){const p=d+'/'+f,s=fs.statSync(p);if(s.isDirectory())walk(p);else{n++;total+=s.size;if(s.size>max){max=s.size;maxf=p}}}})(OUT);
   console.log('→ out-gop: '+n+' tệp, '+(total/1048576).toFixed(1)+' MB (tệp lớn nhất '+(max/1024).toFixed(0)+' KB: '+maxf.replace(OUT+'/','')+'); '+SACH.length+' sổ tay, '+SACH.reduce((a,x)=>a+x.b.length,0)+' bài, '+TRO.length+' trò chơi; tệp dùng chung trong st/: '+Object.keys(chung).length);
 })().catch(e=>{console.error('THẤT BẠI',e);process.exit(1)});

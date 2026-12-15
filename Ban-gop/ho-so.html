@@ -6,7 +6,7 @@
 <script src="oli.js"></script>
 <script src="oli-ui.js"></script>
 <title>Hồ sơ học tập · Oli</title>
-<meta name="claude:search" content="Hồ sơ học tập của từng bé trong Oli: tạo và đổi hồ sơ, xem chuỗi ngày học, điểm XP, ngọc, huy hiệu, số sao, số bài đã học, những bài cần luyện thêm, tiến độ từng sổ tay theo lớp, sao lưu và khôi phục dữ liệu.">
+<meta name="claude:search" content="Hồ sơ học tập của từng bé trong Oli: tạo và đổi hồ sơ, xem chuỗi ngày học, điểm XP, ngọc, huy hiệu, số sao, số bài đã học, những bài cần luyện thêm và tiến độ từng sổ tay theo lớp. Cuối trang có mục dành cho phụ huynh để chuyển hồ sơ sang máy khác, sao lưu, nhận hồ sơ và xoá dữ liệu, sau một phép tính dành cho người lớn.">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts.css">
@@ -86,7 +86,7 @@ summary span{font-family:var(--body);font-weight:700;font-size:13.5px;color:var(
 .hang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .an{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.an:focus-visible+label{outline:3px solid #16324F;outline-offset:2px}label.nut{cursor:pointer}
 textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:600 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;margin-top:8px;resize:vertical}
-.tb{margin:8px 0 0;font-size:14px;color:var(--ok)}.tb.loi{color:#B3261E}
+.tb{margin:8px 0 0;font-size:14px;color:#1F7A4A}.tb.loi{color:#B3261E}
 /* hộp sửa hồ sơ */
 dialog{border:0;border-radius:22px;padding:0;max-width:min(94vw,460px);width:100%;box-shadow:0 20px 60px rgba(10,40,70,.4);color:var(--ink)}
 dialog::backdrop{background:rgba(12,42,72,.55)}
@@ -101,6 +101,19 @@ input[type=text],select{border:2px solid var(--line);border-radius:12px;padding:
 .luoi.mau{grid-template-columns:repeat(8,1fr)}.luoi.mau button{border-radius:50%}
 .cuoi{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:4px}
 .vung{border:2px dashed #F1B8B4;border-radius:14px;padding:10px 12px;display:grid;gap:8px;font-size:14px}
+/* dành cho phụ huynh: chuyển máy, sao lưu, nhận hồ sơ, xoá sạch; cổng phụ huynh */
+#k-ph{scroll-margin-top:66px}
+.card h3{font-size:17.5px;margin-top:16px;padding-top:12px;border-top:2px solid var(--line)}
+.card h3+.note{margin-top:3px}
+.card h3~.hang{margin-top:8px}
+.note a,.card small a,dialog a{color:var(--acc);font-weight:800;text-underline-offset:2px}
+dialog p{margin:0}
+.chon{display:flex;align-items:center;gap:10px;font-family:var(--body);font-weight:700;font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;background:#F5FAFE}
+.chon input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--acc)}
+.chon:has(input:checked){border-color:var(--acc);background:#fff}
+#ch-chon{display:grid;gap:6px}
+#ph-cau{display:block;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums;margin:2px 0}
+#ph-tl{font-size:24px;text-align:center;letter-spacing:2px;max-width:170px;font-variant-numeric:tabular-nums}
 @media (max-width:620px){.dang{grid-template-columns:auto 1fr}.dang .sua{grid-column:1/-1;justify-self:start}.o4{grid-template-columns:repeat(2,minmax(0,1fr))}.dong{grid-template-columns:1fr auto}.dong .thanh{grid-column:1/-1;order:3}.hs{min-width:0;flex:1 1 44%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -114,24 +127,58 @@ input[type=text],select{border:2px solid var(--line);border-radius:12px;padding:
  <section class="card" aria-labelledby="h-tiep"><h2 id="h-tiep">Học tiếp</h2><ul class="dsb" id="tiep"></ul></section>
  <section class="card" id="k-luyen" aria-labelledby="h-luyen"><h2 id="h-luyen">Cần luyện thêm <small>Những bài mới đạt một sao</small></h2><ul class="dsb" id="luyen"></ul></section>
  <section class="card" aria-labelledby="h-so"><h2 id="h-so">Tiến độ từng sổ tay</h2><div id="so"></div></section>
- <section class="card" aria-labelledby="h-luu"><h2 id="h-luu">Sao lưu và khôi phục <small>Dữ liệu chỉ nằm trên máy và trình duyệt này. Sao lưu để mang sang máy khác hoặc phòng khi xoá dữ liệu trình duyệt.</small></h2>
-  <div class="hang"><button class="nut chinh" type="button" id="b-xuat">Sao lưu hồ sơ này</button><button class="nut" type="button" id="b-chep" hidden>Chép vào bộ nhớ tạm</button></div>
+ <section class="card" id="k-ph" aria-labelledby="h-luu"><h2 id="h-luu">Dành cho phụ huynh <small>Dữ liệu của bé chỉ nằm trên máy và trình duyệt này, Oli không gửi đi đâu. <a href="quyen-rieng-tu.html">Quyền riêng tư</a></small></h2>
+  <p class="tb" id="tb-ph" hidden></p>
+  <h3>Chuyển sang máy khác</h3>
+  <p class="note" id="g-chuyen">Gửi hồ sơ sang điện thoại, máy tính bảng hay máy tính khác của gia đình qua kênh tự chọn (Zalo, AirDrop, email…). Ở máy kia: mở Oli, vào Hồ sơ, bấm «Chọn tệp nhận được».</p>
+  <div class="hang"><button class="nut chinh" type="button" id="b-chuyen">📤 Chuyển sang máy khác</button></div><p class="tb" id="tb-chuyen" hidden></p>
+  <h3>Sao lưu</h3>
+  <p class="note" id="g-luu">Tải một bản về máy này để cất giữ, phòng khi xoá dữ liệu trình duyệt.</p>
+  <div class="hang"><button class="nut" type="button" id="b-xuat">Sao lưu hồ sơ này</button><button class="nut" type="button" id="b-chep" hidden>Chép vào bộ nhớ tạm</button></div>
   <textarea id="t-xuat" readonly hidden aria-label="Nội dung bản sao lưu"></textarea><p class="tb" id="tb-xuat" hidden></p>
-  <h3 style="font-size:17px;margin-top:14px">Khôi phục từ bản sao lưu</h3>
-  <p class="note" style="margin-top:2px">Chọn tệp đã lưu, hoặc dán nội dung bản sao lưu vào ô dưới rồi bấm Khôi phục. Bản khôi phục thành một hồ sơ mới, không ghi đè hồ sơ đang có.</p>
-  <div class="hang" style="margin-top:8px"><input class="an" type="file" id="f-nhap" accept=".json,application/json,text/plain"><label class="nut" for="f-nhap">📂 Chọn tệp sao lưu</label></div>
+  <h3>Nhận hồ sơ từ máy khác, khôi phục bản sao lưu</h3>
+  <p class="note">Chọn tệp nhận được hoặc tệp đã sao lưu; cũng có thể dán nội dung vào ô dưới rồi bấm Khôi phục. Hồ sơ nhận về thành hồ sơ mới, không ghi đè hồ sơ đang có.</p>
+  <div class="hang"><input class="an" type="file" id="f-nhap" accept=".txt,.json,text/plain,application/json" tabindex="-1" aria-hidden="true"><button class="nut" type="button" id="b-tep">📂 Chọn tệp nhận được</button></div>
   <textarea id="t-nhap" placeholder="Dán nội dung bản sao lưu vào đây" aria-label="Dán nội dung bản sao lưu"></textarea>
-  <div class="hang" style="margin-top:8px"><button class="nut" type="button" id="b-nhap">Khôi phục</button></div><p class="tb" id="tb-nhap" hidden></p>
+  <div class="hang"><button class="nut" type="button" id="b-nhap">Khôi phục</button></div><p class="tb" id="tb-nhap" hidden></p>
+  <h3>Xoá dữ liệu</h3>
+  <p class="note">Xoá một hồ sơ: bấm «Sửa hồ sơ» ở thẻ của bé rồi chọn «Xoá hồ sơ…». Xoá sạch: xoá mọi hồ sơ và mọi thứ Oli đã lưu trên máy này.</p>
+  <div class="hang"><button class="nut xoa" type="button" id="b-sach">Xoá sạch dữ liệu Oli trên máy này…</button></div>
  </section>
 </main>
 <dialog id="dlg" aria-labelledby="dlg-h"><form method="dialog" id="frm">
  <h2 id="dlg-h">Hồ sơ của bé</h2>
- <label>Tên gọi của bé<input type="text" id="i-ten" maxlength="24" autocomplete="off" placeholder="Ví dụ: Chip"></label>
+ <label>Tên gọi của bé<input type="text" id="i-ten" maxlength="24" autocomplete="off" placeholder="Ví dụ: Chip" aria-describedby="g-ten"></label>
+ <p class="note" id="g-ten" style="margin-top:-4px">Nên dùng tên gọi ở nhà hoặc biệt danh, không cần họ tên đầy đủ. Tên chỉ lưu trên máy này. <a href="quyen-rieng-tu.html">Quyền riêng tư</a></p>
  <label>Bé đang học lớp<select id="i-lop"><option value="0">Chưa chọn</option><option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option></select></label>
  <label id="l-hinh">Con vật của bé</label><div class="luoi" id="i-hinh" role="group" aria-labelledby="l-hinh"></div>
  <label id="l-mau">Màu của bé</label><div class="luoi mau" id="i-mau" role="group" aria-labelledby="l-mau"></div>
  <div class="vung" id="v-xoa" hidden><span>Xoá hồ sơ này sẽ xoá toàn bộ sao và tiến độ của bé trên máy này, <b>không khôi phục được</b> nếu chưa sao lưu.</span><button class="nut xoa" type="button" id="b-xoa2">Xoá hẳn hồ sơ này</button></div>
  <div class="cuoi"><button class="nut xoa" type="button" id="b-xoa1">Xoá hồ sơ…</button><span class="hang"><button class="nut" type="button" id="b-huy">Thôi</button><button class="nut chinh" type="submit" id="b-luu">Lưu</button></span></div>
+</form></dialog>
+<dialog id="dlg-ph" aria-labelledby="ph-h"><form method="dialog" id="frm-ph">
+ <h2 id="ph-h">Phần dành cho phụ huynh</h2>
+ <p class="note" id="ph-viec"></p>
+ <label for="ph-tl">Để tiếp tục, mời người lớn nhập kết quả phép tính<b id="ph-cau"></b></label>
+ <input type="text" id="ph-tl" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="ph-loi">
+ <p class="tb loi" id="ph-loi" role="alert" hidden></p>
+ <div class="cuoi"><span></span><span class="hang"><button class="nut" type="button" id="ph-huy">Thôi</button><button class="nut chinh" type="submit" id="ph-ok">Tiếp tục</button></span></div>
+</form></dialog>
+<dialog id="dlg-chuyen" aria-labelledby="ch-h"><form method="dialog" id="frm-ch">
+ <h2 id="ch-h">Chuyển sang máy khác</h2>
+ <div id="ch-chon" role="radiogroup" aria-label="Gửi những hồ sơ nào">
+  <label class="chon"><input type="radio" name="ch-pv" value="1" checked><span id="ch-1"></span></label>
+  <label class="chon"><input type="radio" name="ch-pv" value="n"><span id="ch-n"></span></label>
+ </div>
+ <p class="note" id="ch-mot" hidden></p>
+ <p class="note">Hồ sơ gửi đi chứa tên gọi, lớp và toàn bộ tiến độ học của bé. Chỉ gửi cho thiết bị của gia đình. Hồ sơ trên máy này vẫn giữ nguyên.</p>
+ <div class="cuoi"><span></span><span class="hang"><button class="nut" type="button" id="ch-huy">Thôi</button><button class="nut chinh" type="submit" id="ch-ok">Gửi tệp…</button></span></div>
+</form></dialog>
+<dialog id="dlg-sach" aria-labelledby="xs-h"><form method="dialog" id="frm-xs">
+ <h2 id="xs-h">Xoá sạch dữ liệu Oli?</h2>
+ <p id="xs-gi"></p>
+ <div class="vung"><span>Việc này <b>không khôi phục được</b> nếu chưa sao lưu hoặc chưa chuyển hồ sơ sang máy khác.</span></div>
+ <div class="cuoi"><span></span><span class="hang"><button class="nut" type="button" id="xs-huy">Thôi, giữ lại</button><button class="nut xoa" type="submit" id="xs-ok">Xoá sạch tất cả</button></span></div>
 </form></dialog>
 <script>
 (function(){
@@ -178,7 +225,7 @@ function ve(){
       tro.map(function(t){var v=HS.doc(h.id,t.k,0);v=typeof v==='number'&&isFinite(v)?v:0;return '<a class="dong" href="'+esc(t.u)+'" style="--m:#F08A3C"><span><b>'+esc(t.t)+'</b><small>Trò chơi</small></span><span></span><em>Điểm cao nhất: '+v+'</em></a>'}).join('')+'</div>'+
       (g[2]?'<p class="ghi">'+esc(g[2])+'</p>':'')+'</details>'});
   $('#so').innerHTML=html||'<p class="note">Chưa có danh sách sổ tay.</p>';
-  $('#t-xuat').hidden=$('#b-chep').hidden=$('#tb-xuat').hidden=true}
+  $('#t-xuat').hidden=$('#b-chep').hidden=$('#tb-xuat').hidden=$('#tb-chuyen').hidden=true}
 /* ---- đổi hồ sơ, thêm, sửa, xoá ---- */
 var dlg=$('#dlg'),dangSua=null,chon={hinh:'',mau:''};
 function luoi(){var cuaToi=window.OLI&&dangSua&&dangSua.id===HS.dang().id,co=cuaToi?OLI.vatCo():[],khoa=cuaToi?OLI.vatKhoa():[];
@@ -197,27 +244,69 @@ document.addEventListener('click',function(e){var t=e.target.closest('button');i
   if(t.dataset.h){chon.hinh=t.dataset.h;luoi();return}
   if(t.dataset.m){chon.mau=t.dataset.m;luoi();return}
   if(t.id==='b-huy'){dong();return}
-  if(t.id==='b-xoa1'){$('#v-xoa').hidden=false;$('#b-xoa2').focus();return}
+  if(t.id==='b-xoa1'){phuHuynh(function(){$('#v-xoa').hidden=false;$('#b-xoa2').focus()},'Xoá một hồ sơ trên máy này.');return}
   if(t.id==='b-xoa2'){if(dangSua&&HS.xoa(dangSua.id)){dong();ve()}return}});
 $('#frm').addEventListener('submit',function(e){e.preventDefault();var o={ten:$('#i-ten').value,lop:+$('#i-lop').value,hinh:chon.hinh,mau:chon.mau};
   if(dangSua)HS.sua(dangSua.id,o);else{var h=HS.them(o);if(h)HS.chon(h.id)}
   dong();ve()});
-/* ---- sao lưu, khôi phục ---- */
+/* ---- cổng phụ huynh: một phép nhân hai số có hai chữ số (ngoài chương trình lớp 1–3). Đúng thì mở trong 10 phút, sai ba lần thì chờ 20 giây.
+   Đây là gờ giảm tốc để bé không bấm nhầm vào việc xuất, nhập, xoá dữ liệu; không phải khoá bảo mật. ---- */
+function moD(d){if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
+function dongD(d){if(d.close)d.close();else d.removeAttribute('open')}
+var PH={den:0,dap:0,sai:0,cho:0,viec:null},dph=$('#dlg-ph');
+function phCau(){var a=12+Math.floor(Math.random()*8),b=11+Math.floor(Math.random()*5);PH.dap=a*b;$('#ph-cau').textContent=a+' × '+b+' = ?';$('#ph-tl').value=''}
+function phuHuynh(viec,ten){if(Date.now()<PH.den){viec();return}PH.viec=viec;$('#ph-viec').textContent=ten||'';$('#ph-loi').hidden=true;phCau();moD(dph);$('#ph-tl').focus()}
+$('#frm-ph').addEventListener('submit',function(e){e.preventDefault();var now=Date.now(),loi=$('#ph-loi');
+  if(now<PH.cho){loi.textContent='Chờ thêm '+Math.ceil((PH.cho-now)/1000)+' giây rồi thử lại nhé.';loi.hidden=false;return}
+  var v=$('#ph-tl').value.replace(/\D/g,'');
+  if(v!==''&&+v===PH.dap){PH.den=now+6e5;PH.sai=0;dongD(dph);var f=PH.viec;PH.viec=null;if(f)f();return}
+  if(++PH.sai>=3){PH.sai=0;PH.cho=now+2e4;loi.textContent='Sai ba lần rồi. Chờ 20 giây rồi thử lại nhé.'}else loi.textContent='Chưa đúng. Mời thử phép tính khác.';
+  loi.hidden=false;phCau();$('#ph-tl').focus()});
+$('#ph-huy').onclick=function(){PH.viec=null;dongD(dph)};
+/* ---- chuyển sang máy khác, sao lưu, nhận hồ sơ, xoá sạch ---- */
 function tb(el,msg,loi){el.textContent=msg;el.className='tb'+(loi?' loi':'');el.hidden=false}
-$('#b-xuat').onclick=function(){var h=HS.dang(),o=HS.xuat(h.id);if(!o)return;var txt=JSON.stringify(o),ta=$('#t-xuat');ta.value=txt;ta.hidden=false;$('#b-chep').hidden=false;
-  var ten='ho-so-'+(HS.goi(h).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'be')+'-'+ngay(Date.now())+'.json',ok=false;
-  try{var u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=ten;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);ok=true}catch(e){}
-  tb($('#tb-xuat'),(ok?'Đã gửi lệnh tải tệp «'+ten+'». ':'')+'Nếu không thấy tệp tải về, hãy chép toàn bộ nội dung trong ô trên và lưu vào một ghi chú.',false)};
+function tenTep(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'be'}
+function taiVe(txt,ten,kieu){try{var u=URL.createObjectURL(new Blob([txt],{type:kieu})),a=document.createElement('a');a.href=u;a.download=ten;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return true}catch(e){return false}}
+function hienChu(txt){var ta=$('#t-xuat');ta.value=txt;ta.hidden=false;$('#b-chep').hidden=false}
+var O_KIA='Ở máy kia: mở Oli, vào Hồ sơ, bấm «Chọn tệp nhận được» rồi chọn tệp này.';
+/* Khi trang nằm trong khung nhúng (khung xem của claude.ai), trình duyệt không cho trang tự tải tệp hay mở bảng chia sẻ.
+   Lúc đó không giả vờ gửi hay tải: chỉ đưa nội dung ra ô chữ để phụ huynh chép, và lời hướng dẫn đổi theo. Đặt ở địa chỉ riêng thì chạy đủ như thường. */
+var KHUNG=(function(){try{return window.self!==window.top}catch(e){return true}})();
+if(KHUNG){$('#g-chuyen').textContent='Đưa hồ sơ sang điện thoại, máy tính bảng hay máy tính khác của gia đình bằng cách chép nội dung rồi gửi qua kênh tự chọn (Zalo, email…). Ở máy kia: mở Oli, vào Hồ sơ, dán vào ô của mục «Nhận hồ sơ» rồi bấm Khôi phục.';
+  $('#g-luu').textContent='Chép một bản ra ghi chú để cất giữ, phòng khi xoá dữ liệu trình duyệt.';$('#ch-ok').textContent='Hiện nội dung để chép'}
+$('#b-chuyen').onclick=function(){phuHuynh(function(){var a=HS.ds(),h=HS.dang();$('#ch-1').textContent='Chỉ hồ sơ đang học: «'+HS.goi(h)+'»';$('#ch-n').textContent='Tất cả '+a.length+' hồ sơ trên máy này';
+  $('#ch-chon').hidden=a.length<2;$('#ch-mot').hidden=a.length>1;$('#ch-mot').textContent='Sẽ gửi hồ sơ «'+HS.goi(h)+'».';document.querySelector('input[name="ch-pv"][value="1"]').checked=true;moD($('#dlg-chuyen'));$('#ch-ok').focus()},'Chuyển hồ sơ của bé sang máy khác.')};
+$('#ch-huy').onclick=function(){dongD($('#dlg-chuyen'))};
+$('#frm-ch').addEventListener('submit',function(e){e.preventDefault();var tat=!$('#ch-chon').hidden&&document.querySelector('input[name="ch-pv"]:checked').value==='n',h=HS.dang(),o=tat?HS.xuatNhieu():HS.xuat(h.id);dongD($('#dlg-chuyen'));if(!o)return;
+  var txt=JSON.stringify(o),ten='oli-'+(tat?'tat-ca-ho-so':'ho-so-'+tenTep(HS.goi(h)))+'-'+ngay(Date.now())+'.txt',el=$('#tb-chuyen'),f=null,chia=false;
+  /* tệp .txt (text/plain) vì bảng chia sẻ của trình duyệt không nhận .json; nội dung bên trong vẫn là bản sao lưu như cũ */
+  try{f=new File([txt],ten,{type:'text/plain'});chia=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e2){chia=false}
+  if(KHUNG){hienChu(txt);tb(el,'Trang đang mở trong khung xem nên không gửi hay tải tệp được. Nội dung hồ sơ đã hiện ở ô trong mục «Sao lưu» bên dưới: bấm «Chép vào bộ nhớ tạm», gửi đoạn chữ ấy sang máy kia, rồi ở máy kia dán vào ô của mục «Nhận hồ sơ» và bấm Khôi phục.',false);return}
+  var tai=function(){var ok=taiVe(txt,ten,'text/plain');hienChu(txt);tb(el,(ok?'Máy này không mở được bảng chia sẻ nên Oli đã gửi lệnh tải tệp «'+ten+'» về máy. Hãy gửi tệp đó sang máy kia. ':'Máy này không mở được bảng chia sẻ. ')+O_KIA+' Nếu không thấy tệp tải về, hãy chép nội dung trong ô ở mục «Sao lưu» bên dưới rồi dán sang máy kia.',false)};
+  if(!chia){tai();return}
+  try{navigator.share({files:[f],title:'Hồ sơ học tập Oli'}).then(function(){tb(el,'Đã đưa tệp «'+ten+'» cho ứng dụng vừa chọn. '+O_KIA,false)},function(err){if(err&&err.name==='AbortError')tb(el,'Đã huỷ, chưa gửi gì.',false);else tai()})}catch(e3){tai()}});
+$('#b-xuat').onclick=function(){phuHuynh(function(){var h=HS.dang(),o=HS.xuat(h.id);if(!o)return;var txt=JSON.stringify(o);hienChu(txt);
+  if(KHUNG){tb($('#tb-xuat'),'Trang đang mở trong khung xem nên không tải tệp được. Hãy bấm «Chép vào bộ nhớ tạm» rồi dán vào một ghi chú để cất giữ.',false);return}
+  var ten='ho-so-'+tenTep(HS.goi(h))+'-'+ngay(Date.now())+'.json',ok=taiVe(txt,ten,'application/json');
+  tb($('#tb-xuat'),(ok?'Đã gửi lệnh tải tệp «'+ten+'». ':'')+'Nếu không thấy tệp tải về, hãy chép toàn bộ nội dung trong ô trên và lưu vào một ghi chú.',false)},'Sao lưu hồ sơ của bé.')};
 $('#b-chep').onclick=function(){var ta=$('#t-xuat');ta.focus();ta.select();var xong=function(ok){tb($('#tb-xuat'),ok?'Đã chép. Dán vào một ghi chú hoặc tin nhắn để cất giữ.':'Chưa chép được tự động. Nội dung đã được bôi đen, hãy bấm giữ và chọn Sao chép.',!ok)};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){xong(true)},function(){xong(false)});return}}catch(e){}
   var ok=false;try{ok=document.execCommand('copy')}catch(e){}xong(ok)};
-function nhap(txt){var o=null;try{o=JSON.parse(txt)}catch(e){}var r=o?HS.nhap(o):{loi:'Nội dung này không đọc được. Hãy dán đủ toàn bộ bản sao lưu.'};
-  if(r.loi){tb($('#tb-nhap'),r.loi,true);return}HS.chon(r.hoSo.id);$('#t-nhap').value='';ve();tb($('#tb-nhap'),'Đã khôi phục thành hồ sơ «'+HS.goi(r.hoSo)+'» ('+r.so+' mục dữ liệu) và chuyển sang hồ sơ đó.',false)}
-$('#b-nhap').onclick=function(){var t=$('#t-nhap').value.trim();if(!t){tb($('#tb-nhap'),'Hãy chọn tệp hoặc dán nội dung bản sao lưu trước.',true);return}nhap(t)};
-$('#f-nhap').onchange=function(){var f=this.files&&this.files[0];if(!f)return;if(f.size>3e6){tb($('#tb-nhap'),'Tệp quá lớn, không phải bản sao lưu hồ sơ.',true);return}var rd=new FileReader();rd.onload=function(){nhap(String(rd.result||''))};rd.onerror=function(){tb($('#tb-nhap'),'Không đọc được tệp.',true)};rd.readAsText(f);this.value=''};
+function nhap(txt){var o=null;try{o=JSON.parse(txt)}catch(e){}var r=o?HS.nhap(o):{loi:'Nội dung này không đọc được. Hãy chọn đúng tệp, hoặc dán đủ toàn bộ bản sao lưu.'};
+  if(r.loi){tb($('#tb-nhap'),r.loi,true);return}HS.chon(r.hoSo.id);$('#t-nhap').value='';ve();
+  tb($('#tb-nhap'),r.nhieu?'Đã nhận '+r.nhieu.length+' hồ sơ: '+r.nhieu.map(function(h){return '«'+HS.goi(h)+'»'}).join(', ')+' ('+r.so+' mục dữ liệu). Đang mở hồ sơ «'+HS.goi(r.hoSo)+'».'+(r.sot?' Còn '+r.sot+' hồ sơ chưa nhận được vì máy này chỉ giữ tối đa '+HS.TOI_DA+' hồ sơ.':'')
+    :'Đã khôi phục thành hồ sơ «'+HS.goi(r.hoSo)+'» ('+r.so+' mục dữ liệu) và chuyển sang hồ sơ đó.',false)}
+$('#b-nhap').onclick=function(){var t=$('#t-nhap').value.trim();if(!t){tb($('#tb-nhap'),'Hãy chọn tệp hoặc dán nội dung bản sao lưu trước.',true);return}phuHuynh(function(){nhap(t)},'Nhận hồ sơ vào máy này.')};
+$('#b-tep').onclick=function(){phuHuynh(function(){$('#f-nhap').click()},'Nhận hồ sơ vào máy này.')};
+$('#f-nhap').onchange=function(){var f=this.files&&this.files[0];if(!f)return;if(f.size>8e6){tb($('#tb-nhap'),'Tệp quá lớn, không phải tệp hồ sơ của Oli.',true);return}var rd=new FileReader();rd.onload=function(){nhap(String(rd.result||''))};rd.onerror=function(){tb($('#tb-nhap'),'Không đọc được tệp.',true)};rd.readAsText(f);this.value=''};
+$('#b-sach').onclick=function(){phuHuynh(function(){var a=HS.ds();$('#xs-gi').textContent='Sẽ xoá '+(a.length>1?'cả '+a.length+' hồ sơ':'hồ sơ')+' ('+a.map(function(h){return HS.goi(h)}).join(', ')+') cùng toàn bộ sao, tiến độ, chuỗi ngày học, ngọc và huy hiệu trên máy này.';moD($('#dlg-sach'));$('#xs-huy').focus()},'Xoá dữ liệu của bé trên máy này.')};
+$('#xs-huy').onclick=function(){dongD($('#dlg-sach'))};
+$('#frm-xs').addEventListener('submit',function(e){e.preventDefault();HS.xoaSach();try{location.hash='#da-xoa-sach'}catch(e2){}location.reload()});
 if(window.OLI)OLI.khiDoi=function(){ve();if(dlg.open)luoi()};
 ve();
 if(location.hash==='#sua'){moHop(HS.dang());try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+if(location.hash==='#da-xoa-sach'){tb($('#tb-ph'),'Đã xoá sạch. Oli trở về như lúc mới mở lần đầu.',false);$('#k-ph').scrollIntoView();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+if(location.hash==='#phu-huynh')$('#k-ph').scrollIntoView();
 })();
 </script>
 </body></html>

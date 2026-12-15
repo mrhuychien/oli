@@ -24,6 +24,18 @@ python3 -m http.server 8000 --directory Ban-gop
 # rồi mở http://localhost:8000
 ```
 
+## Quyền riêng tư
+
+Oli không có tài khoản và không có máy chủ giữ dữ liệu: tên gọi, lớp và tiến độ học của bé chỉ nằm trong trình duyệt trên máy của gia đình.
+Trang `Ban-gop/quyen-rieng-tu.html` nói rõ điều này cho phụ huynh, nên khi sửa mã cần giữ cho nó đúng:
+
+- Bản gộp không gọi máy chủ nào ngoài nơi đặt trang; phông chữ nằm sẵn trong gói. `_nguon/tools/build-gop.js` (mục 5) làm hỏng lượt dựng nếu xuất hiện địa chỉ ngoài chưa được phép.
+- Đừng gắn công cụ đo lường, quảng cáo, phông chữ hay script của bên thứ ba. Đặt trang ở Cloudflare Pages thì đừng bật Web Analytics, vì tính năng ấy tự chèn một đoạn script đo lường vào trang.
+- Trang Hồ sơ có mục «Dành cho phụ huynh»: chuyển hồ sơ sang máy khác, sao lưu, nhận hồ sơ, xoá sạch. Các việc này nằm sau một phép tính dành cho người lớn; đó là gờ giảm tốc, không phải khoá bảo mật.
+- Thêm tài khoản, đồng bộ qua máy chủ hay đổi cách lưu thì sửa trang Quyền riêng tư trước. Trang ấy chưa có luật sư đọc và chưa ghi thông tin liên hệ.
+
+Phông Baloo 2, Nunito và Playwrite VN dùng theo giấy phép SIL Open Font License 1.1; tệp `LICENSE-*.txt` nằm cạnh tệp phông trong từng thư mục `fonts/`.
+
 ## Chưa có trong repo
 
 - 15 app lớp 3–5 và Phòng thi bản gốc (Toán, Tiếng Việt, Khoa học, Lịch sử và Địa lí, Tin học 3–4, Toán Vui 3–5). Tủ mới chỉ liên kết sang chúng.

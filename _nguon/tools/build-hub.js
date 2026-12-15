@@ -14,9 +14,16 @@ const rep=(a,b)=>{const n=s.split(a).length-1;if(n!==1)throw new Error('cần đ
 const i0=s.indexOf('<title>');if(i0<0)throw new Error('không thấy <title>');
 const BASE='<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>';
 s='<!DOCTYPE html>\n<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+BASE+'\n'+s.slice(i0);
-rep('<link rel="preconnect" href="https://fonts.googleapis.com">','<link rel="stylesheet" href="fonts.css">\n<link rel="preconnect" href="https://fonts.googleapis.com">');
-fs.copyFileSync(ROOT+'/work/shared/fonts.css',OUT+'/fonts.css');fs.mkdirSync(OUT+'/fonts',{recursive:true});
-for(const f of fs.readdirSync(ROOT+'/work/shared/fonts'))if(!/playwrite/.test(f))fs.copyFileSync(ROOT+'/work/shared/fonts/'+f,OUT+'/fonts/'+f);
+/* phông chữ: chỉ dùng bản đóng gói sẵn trong tủ, KHÔNG gọi máy chủ phông chữ bên ngoài (bản gốc gọi Google Fonts bằng ba thẻ <link>) */
+{const re=/<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?/g,m=s.match(re)||[];if(m.length!==3)throw new Error('cần đúng 3 thẻ gọi Google Fonts ở bản gốc, thấy '+m.length);
+ let i=0;s=s.replace(re,()=>i++?'':'<link rel="stylesheet" href="fonts.css">\n')}
+/* tủ dùng thêm độ đậm 600 (hai dòng chữ nhỏ) nên có thêm bốn tệp 600 ở work/hub/fonts; các sổ tay chỉ cần 700 và 800 */
+{const FC=fs.readFileSync(ROOT+'/work/shared/fonts.css','utf8'),F6=FC.split('\n').filter(l=>/font-weight:700/.test(l)).map(l=>l.replace('font-weight:700','font-weight:600').replace('-700-normal.woff2','-600-normal.woff2'));
+ if(F6.length!==4)throw new Error('fonts.css: cần 4 dòng độ đậm 700 để suy ra 600, thấy '+F6.length);
+ fs.writeFileSync(OUT+'/fonts.css',FC.trimEnd()+'\n/* độ đậm 600: chỉ Tủ sổ tay dùng */\n'+F6.join('\n')+'\n');fs.mkdirSync(OUT+'/fonts',{recursive:true});
+ for(const f of fs.readdirSync(ROOT+'/work/shared/fonts'))if(!/playwrite/.test(f))fs.copyFileSync(ROOT+'/work/shared/fonts/'+f,OUT+'/fonts/'+f);
+ for(const f of fs.readdirSync(ROOT+'/work/hub/fonts'))fs.copyFileSync(ROOT+'/work/hub/fonts/'+f,OUT+'/fonts/'+f);
+ for(const m of fs.readFileSync(OUT+'/fonts.css','utf8').matchAll(/url\(([^)]+)\)/g))if(!fs.existsSync(OUT+'/'+m[1]))throw new Error('fonts.css trỏ tới tệp không có: '+m[1])}
 rep('<title>Tủ Sổ Tay Học Tập</title>','<title>Tủ Sổ Tay Học Tập</title>\n<meta name="claude:search" content="Tủ sổ tay học tập Chip Gấu Kiến cho học sinh tiểu học từ lớp 1 đến lớp 5: bản đồ quần đảo, mỗi hòn đảo là một lớp. Từ đây mở sổ tay Toán, Tiếng Việt, Khoa học, Lịch sử và Địa lí, Tin học cùng trò chơi Toán Vui và Phòng thi. Có sao chăm học và nhiệm vụ mỗi ngày.">\n<link rel="icon" href="data:,">');
 const ih=s.indexOf('<header');if(ih<0)throw new Error('không thấy <header>');
 s=s.slice(0,ih)+'</head><body>\n'+s.slice(ih);
@@ -86,6 +93,7 @@ rep("st.ten=v||'"+TEN_CU+"'","st.ten=v||'"+TEN+"'");
 if(process.env.THU)for(const k of process.env.THU.split(','))L[k]=L[k]||'https://claude.ai/artifact/THU-'+k; /* chỉ để chạy thử giao diện, không dùng khi xuất bản */
 s=require('./hub-them.js')(s,L,{OUT,isl});
 s=require('./hub-dao.js')(s,L,{OUT,ROOT});
+if(/fonts\.(googleapis|gstatic)\.com/.test(s))throw new Error('tủ vẫn còn gọi Google Fonts');
 fs.writeFileSync(OUT+'/index.html',s);
 let total=0;for(const f of fs.readdirSync(OUT)){const st=fs.statSync(OUT+'/'+f);if(st.isFile())total+=st.size}
 console.log('→ '+OUT.replace(ROOT+'/','')+': '+fs.readdirSync(OUT).length+' tệp, '+(total/1024).toFixed(0)+' KB; liên kết còn trống: '+Object.keys(L).filter(k=>k[0]!=="_"&&(!L[k]||/CHUA-CO/.test(L[k]))).join(', '));

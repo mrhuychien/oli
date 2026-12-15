@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quyền riêng tư · Oli</title>
+<meta name="claude:search" content="Trang Quyền riêng tư của Oli, tủ sổ tay học tập tiểu học. Phụ huynh đọc để biết Oli lưu gì về việc học của bé, lưu ở đâu và những gì rời khỏi máy. Trang chỉ có chữ trên các thẻ trắng, nền cảnh biển đảo, kèm hướng dẫn sao lưu, chuyển hồ sơ sang máy khác và xoá dữ liệu.">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Trang này cố ý không có script nào: chỉ chữ, để phụ huynh đọc. Nội dung phải khớp với cách Oli thật sự chạy –
+   sửa cách lưu dữ liệu (work/gop/hs.js, ho-so.html) hay thêm địa chỉ ngoài (tools/build-gop.js, mục 5) thì sửa trang này trước. */
+:root{--display:'Baloo 2','Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;--ink:#16324F;--muted:#4F6377;--line:#D7E6F3;--acc:#2B75BF;--ok:#1F7A4A}
+*{box-sizing:border-box}
+body{font-family:var(--body);font-weight:700;font-size:16.5px;line-height:1.55;color:var(--ink);background:#DFF1FD url(bien.webp) center top/cover fixed no-repeat;min-height:100dvh}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid #16324F;outline-offset:2px;border-radius:10px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(255,255,255,.93);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+.bar h1{font-size:clamp(19px,4.6vw,24px);flex:1;min-width:0}
+.ve{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;background:linear-gradient(#A26833,#7E4A1E);border:2px solid #5A2E0E;border-radius:12px;padding:6px 12px 5px;font-family:var(--display);font-weight:800;box-shadow:0 3px 0 #47230A;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:14px 12px 40px;display:grid;gap:14px}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 4px 0 rgba(22,50,79,.08)}
+.card h2{font-size:clamp(19px,4.4vw,23px);margin-bottom:8px}
+.card p{margin:0 0 10px}.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{margin:0 0 10px;padding-left:1.15em;display:grid;gap:7px}
+.card li::marker{color:var(--acc)}
+a{color:var(--acc);font-weight:800;text-underline-offset:2px}
+.lon{font-family:var(--display);font-weight:800;font-size:clamp(22px,5.4vw,29px);line-height:1.18;text-wrap:balance}
+.tom{list-style:none;padding:0!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin-top:14px!important}
+.tom li{background:#F1F8EE;border:2px solid #CFE6C6;border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.4}
+.tom b{display:block;font-family:var(--display);font-weight:800;font-size:17px;color:var(--ok);line-height:1.2;margin-bottom:2px}
+.chan{margin:0;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.93);border:2px solid var(--line);font-size:14.5px;color:var(--muted)}
+@media (max-width:620px){.tom{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="bar"><a class="ve" href="index.html">← Bản đồ</a><h1>Quyền riêng tư</h1></header>
+<main>
+ <section class="card" aria-labelledby="h-dau">
+  <p class="lon" id="h-dau">Dữ liệu của bé ở lại trên máy của gia đình.</p>
+  <p>Oli không có tài khoản, không đăng nhập, và không gửi tên hay việc học của bé về máy chủ nào. Trang này nói rõ Oli lưu gì, lưu ở đâu, và phụ huynh làm chủ dữ liệu ấy thế nào.</p>
+  <ul class="tom">
+   <li><b>Không tài khoản</b>Mở là học, không phải đăng kí.</li>
+   <li><b>Lưu trên máy</b>Mọi thứ nằm trong trình duyệt của chính thiết bị này.</li>
+   <li><b>Không theo dõi</b>Không quảng cáo, không công cụ đo lường, không cookie.</li>
+  </ul>
+ </section>
+ <section class="card" aria-labelledby="h-gi"><h2 id="h-gi">Oli lưu những gì</h2>
+  <ul>
+   <li><b>Hồ sơ:</b> tên gọi do gia đình tự đặt (tối đa 24 kí tự), lớp, con vật và màu của bé.</li>
+   <li><b>Việc học:</b> bài đã làm, số câu đúng, số sao, những ngày có học, điểm cao của trò chơi Toán Vui.</li>
+   <li><b>Phần thưởng:</b> chuỗi ngày học, điểm XP, ngọc, huy hiệu, món đã đổi trong cửa hàng.</li>
+   <li><b>Cài đặt:</b> ví dụ bật hay tắt cảnh vật chuyển động.</li>
+  </ul>
+  <p>Oli <b>không hỏi và không lưu</b> họ tên đầy đủ, ngày sinh, địa chỉ, tên trường, số điện thoại, email, ảnh, giọng nói hay vị trí.</p>
+ </section>
+ <section class="card" aria-labelledby="h-dau2"><h2 id="h-dau2">Lưu ở đâu</h2>
+  <p>Trong bộ nhớ của trình duyệt trên thiết bị đang dùng, mỗi bé một ngăn riêng. Máy khác, trình duyệt khác hay địa chỉ trang khác không thấy dữ liệu này.</p>
+  <p>Vì dữ liệu chỉ ở trên máy, nếu xoá dữ liệu trình duyệt, dùng cửa sổ ẩn danh hoặc đổi máy mà chưa sao lưu thì tiến độ sẽ mất, không ai khôi phục giúp được.</p>
+ </section>
+ <section class="card" aria-labelledby="h-ra"><h2 id="h-ra">Những gì đi ra khỏi máy</h2>
+  <ul>
+   <li><b>Tải trang.</b> Khi mở Oli, trình duyệt tải các tệp của trang từ máy chủ đặt trang. Như với mọi trang web, máy chủ ấy nhận địa chỉ IP và loại trình duyệt để gửi tệp về. Ngoài việc đó, các trang của Oli không tự gửi dữ liệu nào của bé đi.</li>
+   <li><b>Phông chữ, hình ảnh, âm thanh</b> đều nằm sẵn trong Oli, không tải từ bên thứ ba.</li>
+   <li><b>Nút nghe đọc.</b> Oli dùng giọng đọc của thiết bị hoặc của trình duyệt. Trên một số trình duyệt máy tính, giọng đọc là dịch vụ trực tuyến của hãng làm trình duyệt; khi đó câu chữ của bài học được gửi tới dịch vụ ấy để đọc thành tiếng. Oli không gửi kèm tên hay tiến độ của bé.</li>
+   <li><b>Sổ tay cũ của lớp 3, 4, 5 và Phòng thi.</b> Một số mục trên Đảo Lớp 3, 4, 5 và Phòng chơi mở sang trang khác (claude.ai). Bấm vào là rời Oli: trang đó lưu tiến độ riêng và có điều khoản riêng.</li>
+  </ul>
+ </section>
+ <section class="card" aria-labelledby="h-chuyen"><h2 id="h-chuyen">Sao lưu và chuyển sang máy khác</h2>
+  <p>Ở trang <a href="ho-so.html">Hồ sơ học tập</a>, phụ huynh có thể tải một bản sao lưu, hoặc bấm «Chuyển sang máy khác» để gửi hồ sơ qua kênh tự chọn (Zalo, AirDrop, email, thẻ nhớ…).</p>
+  <p>Hồ sơ gửi đi chứa tên gọi, lớp và toàn bộ tiến độ của bé. Oli không nhận và không giữ bản nào của nó. Hãy chỉ gửi cho thiết bị của gia đình; ứng dụng dùng để gửi có điều khoản riêng của nó.</p>
+ </section>
+ <section class="card" aria-labelledby="h-chu"><h2 id="h-chu">Phụ huynh làm chủ dữ liệu</h2>
+  <ul>
+   <li><b>Xem:</b> mọi thứ Oli lưu về bé đều hiện ở trang <a href="ho-so.html">Hồ sơ học tập</a>.</li>
+   <li><b>Sửa:</b> bấm «Sửa hồ sơ» để đổi tên gọi, lớp, con vật, màu.</li>
+   <li><b>Lấy một bản:</b> bấm «Sao lưu hồ sơ này».</li>
+   <li><b>Xoá:</b> xoá từng hồ sơ trong «Sửa hồ sơ», hoặc bấm «Xoá sạch dữ liệu Oli trên máy này» để xoá tất cả. Cũng có thể xoá bằng mục xoá dữ liệu trang web của trình duyệt.</li>
+  </ul>
+  <p>Việc xuất, nhận và xoá dữ liệu nằm sau một phép tính dành cho người lớn, để bé không bấm nhầm. Đó là gờ giảm tốc, không phải khoá bảo mật.</p>
+ </section>
+ <section class="card" aria-labelledby="h-khuyen"><h2 id="h-khuyen">Lời khuyên</h2>
+  <ul>
+   <li>Đặt tên gọi ở nhà hoặc biệt danh cho bé, không cần họ tên đầy đủ.</li>
+   <li>Ai mở Oli trên máy này cũng thấy các hồ sơ. Với máy dùng chung ngoài gia đình, hãy xoá sạch sau khi dùng.</li>
+   <li>Thỉnh thoảng sao lưu, nhất là trước khi đổi máy hay dọn trình duyệt.</li>
+  </ul>
+ </section>
+ <p class="chan">Trang này mô tả Oli bản cập nhật ngày 15/12/2026. Khi cách lưu dữ liệu thay đổi, trang này sẽ được sửa theo.</p>
+</main>
+</body></html>

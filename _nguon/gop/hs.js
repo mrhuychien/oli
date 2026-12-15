@@ -5,11 +5,11 @@
 (function(){
   'use strict';
   var SP=Storage.prototype,G=SP.getItem,S=SP.setItem,R=SP.removeItem,LS=null,mem={};
-  var REG='tuSach.hoSo',CHUNG={'tuSach.fx':1,'tuSach.hoSo':1},TOI_DA=8;
+  var REG='tuSach.hoSo',CHUNG={'tuSach.fx':1,'tuSach.hoSo':1},TOI_DA=8,LOAI='tu-sach-chip-gau-kien/ho-so',NHIEU='oli/nhieu-ho-so',chet=false;   /* chet: đã bấm «Xoá sạch», trang không ghi gì nữa cho tới khi tải lại */
   try{LS=window.localStorage;G.call(LS,REG)}catch(e){LS=null}
   var raw={
     get:function(k){try{return LS?G.call(LS,k):(Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null)}catch(e){return null}},
-    set:function(k,v){try{if(LS)S.call(LS,k,String(v));else mem[k]=String(v);return true}catch(e){return false}},
+    set:function(k,v){if(chet)return false;try{if(LS)S.call(LS,k,String(v));else mem[k]=String(v);return true}catch(e){return false}},
     del:function(k){try{if(LS)R.call(LS,k);else delete mem[k]}catch(e){}},
     keys:function(){var o=[];try{if(LS){for(var i=0;i<LS.length;i++)o.push(LS.key(i))}else o=Object.keys(mem)}catch(e){}return o}};
   var HINH=['🐻','🐜','🐰','🐱','🐼','🦊','🐯','🐸','🐵','🦁','🐧','🐢'];
@@ -31,7 +31,7 @@
   function map(k){k=String(k);return CHUNG[k]||k.indexOf('hs.')===0?k:pre()+k}
   function rieng(st){try{return st!==window.sessionStorage}catch(e){return true}}
   SP.getItem=function(k){return G.call(this,rieng(this)?map(k):k)};
-  SP.setItem=function(k,v){return S.call(this,rieng(this)?map(k):k,v)};
+  SP.setItem=function(k,v){if(chet&&rieng(this))return;return S.call(this,rieng(this)?map(k):k,v)};
   SP.removeItem=function(k){return R.call(this,rieng(this)?map(k):k)};
   /* dữ liệu nhập từ tệp sao lưu: chỉ nhận những khoá đã biết và ép về đúng khuôn, phần còn lại bỏ */
   var MA=/^[A-Za-z0-9_-]{1,40}$/;
@@ -61,13 +61,24 @@
       reg.ds=reg.ds.filter(function(h){return h.id!==i});if(reg.dang===i)reg.dang=reg.ds[0].id;return luu(reg)},
     doc:function(i,k,d){try{var v=raw.get(pre(i)+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
     log:function(k,b,d,t,s){try{var a=this.doc(reg.dang,'nk',[]);if(!Array.isArray(a))a=[];a.push([Date.now(),String(k),String(b),+d||0,+t||0,+s||0]);if(a.length>600)a=a.slice(a.length-600);raw.set(pre()+'nk',JSON.stringify(a))}catch(e){}},
-    xuat:function(i){var h=null;this.ds().forEach(function(x){if(x.id===i)h=x});if(!h)return null;var o={loai:'tu-sach-chip-gau-kien/ho-so',v:1,luc:new Date().toISOString(),hoSo:{ten:h.ten,lop:h.lop,hinh:h.hinh,mau:h.mau},dl:{}},p=pre(i);
+    xuat:function(i){var h=null;this.ds().forEach(function(x){if(x.id===i)h=x});if(!h)return null;var o={loai:LOAI,v:1,luc:new Date().toISOString(),hoSo:{ten:h.ten,lop:h.lop,hinh:h.hinh,mau:h.mau},dl:{}},p=pre(i);
       raw.keys().forEach(function(k){if(k&&k.indexOf(p)===0){var v=sach(k.slice(p.length),raw.get(k));if(v!=null)o.dl[k.slice(p.length)]=v}});return o},
-    nhap:function(o){if(!o||typeof o!=='object'||o.loai!=='tu-sach-chip-gau-kien/ho-so'||!o.hoSo||typeof o.hoSo!=='object'||!o.dl||typeof o.dl!=='object')return {loi:'Tệp này không phải bản sao lưu hồ sơ của Tủ sách.'};
+    /* mọi hồ sơ trên máy trong một tệp, dùng cho «Chuyển sang máy khác» */
+    xuatNhieu:function(){var t=this,ds=[];t.ds().forEach(function(h){var o=t.xuat(h.id);if(o)ds.push({hoSo:o.hoSo,dl:o.dl})});return {loai:NHIEU,v:1,luc:new Date().toISOString(),ds:ds}},
+    nhap:function(o){
+      if(o&&typeof o==='object'&&o.loai===NHIEU){   /* tệp nhiều hồ sơ: nhận lần lượt, mỗi hồ sơ thành một hồ sơ mới; máy đầy thì dừng và báo còn sót mấy hồ sơ */
+        var ds=(Array.isArray(o.ds)?o.ds:[]).filter(function(x){return x&&typeof x==='object'&&x.hoSo&&typeof x.hoSo==='object'&&x.dl&&typeof x.dl==='object'}).slice(0,TOI_DA),xong=[],so=0,loi='';
+        if(!ds.length)return {loi:'Tệp này không có hồ sơ nào đọc được.'};
+        for(var i=0;i<ds.length;i++){var r=this.nhap({loai:LOAI,hoSo:ds[i].hoSo,dl:ds[i].dl});if(r.loi){loi=r.loi;break}xong.push(r.hoSo);so+=r.so}
+        return xong.length?{hoSo:xong[0],so:so,nhieu:xong,sot:ds.length-xong.length}:{loi:loi}}
+      if(!o||typeof o!=='object'||o.loai!==LOAI||!o.hoSo||typeof o.hoSo!=='object'||!o.dl||typeof o.dl!=='object')return {loi:'Tệp này không phải bản sao lưu hồ sơ của Oli.'};
       reg=doc();if(reg.ds.length>=TOI_DA)return {loi:'Đã đủ '+TOI_DA+' hồ sơ. Hãy xoá bớt một hồ sơ rồi thử lại.'};
       var h=moi(o.hoSo,reg.ds.length);reg.ds.push(h);if(!luu(reg))return {loi:'Trình duyệt không cho lưu dữ liệu.'};
       var p=pre(h.id),n=0;Object.keys(o.dl).slice(0,200).forEach(function(k){var v=typeof o.dl[k]==='string'&&o.dl[k].length<600000?sach(k,o.dl[k]):null;if(v!=null&&raw.set(p+k,v))n++});
-      return {hoSo:h,so:n}}
+      return {hoSo:h,so:n}},
+    /* «Xoá sạch»: xoá mọi hồ sơ, cài đặt chung và cả tiến độ lưu kiểu cũ (trang rời cùng địa chỉ). Sau lệnh này trang KHÔNG ghi thêm gì cho tới khi tải lại,
+       để số liệu còn nằm trong bộ nhớ của trang (điểm, ngọc…) không bị ghi ngược trở lại. Trả về số mục đã xoá. */
+    xoaSach:function(){var n=0;raw.keys().forEach(function(k){if(k&&(k.indexOf('hs.')===0||CHUNG[k]||/^(bk\.[a-z0-9-]{1,40}|tuSach\.[A-Za-z0-9]{1,12}|toan\d(Best|Read)|nk|oli)$/.test(k))){raw.del(k);n++}});chet=true;return n}
   };
   /* trong bản gộp, liên kết nội bộ mở ngay trong khung này (không nhảy ra cửa sổ ngoài) */
   document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(a&&a.target==='_top'&&a.origin===location.origin)a.target='_self'},true);
