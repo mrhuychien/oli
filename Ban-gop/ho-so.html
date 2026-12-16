@@ -2,6 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="hs.js"></script>
 <script src="hs-data.js"></script>
+<script src="co-vua/book.js"></script>
 <script>window.OLI_TRANG={hoSo:1}</script>
 <script src="oli.js"></script>
 <script src="oli-ui.js"></script>
@@ -185,7 +186,7 @@ dialog p{margin:0}
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var SACH=window.HS_SACH||[],NHOM=window.HS_NHOM||[],TRO=window.HS_TRO||[],THU=['CN','T2','T3','T4','T5','T6','T7'];
+var SACH=(window.HS_SACH||[]).concat(window.OliChessBook||[]),NHOM=window.HS_NHOM||[],TRO=window.HS_TRO||[],THU=['CN','T2','T3','T4','T5','T6','T7'];
 if(!window.HS){document.querySelector('main').innerHTML='<section class="card"><h2>Chưa mở được hồ sơ</h2><p class="note">Trang này cần tệp hs.js đi kèm.</p></section>';return}
 var ngay=function(t){var d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 var sao=function(n){return '<span class="sao1" aria-label="'+n+' sao">'+'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s></span>'};

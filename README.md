@@ -14,6 +14,25 @@ Mở `Ban-gop/index.html` để vào lớp của bé. Chọn lớp ở góc trá
 
 Hai hình dùng dữ liệu mẫu và bộ hình SVG của Oli. Hãy chạy trang để xem bố cục theo kích thước thiết bị, phông chữ và tiến độ thực của từng bé.
 
+## Cờ vua cùng Oli
+
+Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. Cả ba chặng đều mở sẵn. Bé có thể bắt đầu ở bài đầu hoặc chọn đúng kỹ năng muốn luyện.
+
+| Chặng | Bài | Thử thách | Nội dung |
+|---|---:|---:|---|
+| Cơ bản | 14 | 39 | Tìm ô, xếp quân, đi và bắt quân, thoát chiếu, nhập thành, phong cấp và bắt tốt qua đường |
+| Chiến thuật | 12 | 31 | Khai cuộc, đổi quân, đòn đôi, ghim, xiên, chiếu mở và các mẫu chiếu hết |
+| Nâng cao | 12 | 24 | Đối vua, tốt thông, tàn cuộc xe, phối hợp thí quân, chiếu hết trong hai và ba nước |
+
+- Chạm ô ở hai bài đầu. Trong các bài đi quân, chọn quân rồi chọn đích. Có thể kéo bằng chuột hoặc dùng phím mũi tên và Enter. Nhấn Gợi ý một lần để xem hướng dẫn, lần nữa để xem ô cần chọn.
+- Một số bài dùng biến mẫu. Nước đúng luật có thể chưa đúng yêu cầu. Với thế chiếu hết bắt buộc, công cụ dựng xét mọi nước đỡ và lưu một cách phòng thủ cho mỗi nước giải.
+- Mỗi bài hoàn thành nhận 1–3 sao tùy số câu tự giải ngay, cùng XP theo cách tính của Oli. Điểm cao nhất và các câu đã giải của bài dở lưu theo hồ sơ trong `bk.co-vua`, dùng chung chức năng sao lưu và khôi phục. Ván đấu tập chỉ tồn tại khi đang chơi và không tính XP.
+- Vào `#dau-tap` để đấu với Oli ở ba mức hoặc chơi hai người chung thiết bị. Máy chạy tại chỗ, giới hạn thời gian suy nghĩ và không có xếp hạng Elo. Đây là chế độ tập luyện, có đi lại, gợi ý và xoay bàn. Các trường hợp hòa được xử lý gồm hòa bí, thiếu quân thông dụng, lặp thế cờ và số nước không bắt quân hay đi tốt.
+- Liên kết thẳng có dạng `co-vua/index.html#bai-quan-ma`. Mỗi bài có mã cố định để giữ tiến độ khi đổi tên.
+
+Sửa nội dung và giao diện trong `_nguon/gop/co-vua/`. Chạy `node _nguon/tools/build-chess.cjs` để kiểm tra thế cờ, cập nhật bản tĩnh, danh mục `book.js` và lời giải `answers.js`. Chạy lần lượt `node _nguon/tools/test-chess-rules.cjs`, `node _nguon/tools/test-chess-course.cjs` và `node _nguon/tools/test-chess-opponent.cjs` để kiểm tra luật, lộ trình, điểm, sao lưu và đối thủ.
+
+
 ## Chơi theo bài học
 
 Vào **Phòng chơi**, chọn môn, bài và trò. Trong mỗi bài cũng có nút **Trò chơi** cạnh **Luyện tập**. Đóng trò chơi để tiếp tục thẻ hoặc câu đang làm.

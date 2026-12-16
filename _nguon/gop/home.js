@@ -5,16 +5,18 @@
   const art = window.oliIcon, O = window.OLI_LOI;
   const esc = value => String(value).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const books = new Map(HS_SACH.map(s => [s.u, s]));
+  const chess = {m:'chess',id:'co-vua',t:OliChessBook.t,u:OliChessBook.u};
+  books.set(chess.u,OliChessBook);
   const order = ['toan','tv','ta','tnxh','kh','lsdl','dd','th','cn'];
   const accent = {
-    tv:'#ff7162',ta:'#9666f5',dd:'#ff6090',tnxh:'#6ec337',kh:'#0fb998',
+    chess:'#14b8a0',tv:'#ff7162',ta:'#9666f5',dd:'#ff6090',tnxh:'#6ec337',kh:'#0fb998',
     cn:'#5f87ea',th:'#5b84ec',lsdl:'#05af9c',an:'#a36dee',mt:'#ff9c30',
     tc:'#4286e9',tn:'#11b59d',game:'#9262ef',thi:'#ffab1d',kns:'#ff657c',tdm:'#38b3ff',
     tien:'#ffae00',noi:'#9964f8',phon:'#7768fc',duan:'#ff9b25',khoa:'#18b99f',tin:'#15afa7'
   };
   const menu = [
     ['book','Học tập','learn'],['compass','Khám phá','mo-rong'],['game','Phòng chơi','phong-choi'],
-    ['map','Bản đồ','ban-do.html'],['target','Nhiệm vụ','nay'],['trophy','Xếp hạng','xh'],
+    ['chess','Cờ vua','co-vua/index.html'],['map','Bản đồ','ban-do.html'],['target','Nhiệm vụ','nay'],['trophy','Xếp hạng','xh'],
     ['medal','Huy hiệu','hh'],['shop','Cửa hàng','ch'],['more','Thêm','more']
   ];
   const sheet = $('#sheet');
@@ -24,7 +26,7 @@
     const href = key === 'learn' ? '#lop-'+grade : DAO[key] ? '#'+key : key.endsWith('.html') ? key : '';
     const tag = href ? 'a' : 'button';
     const action = href ? 'href="'+href+'"' : key === 'more' ? 'data-panel="more"' : 'data-oli="mo" data-t="'+key+'"';
-    return '<'+tag+' class="nav-item item-'+key.split('.')[0]+'" '+action+(page===key?' aria-current="page"':'')+'>'+art(icon)+'<span>'+label+'</span></'+tag+'>';
+    return '<'+tag+' class="nav-item item-'+key.split(/[./]/)[0]+'" '+action+(page===key?' aria-current="page"':'')+'>'+art(icon)+'<span>'+label+'</span></'+tag+'>';
   }
   function avatar(h) {
     const frame = OLI.khung(h.id);
@@ -97,7 +99,7 @@
     const explore = page==='mo-rong';
     const n = next(h,items);
     const title = explore?'Khám phá':h.ten?'Chào '+h.ten+'!':'Chào bạn nhỏ!';
-    const subtitle = explore?'Chín sổ tay để em học thêm điều mới':n.label;
+    const subtitle = explore?'Chín sổ tay và khóa học Cờ vua':n.label;
     const link = n.url;
     const button = n.resume?'Học tiếp':'Bắt đầu học';
     return '<section class="hero"><div><h1>'+esc(title)+'</h1><p>'+esc(subtitle)+'</p>'+
@@ -148,12 +150,12 @@
     const learn = page==='learn', play = page==='phong-choi';
     const items = learn ? DAO['lop-'+grade].so.slice().sort((a,b)=>order.indexOf(a.m)-order.indexOf(b.m)) :
       play ? Object.values(GAMES) : DAO['mo-rong'].so;
-    const subjects = learn ? [...items,GAMES['tv'+grade]] : items;
-    const label = learn?'Môn học của em':play?'Toán Vui và phòng thi':'Sổ tay mở rộng';
+    const subjects = learn ? [...items,GAMES['tv'+grade],chess] : [chess,...items];
+    const label = learn?'Môn học của em':play?'Cờ vua, Toán Vui và phòng thi':'Sổ tay mở rộng';
     const group = list => '<div class="subjects">'+list.map(b=>card(h,b)).join('')+'</div>';
     document.title = (learn?'Lớp '+grade:play?'Phòng chơi':'Khám phá')+' · Oli';
     $('#main').classList.toggle('compact',compact);
-    $('#main').innerHTML = (play?'<section id="mg-launch" class="mg-launch">'+gameShelf(h)+'</section>':banner(h, learn ? items.concat(CHUNG) : items, s))+
+    $('#main').innerHTML = (play?'<section id="mg-launch" class="mg-launch">'+gameShelf(h)+'</section>':banner(h, learn ? items.concat(CHUNG,chess) : items.concat(chess), s))+
       '<div id="subjects" class="heading" tabindex="-1"><h2>'+label+'</h2><button class="view-mode" type="button" data-mode></button></div>'+
       group(subjects)+(learn?'<h2 class="extra">Năng khiếu và trải nghiệm</h2>'+group(CHUNG):'');
     updateMode();
@@ -177,7 +179,7 @@
       grades: ['Chọn lớp',[1,2,3,4,5].map(i=>'<a class="row" href="#lop-'+i+'" '+(i===grade?'aria-current="true"':'')+'>'+art('bag')+'Lớp '+i+active(i===grade)+'</a>').join('')],
       accounts: ['Hồ sơ học tập',HS.ds().map(x=>'<button class="row" data-profile="'+x.id+'">'+avatar(x)+esc(HS.goi(x))+active(x.id===h.id)+'</button>').join('')+
         '<a class="text-link" href="ho-so.html">Xem tiến độ và quản lý hồ sơ '+art('right')+'</a>'],
-      more: ['Tiện ích',menu.filter(m=>['ban-do.html','xh','hh','ch'].includes(m[2])).map(navItem).join('')+settings],
+      more: ['Tiện ích',menu.filter(m=>['co-vua/index.html','ban-do.html','xh','hh','ch'].includes(m[2])).map(navItem).join('')+settings],
       settings: ['Cài đặt','<form id="preferences"><label>Tên hiển thị<input name="name" maxlength="24" value="'+esc(h.ten)+'" placeholder="'+esc(HS.goi(h))+'"></label>'+
         '<label class="switch">Chuyển động minh họa<input name="motion" type="checkbox" '+(document.body.classList.contains('still')?'':'checked')+'></label>'+
         '<a href="ho-so.html#phu-huynh">Dành cho phụ huynh</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a>'+

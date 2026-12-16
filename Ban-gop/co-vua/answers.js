@@ -1,0 +1,2 @@
+// Tự tạo bởi build-chess.cjs
+globalThis.OliMates = {"chieu-het-0":[["b5b7"]],"chieu-het-2":[["b1a1"]],"chieu-hang-cuoi-0":[["e1e8"]],"chieu-hang-cuoi-1":[["d7d1"]],"mau-chieu-het-0":[["d7g7"]],"mau-chieu-het-1":[["b1b8"]],"mau-chieu-het-2":[["e5f7"]],"vua-ho-tro-0":[["b7b8"]],"vua-ho-tro-1":[["c7g7"]],"chieu-het-hai-0":[["f6g6","h8g8","a7a8"]],"chieu-het-hai-1":[["e8c8","b1a1","c8c1"]],"chieu-het-ba-0":[["h5g6","g8f8","b1e1","f8g8","e1e8"]],"chieu-het-ba-1":[["f7h6","g8h8","c4g8","f8g8","h6f7"]]};

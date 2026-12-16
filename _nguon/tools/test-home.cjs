@@ -14,11 +14,12 @@ for(const key of ['lop-1','lop-2','lop-3','lop-4','lop-5','mo-rong','phong-choi'
   const d=env.DAO[key];
   const expected=key==='phong-choi' ? Object.values(env.GAMES) :
     d.so.concat(key==='mo-rong'?[]:[...env.CHUNG,env.GAMES[d.choi[0]]]);
-  assert.deepEqual(urls.sort(),Array.from(expected,b=>b.u).sort(),key);
+  assert.deepEqual(urls.sort(),Array.from(expected,b=>b.u).concat('co-vua/index.html').sort(),key);
+  assert.match(el('#navigation').innerHTML,/co-vua\/index\.html/);
   assert.doesNotMatch(el('#main').innerHTML,/undefined|NaN|href="https?:/);
   urls.forEach(u=>all.add(u.split('#')[0]));
 }
-assert.equal(all.size,51);
+assert.equal(all.size,52);
 route('#lop-1');
 assert.equal(hrefs()[0],'st/toan1.html#bai-1');
 click('document',{panel:'grades'});

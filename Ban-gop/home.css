@@ -164,7 +164,7 @@ main { min-width:0; container-type:inline-size }
   .rail { inset:auto 0 0; border:none; border-top:2px solid var(--edge); width:100%; height:auto; padding:5px 6px calc(5px + env(safe-area-inset-bottom)); overflow:visible }
   #navigation { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px }
   .item-more { display:flex }
-  .logo,.foot,.rail .item-hh,.rail .item-ch,.rail .item-xh,.rail .item-ban-do,.item-nay::before { display:none }
+  .logo,.foot,.rail .item-hh,.rail .item-ch,.rail .item-xh,.rail .item-co-vua,.rail .item-ban-do,.item-nay::before { display:none }
   .rail .item-nay { margin:0 }
   .rail .nav-item { font-size:clamp(10px,2.8vw,13px); min-width:0; letter-spacing:-.2px; text-align:center }
   .toolbar { min-height:76px; gap:8px }
