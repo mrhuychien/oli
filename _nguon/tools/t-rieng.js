@@ -49,7 +49,7 @@ module.exports=async(page,shot)=>{
   a=await page.evaluate(()=>({h1:document.querySelector('h1').textContent,the:document.querySelectorAll('main .card').length,script:document.scripts.length,ve:document.querySelector('a.ve').getAttribute('href'),
     hs:[...document.querySelectorAll('main a')].map(x=>x.getAttribute('href')),chu:document.body.innerText,khoa:Object.keys(localStorage).length,ck:document.cookie}));
   ok('quyền riêng tư: 7 thẻ nội dung, không có script nào, không đụng bộ nhớ hay cookie',a.h1==='Quyền riêng tư'&&a.the===7&&a.script===0&&a.ck==='',{the:a.the,script:a.script,ck:a.ck});
-  ok('quyền riêng tư: nói đủ các ý chính và có lối về bản đồ, sang Hồ sơ',a.ve==='index.html'&&a.hs.includes('ho-so.html')&&['không gửi tên hay việc học','Lưu ở đâu','địa chỉ IP','giọng đọc','claude.ai','Chuyển sang máy khác','Xoá sạch dữ liệu Oli','biệt danh','15/12/2026'].every(x=>a.chu.includes(x)),a.hs);
+  ok('quyền riêng tư: nói đủ các ý chính và có lối về bản đồ, sang Hồ sơ',a.ve==='index.html'&&a.hs.includes('ho-so.html')&&['không gửi tên hay việc học','Lưu ở đâu','địa chỉ IP','giọng đọc','Chữ bé tự gõ','thì chưa nằm trong tệp này','Chuyển sang máy khác','Xoá sạch dữ liệu Oli','biệt danh'].every(x=>a.chu.includes(x))&&!a.chu.includes('claude.ai'),a.hs);
   ok('quyền riêng tư: không tràn ngang',!(await tran()));
   await shot(W+'-02-quyen-rieng-tu');await page.screenshot({path:'/tmp/s/rieng-'+W+'-02-quyen-rieng-tu-ca-trang.jpg',fullPage:true,type:'jpeg',quality:78});
 

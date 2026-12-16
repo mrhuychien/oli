@@ -1,15 +1,16 @@
 # Oli – tủ sổ tay học tập tiểu học
 
-Bộ web tĩnh cho học sinh lớp 1–5: bản đồ các đảo lớp, 34 sổ tay (990 bài), Toán Vui lớp 1–2, hồ sơ từng bé và nhiệm vụ hằng ngày.
+Bộ web tĩnh cho học sinh lớp 1–5: bản đồ các đảo lớp, 34 sổ tay (990 bài), Toán Vui lớp 1–2, 15 app lớp 3–5 bản gốc (sổ tay Toán, Tiếng Việt, Khoa học, Lịch sử và Địa lí, Tin học 3–4, Toán Vui 3–5, Phòng thi), hồ sơ từng bé và nhiệm vụ hằng ngày.
 Không cần máy chủ hay cơ sở dữ liệu; tiến độ học lưu ngay trong trình duyệt.
 
-Bản đang chạy: https://claude.ai/artifact/NF4ZJwztNWjvWQ6ehhHGcK
+Bản artifact trên claude.ai: https://claude.ai/artifact/NF4ZJwztNWjvWQ6ehhHGcK (dựng ngày 15/12/2026; ở đó 15 app lớp 3–5 bản gốc vẫn là liên kết ngoài).
+Thư mục `Ban-gop` đặt được ở máy chủ tĩnh bất kì, ví dụ Cloudflare Pages (không cần bước build, thư mục xuất là `Ban-gop`).
 
 ## Trong repo có gì
 
 | Thư mục / tệp | Là gì |
 |---|---|
-| `Ban-gop/` | Bản gộp chạy trong một trang (tủ + mọi sổ tay + trò chơi + hồ sơ). Đây là cửa vào chính, trùng với bản đang chạy. |
+| `Ban-gop/` | Bản gộp chạy trong một trang (tủ + mọi sổ tay + trò chơi + hồ sơ). Đây là cửa vào chính. `Ban-gop/app/` chứa 15 app lớp 3–5 bản gốc. |
 | `00-Tu-So-Tay/` | Tủ sổ tay (bản đồ, đảo lớp, kệ sách) ở dạng rời. |
 | `Lop1/` … `Lop5/`, `MoRong/`, `Chung/` | Từng sổ tay, trò chơi ở dạng rời, mở riêng được. |
 | `_nguon/` | Mã nguồn: `shared/` (khung sổ tay), `data/` (bài học), `gop/` (Oli, hồ sơ), `hub/` (đảo lớp, bản đồ), `tools/` (script dựng và test). |
@@ -32,11 +33,12 @@ Trang `Ban-gop/quyen-rieng-tu.html` nói rõ điều này cho phụ huynh, nên 
 - Bản gộp không gọi máy chủ nào ngoài nơi đặt trang; phông chữ nằm sẵn trong gói. `_nguon/tools/build-gop.js` (mục 5) làm hỏng lượt dựng nếu xuất hiện địa chỉ ngoài chưa được phép.
 - Đừng gắn công cụ đo lường, quảng cáo, phông chữ hay script của bên thứ ba. Đặt trang ở Cloudflare Pages thì đừng bật Web Analytics, vì tính năng ấy tự chèn một đoạn script đo lường vào trang.
 - Trang Hồ sơ có mục «Dành cho phụ huynh»: chuyển hồ sơ sang máy khác, sao lưu, nhận hồ sơ, xoá sạch. Các việc này nằm sau một phép tính dành cho người lớn; đó là gờ giảm tốc, không phải khoá bảo mật.
+- 15 app trong `Ban-gop/app/` nạp `hs.js` nên tiến độ ở đó cũng tách theo từng bé và xoá được, nhưng chưa nằm trong tệp sao lưu và chuyển máy; trang Quyền riêng tư đã ghi rõ.
 - Thêm tài khoản, đồng bộ qua máy chủ hay đổi cách lưu thì sửa trang Quyền riêng tư trước. Trang ấy chưa có luật sư đọc và chưa ghi thông tin liên hệ.
 
-Phông Baloo 2, Nunito và Playwrite VN dùng theo giấy phép SIL Open Font License 1.1; tệp `LICENSE-*.txt` nằm cạnh tệp phông trong từng thư mục `fonts/`.
+Phông Baloo 2, Nunito, Playwrite VN và Be Vietnam Pro dùng theo giấy phép SIL Open Font License 1.1; tệp `LICENSE-*.txt` nằm cạnh tệp phông trong từng thư mục `fonts/`.
 
 ## Chưa có trong repo
 
-- 15 app lớp 3–5 và Phòng thi bản gốc (Toán, Tiếng Việt, Khoa học, Lịch sử và Địa lí, Tin học 3–4, Toán Vui 3–5). Tủ mới chỉ liên kết sang chúng.
+- Gói gốc `Tu-Sach-Bo-Khoai.zip` mà `_nguon/tools/chuyen_app_cu.py` đọc vào để đưa 15 app lớp 3–5 sang `Ban-gop/app/`. Bản đã chuyển thì có trong repo.
 - Bộ ảnh và mã gốc mà các script trong `_nguon/tools` đọc vào khi dựng. Các script này viết cho thư mục làm việc `/home/claude/bk`, nên muốn dựng lại ở máy khác phải sửa đường dẫn và đặt bộ nguồn gốc vào đúng chỗ (xem `DOC-TRUOC.txt`).

@@ -85,7 +85,7 @@ for(const [g,dir,n,khoa,ten] of [['g1','Lop1/Toan-Vui-1','lop-1','toan1Best','To
      Trang Quyền riêng tư cam kết: phông chữ, hình, script đều nằm trong gói; không quảng cáo, không công cụ đo lường của bên thứ ba.
      Vì vậy mọi địa chỉ ngoài xuất hiện trong tệp của gói đều làm hỏng lượt dựng, trừ danh sách cho phép dưới đây.
      Muốn thêm một địa chỉ ngoài: cân nhắc kĩ, SỬA TRANG QUYỀN RIÊNG TƯ TRƯỚC (work/gop/quyen-rieng-tu.html), rồi mới thêm vào danh sách. */
-  const NGOAI_OK=new Set(['claude.ai','www.w3.org']);   // claude.ai: liên kết <a> tới 15 app lớp 3–5 bản cũ và Phòng thi; www.w3.org: tên không gian XML của SVG, không phải lệnh tải
+  const NGOAI_OK=new Set(['www.w3.org']);   // www.w3.org: tên không gian XML của SVG, không phải lời gọi mạng. Từ 16/12/2026 15 app lớp 3–5 nằm ở Ban-gop/app nên claude.ai không còn được phép.
   const la={};(function walk(d){for(const f of fs.readdirSync(d)){const p=d+'/'+f;if(fs.statSync(p).isDirectory()){walk(p);continue}
     if(!/\.(html?|js|mjs|css|svg|json|webmanifest)$/i.test(f))continue;const t=fs.readFileSync(p,'utf8');
     for(const m of t.matchAll(/\bhttps?:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gi)){const host=m[1].toLowerCase();if(!NGOAI_OK.has(host))(la[host]=la[host]||new Set()).add(p.replace(OUT+'/',''))}
