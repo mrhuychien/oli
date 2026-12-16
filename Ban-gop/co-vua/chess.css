@@ -58,16 +58,22 @@ nav a[aria-current=page] { color:var(--green); background:#fff; box-shadow:0 2px
 .section-heading h2 { font-size:29px }
 .section-heading span { color:var(--muted) }
 .chips { display:none }
-.levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; align-items:start; margin-bottom:45px }
+.levels { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; align-items:start; margin-bottom:45px }
 .tone-0 { --accent:#007962; --soft:#e1f9ef; --solid:#38cda1 }
 .tone-1 { --accent:#2466bd; --soft:#e3f3ff; --solid:#5fb2ff }
+.tone-3 { --accent:#9e5009; --soft:#fff1cf; --solid:#ffbf3e }
+.elite-hero { background:linear-gradient(105deg,#fff3cf 22%,#ffdeba 67%,#ffc19b) }
+.elite-hero .copy h1,.elite-hero .copy p { color:#753909 }
+.elite-hero .primary { background:#a95110; border-color:#a95110; box-shadow:0 4px #803808 }
+.elite-hero .landscape .hills { filter:hue-rotate(-48deg) }
+.elite-hero~.levels .tone-3 { border-color:#ffc655; box-shadow:0 4px #ffe5ab }
 .tone-2 { --accent:#7b4ac7; --soft:#f2ebff; --solid:#ad85fa }
 .stage { padding:8px; border:2px solid var(--edge); border-radius:23px; box-shadow:0 3px #233e5409 }
-.level-title { background:var(--soft); border-radius:15px; gap:14px; padding:16px }
-.level-title .piece { width:59px; height:59px; padding:3px; background:var(--solid); border-radius:19px; transform:rotate(-6deg); box-shadow:inset 0 -5px #19395818 }
-.level-title h2 { margin-top:2px; font-size:26px }
+.level-title { background:var(--soft); border-radius:15px; gap:10px; padding:13px 10px }
+.level-title .piece { width:50px; height:50px; padding:3px; background:var(--solid); border-radius:19px; transform:rotate(-6deg); box-shadow:inset 0 -5px #19395818 }
+.level-title h2 { margin-top:2px; font-size:23px }
 .list { padding:8px 0 0 }
-.row { gap:12px; min-height:58px; line-height:1.25; font-weight:800; padding:10px 12px; border-radius:14px }
+.row { gap:8px; min-height:61px; font-size:15px; line-height:1.28; font-weight:800; padding:9px 7px; border-radius:14px }
 .index { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#eef3f7; font-size:14px; flex:none; color:#61748a; font-weight:900 }
 .row:hover,.row.pending { background:var(--soft); color:var(--accent) }
 .row.passed .index,.row.pending .index { background:var(--accent); color:white }
@@ -181,6 +187,26 @@ dialog .actions { margin:20px 0 5px }
   body:not(.still) .hinted svg { animation:pop .25s ease-out }
   @keyframes pop { 0% { opacity:.5; transform:scale(.9) } 100% { opacity:1; transform:none } }
 }
+.analysis-line,.replay { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.analysis-line { color:var(--muted); margin-bottom:12px; font-size:14px }
+.analysis-line b { color:var(--green) }
+#playback { border:2px solid var(--edge); border-radius:16px; margin:0 0 15px; text-align:center; padding:10px 12px }
+#playback .caption { font-size:16px; font-weight:900 }
+.replay { color:var(--muted); font-size:14px }
+.replay button { display:grid; place-items:center; border-radius:12px; width:46px; height:42px; background:#e4f8f1; color:var(--green) }
+.replay button:disabled { background:#edf1f5; color:var(--muted) }
+@media(min-width:1021px) {
+  .wrap:has(.levels),header .wrap { width:min(1240px,95%) }
+  .level-title .cap { font-size:12px; letter-spacing:.45px }
+}
+@media(max-width:1120px) {
+  .levels { gap:9px }
+  .stage { padding:5px }
+  .level-title { gap:7px; padding:10px 7px }
+  .level-title .piece { width:39px; height:39px }
+  .level-title h2 { font-size:21px }
+  .row { padding-inline:4px }
+}
 @media(max-width:1020px) {
   .hero { margin-top:22px; padding:25px 3% }
   .hero p { font-size:16px }
@@ -196,6 +222,15 @@ dialog .actions { margin:20px 0 5px }
   .coach p::before { display:none }
   .question h2 { font-size:22px }
   .btn { padding:12px }
+}
+@media(min-width:801px) and (max-width:1020px) {
+  .levels { grid-template-columns:1fr 1fr }
+  .chips { display:flex; gap:12px; margin-bottom:16px }
+  .chips button { flex:1; padding:11px 4px; border-radius:12px; background:#eef4f7 }
+  .chips button[aria-pressed=true] { background:#d9f6ec; color:var(--green) }
+  .levels .stage { display:none }
+  .levels .stage.current { display:block; grid-column:1/-1 }
+  .list { display:grid; grid-template-columns:repeat(2,1fr); gap:0 16px }
 }
 @media(max-width:800px) {
   .levels { grid-template-columns:1fr }
@@ -244,6 +279,10 @@ dialog .actions { margin:20px 0 5px }
   .stats .streak { display:none }
 }
 @media(max-width:550px) {
+  .chips { display:grid; grid-template-columns:repeat(2,1fr); gap:3px }
+  .chips button { font-size:14px; padding:9px 2px }
+  .analysis-line { margin:0 0 8px }
+  #playback { margin-bottom:12px }
   .stats a { width:33px; height:33px; font-size:19px }
   .stats span { white-space:nowrap; gap:2px; font-size:13px }
   .stats svg { width:19px; height:21px }

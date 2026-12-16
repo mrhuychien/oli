@@ -14,7 +14,7 @@
   const stars=n=>`<span class="stars" aria-label="${n} sao">${art('star').repeat(n)}</span>`;
   const link=l=>'#bai-'+l.id;
   const button=(a,text,cls='')=>`<button data-action="${a}" class="btn ${cls}">${text}</button>`;
-  const number=i=>String(i+1).padStart(2,'0');
+  const roadmap=level=>level===3?'#sieu-nang-cao':'#lo-trinh';
   const band=i=>'tone-'+i;
   let board,pos,session,task,game,flipped,last,hint,feedback,busy,timer,done,award;
   let match={level:1,side:'w',local:false};
@@ -50,27 +50,30 @@
     document.title='Cờ vua cùng Oli';
     const resume=C.resume(),count=C.lessons.filter(C.score).length;
     const total=C.lessons.length, tasks=C.lessons.reduce((n,l)=>n+l.tasks.length,0);
+    const featured=location.hash==='#sieu-nang-cao';
+    const active=featured && resume.level!==3 ? C.lessons.find(l=>l.level===3 && !C.score(l)) || C.lessons.find(l=>l.level===3) : resume;
     const levels=C.levels.map(({name,icon,lessons},i)=>{
       const done=lessons.filter(C.score).length;
       return `<section class="stage ${band(i)}" data-level="${i}">
         <div class="level-title">${piece(icon)}
           <div><span class="cap">Chặng ${i+1} · ${done}/${lessons.length} bài</span><h2>${name}</h2></div>
         </div>
-        <div class="list">${lessons.map((l,j)=>`<a href="${link(l)}" class="row ${C.score(l)?'passed':l.id===resume.id?'pending':''}">
+        <div class="list">${lessons.map((l,j)=>`<a href="${link(l)}" class="row ${C.score(l)?'passed':l.id===active.id?'pending':''}">
           <span class="index">${C.score(l)?art('check'):j+1}</span><span>${l.title}</span>${C.score(l)?stars(C.score(l)):art('right')}
         </a>`).join('')}</div>
       </section>`;
     }).join('');
-    main.innerHTML=`<section class="hero">
-        <div class="copy"><h1>Cờ vua cùng Oli</h1>
-          <p>${total} bài học · ${tasks} thử thách trên bàn cờ</p>
-          <a class="btn primary" href="${link(resume)}">${count===total?'Ôn lại':count || C.last?'Học tiếp':'Bắt đầu học'}${art('next')}</a>
+    main.innerHTML=`<section class="hero${featured?' elite-hero':''}">
+        <div class="copy"><h1>${featured?'Siêu nâng cao':'Cờ vua cùng Oli'}</h1>
+          <p>${featured?'Chặng 4 · '+C.levels[3].lessons.length+' bài · '+OliElite.reduce((n,l)=>n+l.tasks.length,0)+' thử thách':total+' bài học · '+tasks+' thử thách trên bàn cờ'}</p>
+          <a class="btn primary" href="${link(active)}">${C.score(active)?'Ôn lại':(featured ? C.last===active.id : count || C.last)?'Học tiếp':'Bắt đầu học'}${art('next')}</a>
         </div>${landscape()}
       </section>
       <div class="section-heading"><h2>Lộ trình của em</h2><span>${count}/${total} bài đã học</span></div>
       <div class="chips" role="group" aria-label="Chọn chặng">${C.levels.map((l,i)=>`<button data-stage="${i}">${l.name}</button>`).join('')}</div>
       <div class="levels">${levels}</div>`;
-    showStage(selectedLevel);
+    showStage(featured?3:selectedLevel);
+    if(featured)document.title='Siêu nâng cao · Cờ vua cùng Oli';
   }
   function showStage(i){
     selectedLevel=i;
@@ -121,7 +124,8 @@
   }
   function paint(){
     board.paint({pos,flip:flipped,last,hint,locked:busy || !!done,tap:!!task?.q.squares});
-    const turn=task?.q.squares?'Chạm vào một ô':done?(session?'Đã giải đúng':'Kết thúc ván'):
+    const replay=done && task && task.cursor<task.steps.length-1;
+    const turn=replay?'Xem lại':task?.q.squares?'Chạm vào một ô':done?(session?'Đã giải đúng':'Kết thúc ván'):
       (busy?'Oli đang nghĩ…':names[pos.turn]+' đi'+(R.check(pos)?' · Đang bị chiếu':''));
     $('#turn').innerHTML=piece((task?.q.squares ? task.side:pos.turn)==='w'?'P':'p')+turn;
   }
@@ -134,12 +138,25 @@
     const {l,prior}=session;
     selectedLevel=l.level;
     document.title=l.title+' · Cờ vua · Oli';
-    frame(`<div class="eyebrow ${band(l.level)}"><a href="#lo-trinh">${back}${C.levels[l.level].name}</a><span>Bài ${l.i+1} / ${C.levels[l.level].lessons.length}</span></div>
+    frame(`<div class="eyebrow ${band(l.level)}"><a href="${roadmap(l.level)}">${back}${C.levels[l.level].name}</a><span>Bài ${l.i+1} / ${C.levels[l.level].lessons.length}</span></div>
       <h1>${l.title}</h1><div class="coach"><img src="../oli-sprout.svg" alt=""><p>${l.intro}</p></div>
       <div class="meter">${l.tasks.map((_,i)=>`<i class="${i<prior.length?'filled':i===prior.length?'now':''}"></i>`).join('')}</div>
       <div class="question"><span class="cap">Thử thách ${prior.length+1} / ${l.tasks.length} · ${task.q.squares?'Tìm ô':'Em cầm '+B.color(task.side)}</span><h2>${task.q.prompt}</h2></div>`);
     practice();
     scrollTo(0,0);
+  }
+  // Xem lại nước của cả hai bên mà không chấm lại bài hay phát thưởng.
+  function review(index) {
+    const steps=task.steps;
+    if(!done || !steps[index])return;
+    task.cursor=index;
+    pos=steps[index].pos;
+    last=steps[index].move;
+    paint();
+    $('#playback .caption').textContent=index ? names[steps[index-1].pos.turn]+' · '+B.describe(steps[index-1].pos,last) : 'Thế xuất phát';
+    $('#playback .count').textContent=index+' / '+(steps.length-1);
+    $('[data-action="previousMove"]').disabled=index===0;
+    $('[data-action="nextMove"]').disabled=index===steps.length-1;
   }
   function practice(){
     paint();
@@ -153,18 +170,32 @@
         <h2>${art('check')}${award?'Hoàn thành bài học!':'Đúng rồi!'}</h2>
         <p>${q.why}</p>
         ${award?`<div class="prize">${stars(award.rating)}<b>+${award.xp} XP</b><span>Tự giải ${award.right}/${l.tasks.length} câu</span></div>`:''}</section>
+        ${task.steps.length>2?`<div id="playback"><div class="caption"></div><div class="replay">
+          <button data-action="previousMove" aria-label="Xem nước trước">${back}</button>
+          <span>Xem lại · <b class="count"></b></span>
+          <button data-action="nextMove" aria-label="Xem nước sau">${art('right')}</button>
+        </div></div>`:''}
         <div class="actions">${award?button('again','Học lại'):''}
-        ${!award?button('next','Câu tiếp theo'+art('next'),'primary'):`<a class="btn primary" href="${next?link(next):'#lo-trinh'}">${next?'Bài tiếp theo':'Xem lộ trình'}${art('next')}</a>`}</div>`;
+        ${!award?button('next','Câu tiếp theo'+art('next'),'primary'):`<a class="btn primary" href="${next?link(next):roadmap(l.level)}">${next?'Bài tiếp theo':'Xem lộ trình'}${art('next')}</a>`}</div>`;
+      if(task.steps.length>2)review(task.steps.length-1);
       stats();
       const c=controls.querySelector('.primary');
       c.focus({preventScroll:true});
       c.scrollIntoView({block:'nearest'});
     } else {
-      controls.innerHTML=`<div id="comment" role="status"></div>
+      const progress=task.total>1?`<div class="analysis-line"><b>Nước ${Math.min(task.total,Math.ceil(task.steps.length/2))}/${task.total}</b><span>${q.mateIn?'Chiếu hết bắt buộc':'Biến mẫu'}</span></div>`:'';
+      controls.innerHTML=`${progress}<div id="comment" role="status"></div>
         <div class="actions">${button('retry','Làm lại')+button('hint',bulb+(task.seen?(q.squares?'Chỉ ô đúng':'Chỉ nước đi'):'Gợi ý'),'soft')}</div>
         <p class="help">${q.squares?'Chạm ô đúng để trả lời.':'Chọn quân rồi chạm ô đích. Các chấm tròn chỉ nước đi hợp lệ.'}</p>`;
       notice();
     }
+  }
+  function clue(){
+    const m=task.lines[0][0], start=m.slice(0,2), next=R.move(pos,m);
+    const unit=B.pieceName(pos.board[start]);
+    const action=R.check(next) ? (R.legal(next).length?'tạo một nước chiếu':'chiếu hết') :
+      m[4]?'phong cấp đúng quân':pos.board[m.slice(2,4)]?'bắt quân đối phương':'đổi vị trí để chuẩn bị bước tiếp theo';
+    return unit+' ở '+start+' có thể '+action+'. Em thử tìm ô đến nhé.';
   }
   function hintLesson(){
     task.assisted=true;
@@ -173,7 +204,7 @@
       feedback={kind:'tip',text:B.describe(pos,hint)+'. Em thử làm theo trên bàn cờ nhé.'};
     }else{
       task.seen=true;
-      feedback={kind:'tip',text:task.q.hint};
+      feedback={kind:'tip',text:task.steps.length===1 ? task.q.hint : clue()};
     }
     practice();
   }
@@ -182,15 +213,20 @@
     if(game) return gameMove(m);
     const result=C.step(task,m);
     if(result.wrong){
-      task.assisted=true;
+      const trap=task.q.traps?.[m];
+      const alternative=trap && R.move(pos,m);
+      if(!alternative || !R.check(alternative) || R.legal(alternative).length)task.assisted=true;
       const text=task.q.squares?'Em vừa chọn ô '+m+'. Thử tìm lại theo cột và hàng nhé.':
         B.describe(pos,m)+' đúng luật. Em thử tìm nước khác để đạt mục tiêu của câu nhé.';
-      feedback={kind:'try',text};
+      feedback={kind:'try',text:trap || text};
       practice();
       return;
     }
     hint='';last=m;
-    if(!task.q.squares)pos=R.move(pos,m);
+    if(!task.q.squares){
+      pos=R.move(pos,m);
+      task.steps.push({pos,move:m});
+    }
     if(result.reply){
       busy=true;
       feedback={kind:'tip',text:'Đúng rồi! Đợi Oli đáp lại nhé.'};
@@ -199,14 +235,18 @@
         const reply=result.reply;
         const desc=B.describe(pos,reply);
         pos=R.move(pos,reply);last=reply;busy=false;
-        feedback={kind:'tip',text:'Oli đi '+desc+'. Tiếp tục kế hoạch của em nhé!'};
+        task.steps.push({pos,move:reply});
+        if(result.complete) return complete();
+        task.seen=false;
+        feedback={kind:'tip',text:'Oli đi '+desc+'. Đến lượt em.'};
         practice();
       },480);
-    } else {
-      done=true;
-      award=C.finish(session,!task.assisted);
-      practice();
-    }
+    } else complete();
+  }
+  function complete(){
+    done=true;
+    award=C.finish(session,!task.assisted);
+    practice();
   }
 
   function setting(name,values,active) {
@@ -296,6 +336,7 @@
     $('#map').setAttribute('aria-current',hash==='#dau-tap'?'false':'page');
     $('#match').setAttribute('aria-current',hash==='#dau-tap'?'page':'false');
     stats();
+    if(hash==='#lo-trinh' && selectedLevel===3)selectedLevel=C.resume().level;
     if(lesson){session=C.start(lesson);prepare()}
     else if(hash==='#dau-tap')lobby();
     else map();
@@ -305,6 +346,8 @@
   const actions={
     close:()=>dialog.close(),
     pieces:reference,
+    previousMove:()=>review(task.cursor-1),
+    nextMove:()=>review(task.cursor+1),
     flip:()=>{flipped=!flipped;paint();if(!game && !task) $('#turn').textContent='Trắng đi trước'},
     next:()=>prepare(),
     again:()=>{session=C.start(session.l,true);prepare()},
@@ -332,7 +375,13 @@
     const el=e.target.closest('button');
     if(!el || el.disabled)return;
     const d=el.dataset;
-    if(d.stage!==undefined)showStage(+d.stage);
+    if(d.stage!==undefined) {
+      showStage(+d.stage);
+      if(location.hash!==roadmap(selectedLevel)){
+        history.replaceState(null,'',roadmap(selectedLevel));
+        map();
+      }
+    }
     if(d.promotion){dialog.close();play(d.promotion)}
     if(d.option){
       match[d.option]=d.option==='local'?d.value==='true':d.option==='level'?+d.value:d.value;

@@ -5,7 +5,8 @@
   const levels = [
     {name:'Cơ bản', icon:'P', lessons:OliBasics},
     {name:'Chiến thuật', icon:'N', lessons:OliTactics},
-    {name:'Nâng cao', icon:'Q', lessons:OliMaster}
+    {name:'Nâng cao', icon:'Q', lessons:OliMaster},
+    {name:'Siêu nâng cao', icon:'K', lessons:OliElite}
   ];
   const lessons = levels.flatMap(({lessons},level)=>lessons.map((l,i)=>({...l,level,i})));
   const key = 'bk.co-vua';
@@ -49,14 +50,14 @@
     const q=l.tasks[prior.length];
     const pos=R.read(q.fen==='start' ? R.START : q.fen);
     const lines=q.lines || OliMates[l.id+'-'+prior.length] || (q.accept || q.squares).map(m=>[m]);
-    return {q,pos,lines,side:pos.turn,assisted:false};
+    return {q,pos,lines,side:pos.turn,assisted:false,steps:[{pos,move:''}],total:Math.ceil(lines[0].length/2)};
   }
   function step(state,m) {
     const valid=state.lines.filter(line=>line[0]===m);
     if (!valid.length) return {wrong:true};
     const reply=valid[0][1];
     if (reply) state.lines=valid.filter(line=>line[1]===reply).map(line=>line.slice(2));
-    return {reply};
+    return {reply,complete:valid[0].length<=2};
   }
   function finish(session,clean) {
     if (HS.dang().id!==owner) {location.reload();return}

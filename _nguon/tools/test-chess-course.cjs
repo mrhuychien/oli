@@ -7,7 +7,7 @@ const {load,read} = require('./fixture-oli.cjs');
 const memory = new Map();
 function open(storage=memory) {
   const {env} = load('index.html',storage);
-  for (const name of ['rules','basics','tactics','master','answers','course']) {
+  for (const name of ['rules','basics','tactics','master','elite','answers','course']) {
     const filename = 'co-vua/'+name+'.js';
     vm.runInContext(read(filename),env,{filename});
   }
@@ -16,7 +16,8 @@ function open(storage=memory) {
 
 const env = open();
 const {OliRules:R,OliCourse:C,HS,OLI,OliChessBook:book} = env;
-assert.equal(C.levels.length,3);
+assert.equal(C.levels.length,4);
+assert.equal(C.levels[3].lessons.length,12);
 assert.ok(C.levels.every(level=>level.lessons.length));
 assert.deepEqual(Array.from(book.b,b=>b[0]),Array.from(C.lessons,l=>l.id));
 assert.equal(new Set(C.lessons.map(l=>l.id)).size,C.lessons.length);
@@ -38,7 +39,8 @@ function solve(session) {
     variants++;
     const state = C.task(session);
     assert.equal(state.pos.turn,state.side);
-    assert.equal(line.length%2,1,label);
+    const keys=[C.positionKey(state.pos)];
+    assert.equal(line.length%2,q.goal==='stalemate'?0:1,label);
     if (q.mate || q.mateIn) assert.equal(line.length,2*(q.mateIn||1)-1,label);
     for (let i=0; i<line.length; i+=2) {
       const pos = state.pos;
@@ -52,19 +54,25 @@ function solve(session) {
       const move = line[i], answer = C.step(state,move);
       assert.ok(!answer.wrong,label);
       assert.equal(answer.reply,line[i+1],label);
+      assert.equal(answer.complete,i+2>=line.length,label);
       if (q.squares) {
         assert.ok(q.squares.includes(move),label);
         continue;
       }
       assert.ok(candidates.includes(move),label+' '+move);
       state.pos = R.move(pos,move);
+      keys.push(C.positionKey(state.pos));
       if (answer.reply) {
         replies++;
         assert.ok(R.legal(state.pos).includes(answer.reply),label);
         state.pos = R.move(state.pos,answer.reply);
+        keys.push(C.positionKey(state.pos));
       }
     }
-    if (q.mate || q.mateIn) assert.match(C.outcome(state.pos,[]),/Chiếu hết/,label);
+    if(q.goal==='stalemate') assert.match(C.outcome(state.pos,keys),/Hòa bí/,label);
+    if(q.goal==='repeat') assert.equal(keys.filter(k=>k===keys.at(-1)).length,3,label);
+    if(q.goal==='bare') assert(R.draw(state.pos),label);
+    if (q.mate || q.mateIn || q.goal==='mate') assert.match(C.outcome(state.pos,[]),/Chiếu hết/,label);
   }
 }
 for (const l of C.lessons) {
@@ -187,4 +195,4 @@ for (let loop=1;loop<=4;loop++) {
   if (loop<4) assert.equal(C.outcome(pos,keys),'');
 }
 assert.match(C.outcome(pos,keys),/5 lần/);
-console.log('OK · 3 cấp ·',C.lessons.length,'bài ·',tasks,'thử thách ·',variants,'lời giải ·',replies,'nước đáp · 2 hồ sơ · sao lưu, XP và kết quả ván');
+console.log('OK · 4 cấp ·',C.lessons.length,'bài ·',tasks,'thử thách ·',variants,'lời giải ·',replies,'nước đáp · 2 hồ sơ · sao lưu, XP và kết quả ván');

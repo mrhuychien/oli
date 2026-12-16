@@ -4,8 +4,8 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const src = path.join(__dirname,'../gop/co-vua');
 const out = path.resolve(process.argv[2] || path.join(__dirname,'../../Ban-gop'),'co-vua');
 const R = require(src+'/rules.js'), solve = require('./chess-mate.cjs');
-for (const name of ['basics','tactics','master']) require(src+'/'+name+'.js');
-const levels = [OliBasics,OliTactics,OliMaster];
+for (const name of ['basics','tactics','master','elite']) require(src+'/'+name+'.js');
+const levels = [OliBasics,OliTactics,OliMaster,OliElite];
 const book = {t:'Cờ vua',k:'co-vua',u:'co-vua/index.html',m:'#00a586',n:'chung',b:[]};
 const answers = {};
 let total=0;
@@ -35,18 +35,25 @@ for (const lesson of levels.flat()) {
     const replies = new Map();
     for (const line of lines) {
       let pos=p, prefix='';
-      assert(line.length%2===1,label);
+      assert(line.length && (line.length%2===1 || t.goal==='stalemate'),label);
+      const keys = [R.fen(p).split(' ').slice(0,4).join(' ')];
       for (const [ply,m] of line.entries()) {
         if (ply%2) {
           if (replies.has(prefix)) assert.equal(m,replies.get(prefix),label);
           replies.set(prefix,m);
         }
         prefix+=m;
+        if (ply%2 && t.forced) assert.deepEqual(R.legal(pos),[m],label);
+        assert(!R.draw(pos),label);
         assert(R.legal(pos).includes(m),label+' · '+prefix+' sai luật');
         pos=R.move(pos,m);
         validate(pos);
+        keys.push(R.fen(pos).split(' ').slice(0,4).join(' '));
       }
-      if (t.mate || t.mateIn) assert(R.check(pos) && !R.legal(pos).length,label);
+      if (t.mate || t.mateIn || t.goal==='mate') assert(R.check(pos) && !R.legal(pos).length,label);
+      if (t.goal==='stalemate') assert(!R.check(pos) && !R.legal(pos).length,label);
+      if (t.goal==='bare') assert(R.draw(pos) && Object.keys(pos.board).length===2,label);
+      if (t.goal==='repeat') assert.equal(keys.filter(k=>k===keys.at(-1)).length,3,label);
     }
   }
 }

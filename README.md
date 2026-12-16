@@ -16,16 +16,20 @@ Hai hình dùng dữ liệu mẫu và bộ hình SVG của Oli. Hãy chạy tran
 
 ## Cờ vua cùng Oli
 
-Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. Cả ba chặng đều mở sẵn. Bé có thể bắt đầu ở bài đầu hoặc chọn đúng kỹ năng muốn luyện.
+Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. Cả bốn chặng đều mở sẵn. Bé có thể bắt đầu ở bài đầu hoặc chọn đúng kỹ năng muốn luyện.
 
 | Chặng | Bài | Thử thách | Nội dung |
 |---|---:|---:|---|
 | Cơ bản | 14 | 39 | Tìm ô, xếp quân, đi và bắt quân, thoát chiếu, nhập thành, phong cấp và bắt tốt qua đường |
 | Chiến thuật | 12 | 31 | Khai cuộc, đổi quân, đòn đôi, ghim, xiên, chiếu mở và các mẫu chiếu hết |
 | Nâng cao | 12 | 24 | Đối vua, tốt thông, tàn cuộc xe, phối hợp thí quân, chiếu hết trong hai và ba nước |
+| Siêu nâng cao | 12 | 24 | Đột phá tốt, cứu hòa, tàn cuộc xe, bẫy khai cuộc và chiếu hết bắt buộc trong bốn hoặc năm nước |
+
+Mở ngay chặng 4 bằng `co-vua/index.html#sieu-nang-cao`. Cả khóa có 50 bài và 118 thử thách. Với bài nhiều nước, hai nút mũi tên sau khi giải cho phép xem lại từng lượt mà vẫn giữ nguyên kết quả.
+
 
 - Chạm ô ở hai bài đầu. Trong các bài đi quân, chọn quân rồi chọn đích. Có thể kéo bằng chuột hoặc dùng phím mũi tên và Enter. Nút Quân cờ mở hình và cách đi của sáu loại quân. Nhấn Gợi ý một lần để xem hướng dẫn, lần nữa để xem ô cần chọn.
-- Một số bài dùng biến mẫu. Nước đúng luật có thể chưa đúng yêu cầu. Với thế chiếu hết bắt buộc, công cụ dựng xét mọi nước đỡ và lưu một cách phòng thủ cho mỗi nước giải.
+- Bài ghi **Biến mẫu** yêu cầu thực hành theo một phương án cụ thể. Nước đúng luật có thể chưa đúng yêu cầu. Với thế chiếu hết bắt buộc, công cụ dựng xét mọi nước đỡ và lưu một cách phòng thủ cho mỗi nước giải.
 - Mỗi bài hoàn thành nhận 1–3 sao tùy số câu tự giải ngay, cùng XP theo cách tính của Oli. Điểm cao nhất và các câu đã giải của bài dở lưu theo hồ sơ trong `bk.co-vua`, dùng chung chức năng sao lưu và khôi phục. Ván đấu tập chỉ tồn tại khi đang chơi và không tính XP.
 - Vào `#dau-tap` để đấu với Oli ở ba mức hoặc chơi hai người chung thiết bị. Máy chạy tại chỗ, giới hạn thời gian suy nghĩ và không có xếp hạng Elo. Đây là chế độ tập luyện, có đi lại, gợi ý và xoay bàn. Các trường hợp hòa được xử lý gồm hòa bí, thiếu quân thông dụng, lặp thế cờ và số nước không bắt quân hay đi tốt.
 - Liên kết thẳng có dạng `co-vua/index.html#bai-quan-ma`. Mỗi bài có mã cố định để giữ tiến độ khi đổi tên.
