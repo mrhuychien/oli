@@ -1,7 +1,7 @@
 /* Oli – GIAO DIỆN của hệ thống nhiệm vụ và thúc đẩy (lõi tính toán ở oli.js). Nạp sau hs.js và oli.js, chạy trên mọi loại trang của bản gộp:
    · sổ tay (st/…): dải thưởng ở màn kết quả, hộp chúc mừng, lời khen khi đúng liên tiếp;
    · trò chơi Toán Vui (g1/, g2/): cùng dải thưởng đó ở màn kết thúc ván;
-   · Tủ sổ tay (index.html): thanh chỉ số (chuỗi, ngọc, mục tiêu, nhiệm vụ), lời nhắc của Oli kèm nút Học tiếp, hộp Oli bốn thẻ;
+   · Bản đồ (ban-do.html): thanh chỉ số (chuỗi, ngọc, mục tiêu, nhiệm vụ), lời nhắc của Oli kèm nút Học tiếp, hộp Oli bốn thẻ;
    · trang Hồ sơ: thẻ tóm tắt và cùng hộp Oli đó.
    Trang cho biết mình là gì qua window.OLI_TRANG = {st:1, n:'nhóm của sổ'} (sổ tay), {tro:1, n:'nhóm'} (trò chơi), {tu:1} (tủ) hoặc {hoSo:1}.
    Mọi lớp CSS đều bắt đầu bằng «oli-» để không đụng kiểu dáng sẵn có của trang chủ. */
@@ -10,7 +10,7 @@
 if(!window.HS||!window.OLI_LOI||!document.addEventListener)return;
 const O=window.OLI_LOI,TR=window.OLI_TRANG||{},$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const anh=h=>(TR.st?'img/':TR.tro?'../st/img/':'st/img/')+'bk-'+h+'.webp';
+const anh=()=> (TR.st||TR.tro?'../':'')+'oli-sprout.svg';
 let S=null,chay=0,tab='nay';
 const ctx=()=>{const toi=HS.dang().id;return {ma:toi,khac:()=>HS.ds().filter(h=>h.id!==toi).map(h=>O.sach(HS.doc(h.id,'oli',null)))}};
 function luu(){try{localStorage.setItem('oli',JSON.stringify(S))}catch(e){}}

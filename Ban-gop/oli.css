@@ -151,3 +151,38 @@ body.oli-coloi #ban-do{--mh:min(calc(100dvh - var(--bar) - env(safe-area-inset-t
 @media (max-width:420px){.chip.oli-cnv{display:none}.oli-c.oli-cmt .oli-dot{display:grid}}   /* màn rất hẹp: gộp nút nhiệm vụ vào nút mục tiêu để còn chỗ cho tên bé */
 @media (max-width:560px){.oli-c .oli-txt,.chip.oli-cxh{display:none}.oli-noi{gap:8px;font-size:14px}.oli-noi img{width:40px;height:40px}.oli-n b{font-size:14px}.oli-di{font-size:15px;padding:8px 10px 6px}.oli-di small{max-width:104px}}
 @media (prefers-reduced-motion:reduce){.oli-thanh i,#oli-toast{transition:none}.oli-vien .oli-lua.oli-moi{animation:none}}
+
+/* Hộp nhiệm vụ, phần thưởng, cửa hàng và bảng xếp hạng */
+body { --o-ink:#243951; --o-mo:#607386; --o-vien:#e0e8ee; --o-nen:#f6f9fc; --o-go:#009777; --o-go-d:#006f59 }
+.oli-dlg { box-shadow:0 16px 54px #102a4533 }
+.oli-dlg::backdrop { background:#15394d66 }
+.oli-dau { background:white; padding:15px 18px 12px }
+.oli-dau h2 { color:var(--o-go); font-size:29px }
+.oli-so { background:#fff5e0; color:#854719; box-shadow:none }
+.oli-tabs { gap:0; padding:0 12px }
+.oli-tabs button { min-height:44px; padding-inline:1px; font-size:clamp(13px,3.5vw,17px) }
+.oli-nd { padding:16px; gap:14px; scrollbar-width:thin }
+.oli-chao,.oli-bxh .oli-toi,.oli-nvs li.oli-xong { background:#ebfcf5; border-color:#afebd2 }
+.oli-khoi { border-radius:19px; padding:15px }
+.oli-ghi { text-wrap:pretty }
+.oli-nut { min-height:41px; padding-inline:12px }
+.oli-muc button[aria-pressed=true],.oli-nut[aria-pressed=true] { color:#00604b; background:#e2fbf1; border-color:#6cd9b7 }
+.oli-thanh { background:#e9eff3 }
+.oli-nvs .oli-thanh i { background:#10be95 }
+.oli-hh,.oli-hang { gap:12px }
+.oli-h1,.oli-mon { padding:14px 8px; gap:7px }
+.oli-h1.oli-chua { background:#f8fafc }
+.oli-h1.oli-chua .oli-e { opacity:.72; filter:grayscale(.65) }
+.oli-mon { background:white; border-bottom-width:4px }
+.oli-cach,.oli-hangnut { margin-top:15px!important }
+.oli-lich .oli-nay { box-shadow:0 0 0 2px #fb9e36 }
+@media(max-width:420px) {
+  .oli-khoi,.oli-nd { padding:11px }
+  .oli-hh,.oli-hang { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .oli-dau { gap:7px; padding:12px }
+  .oli-so { font-size:14px; padding-inline:8px }
+  .oli-dau img { width:36px; height:36px }
+  .oli-tabs { padding-inline:4px }
+  .oli-mon,.oli-h1 { min-width:0; overflow-wrap:anywhere }
+  .oli-mon .oli-nut { padding-inline:6px }
+}

@@ -6,6 +6,14 @@ Không cần máy chủ hay cơ sở dữ liệu; tiến độ học lưu ngay t
 Bản artifact trên claude.ai: https://claude.ai/artifact/NF4ZJwztNWjvWQ6ehhHGcK (dựng ngày 15/12/2026; ở đó 15 app lớp 3–5 bản gốc vẫn là liên kết ngoài).
 Thư mục `Ban-gop` đặt được ở máy chủ tĩnh bất kì, ví dụ Cloudflare Pages (không cần bước build, thư mục xuất là `Ban-gop`).
 
+## Trang học Oli
+
+Mở `Ban-gop/index.html` để vào lớp của bé. Chọn lớp ở góc trái để xem nhanh lớp khác. Bấm hình đại diện ở góc phải để đổi bé hoặc mở Hồ sơ học tập. Khi hồ sơ chưa chọn lớp, trang học mở lớp 1. Bản đồ các đảo vẫn có ở `Ban-gop/ban-do.html`, trong mục **Bản đồ** hoặc **Thêm** trên điện thoại.
+
+[Minh họa máy tính](docs/oli-desktop.png) · [Minh họa điện thoại](docs/oli-mobile.png)
+
+Hai hình dùng dữ liệu mẫu và bộ hình SVG của Oli. Hãy chạy trang để xem bố cục theo kích thước thiết bị, phông chữ và tiến độ thực của từng bé.
+
 ## Trong repo có gì
 
 | Thư mục / tệp | Là gì |
@@ -24,6 +32,15 @@ Thư mục `Ban-gop` đặt được ở máy chủ tĩnh bất kì, ví dụ Cl
 python3 -m http.server 8000 --directory Ban-gop
 # rồi mở http://localhost:8000
 ```
+
+### Kiểm tra khi sửa giao diện
+
+Chạy `node _nguon/tools/test-home.cjs` từ gốc kho mã. Bài kiểm tra dùng Node.js để đọc danh mục, tạo HTML bài học, mô phỏng luyện tập, đổi bé và kiểm tra tiến độ. Kiểm tra bố cục và thao tác cảm ứng riêng trên trình duyệt.
+
+- `_nguon/gop/` chứa trang học, hình minh họa, giao diện hồ sơ và phần thưởng. Khi sửa, cập nhật cả bản tĩnh cùng tên trong `Ban-gop/`. Trang học và bản đồ dùng chung `catalog.js`.
+- `_nguon/shared/sotay.js` và `sotay.css` dùng chung cho `Ban-gop/st/` và 34 sổ tay rời.
+- `play.css` dùng cho Toán Vui. `classic.css` điều chỉnh các ứng dụng lớp 3–5 ở `app/`. Các tệp ảnh bản đồ và vùng bấm đi cùng nhau.
+- Có thể chạy trực tiếp `Ban-gop/`. Bộ công cụ dựng cũ cần thêm nguồn bên ngoài kho mã, kể cả thư mục ứng dụng gốc. Xem ghi chú cuối trang.
 
 ## Quyền riêng tư
 

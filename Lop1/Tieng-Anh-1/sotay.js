@@ -7,6 +7,13 @@ const $=s=>document.querySelector(s),main=$('#st-main');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=h=>String(h).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// Nút về lớp nằm trong thanh đầu để không che đáp án ở cuối trang.
+const hub=$('#bk-hub');
+if(hub){
+  hub.setAttribute('aria-label','Về tủ sổ tay');
+  hub.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 10L12 2L22 10V21H15V14H9V21H2Z"/></svg><span>Tủ sổ tay</span>';
+  $('.st-top').prepend(hub);
+}
 const KEY='bk.'+D.key;
 let P=store.get(KEY,null);if(!P||typeof P!=='object'||!P.s)P={s:{},read:D.read!==false,last:0};
 const save=()=>store.set(KEY,P);
@@ -39,22 +46,23 @@ $('#st-back').onclick=()=>{location.hash='#'+($('#st-back').dataset.go||'')};
 /* ---------- trang chủ ---------- */
 function viewHome(){S=null;top(D.sub||'',null);
   const last=BAI[P.last],go=(last&&!P.s[last.id])?last:(ALL.find(b=>!P.s[b.id])||null);
-  let h='<section class="st-hero"><img src="img/bk-wave.webp" alt="" width="178" height="204"><div><h1>'+esc(D.title)+'</h1><p>'+esc(D.loi||'Chọn một hòn đảo để bắt đầu nhé!')+'</p></div></section>';
+  let h='<section class="st-hero"><img src="'+(window.OLI_TRANG?'../oli-sprout.svg':'img/bk-wave.webp')+'" alt="" width="178" height="204"><div><h1>'+esc(D.title)+'</h1><p>'+esc(D.loi||'Chọn một hòn đảo để bắt đầu nhé!')+'</p></div></section>';
   if(go)h+='<a class="st-tiep" href="#bai-'+go.id+'"><span>'+(tong()?'Học tiếp':'Bắt đầu học')+'<small>'+esc(go.so+': '+go.ten)+'</small></span>▶</a>';
   let tap=null;
-  D.cd.forEach(c=>{if(c.tap!==tap){if(tap!==null)h+='</div>';tap=c.tap;h+='<h2 class="st-tap">📚 '+esc(c.tap)+'</h2><div class="st-map">'}
+  D.cd.forEach(c=>{if(c.tap!==tap){if(tap!==null)h+='</div>';tap=c.tap;h+='<h2 class="st-tap">'+esc(c.tap)+'</h2><div class="st-map">'}
     const n=c.bai.length,done=c.bai.filter(b=>P.s[b.id]).length,st=c.bai.reduce((a,b)=>a+(P.s[b.id]||0),0);
-    h+='<a class="st-isl'+(done===n?' done':'')+'" href="#cd-'+c.i+'" aria-label="'+esc((c.nhan||'Chủ đề '+c.i)+': '+c.ten)+'"><span class="st-no">'+(done===n?'✓':c.i)+'</span><img src="img/isl/'+c.isl+'.webp" alt="" width="480" height="376" loading="lazy"><span class="st-bien">'+esc(c.ten)+'<i>'+done+'/'+n+' bài · ⭐ '+st+'</i></span></a>'});
+    h+='<a class="st-isl'+(done===n?' done':'')+'" href="#cd-'+c.i+'" aria-label="'+esc((c.nhan||'Chủ đề '+c.i)+': '+c.ten)+'"><span class="st-no">'+(done===n?'✓':c.i)+'</span><img src="img/isl/'+c.isl+'.webp" alt="" width="480" height="376" loading="lazy"><span class="st-bien">'+esc(c.ten)+'<i>'+done+'/'+n+' bài · ⭐ '+st+'</i><progress max="'+n+'" value="'+done+'" aria-label="Số bài đã học"></progress></span></a>'});
   main.innerHTML=h+'</div>';scrollTo(0,0)}
 
 /* ---------- trang chủ đề ---------- */
 function viewCd(c){S=null;top(c.nhan||('Chủ đề '+c.i),'');
   let h='<section class="st-cdh"><img src="img/isl/'+c.isl+'.webp" alt="" width="480" height="376"><div><h1>'+esc(c.ten)+'</h1><p>'+esc(c.mo||(c.bai.length+' bài học'))+'</p></div></section><div class="st-list">';
-  c.bai.forEach(b=>{h+='<a class="st-bai'+(b.on?' on':'')+'" href="#bai-'+b.id+'"><span class="n">'+esc(b.no)+'</span><span class="t">'+esc(b.ten)+(b.sgk?'<small>'+esc(b.sgk)+'</small>':'')+'</span><span class="s" aria-label="'+(P.s[b.id]||0)+' sao">'+saoHTML(P.s[b.id]||0)+'</span></a>'});
+  const current=c.bai.find(b=>!P.s[b.id]);
+  c.bai.forEach(b=>{h+='<a class="st-bai'+(b.on?' on':'')+(P.s[b.id]?' complete':b===current?' current':'')+'" href="#bai-'+b.id+'"><span class="n">'+esc(b.no)+'</span><span class="t">'+esc(b.ten)+(b.sgk?'<small>'+esc(b.sgk)+'</small>':'')+'</span><span class="s" aria-label="'+(P.s[b.id]||0)+' sao">'+saoHTML(P.s[b.id]||0)+'</span></a>'});
   main.innerHTML=h+'</div>';scrollTo(0,0)}
 
 /* ---------- bài học: thẻ ---------- */
-function head(){return '<div class="st-bh"><h1>'+esc(S.b.so+'. '+S.b.ten)+'</h1><div class="st-tabs"><button type="button" data-ph="hoc" class="'+(S.phase==='hoc'?'on':'')+'">📖 Học</button><button type="button" data-ph="luyen" class="'+(S.phase!=='hoc'?'on':'')+'">✏️ Luyện</button></div></div>'}
+function head(){return '<div class="st-bh"><h1>'+esc(S.b.so+'. '+S.b.ten)+'</h1><div class="st-tabs"><button type="button" data-ph="hoc" class="'+(S.phase==='hoc'?'on':'')+'">Học bài</button><button type="button" data-ph="luyen" class="'+(S.phase!=='hoc'?'on':'')+'">Luyện tập</button></div></div>'}
 function viewBai(b){P.last=b.id;save();top(b.cd.ten,'cd-'+b.cd.i);S={b:b,cards:D.cards(b)||[],i:0,phase:'hoc'};if(!S.cards.length)startLuyen();else drawHoc()}
 function drawHoc(){S.phase='hoc';const c=S.cards[S.i],n=S.cards.length;
   let h=head()+'<article class="st-card">'+(c.t?'<h2>'+c.t+'</h2>':'')+'<button class="st-say" type="button" aria-label="Nghe đọc">🔈</button>'+(c.big?'<div class="st-big">'+c.big+'</div>':'')+(c.d?'<div class="d">'+c.d+'</div>':'')+(c.vis?'<div class="st-vis">'+c.vis+'</div>':'')+(c.more||'')+'</article>';
@@ -72,7 +80,7 @@ function startLuyen(){hush();const qs=(D.luyen(S.b,D.nq||8)||[]).map(prep);S.pha
   if(!qs.length){main.innerHTML=head()+'<section class="st-kq"><h2>Bài này chưa có phần luyện tập</h2><div class="st-nav"><a class="st-btn sub" style="flex:1" href="#cd-'+S.b.cd.i+'">Về danh sách bài</a></div></section>';return}
   drawQ()}
 function drawQ(){const q=S.qs[S.qi],n=S.qs.length;S.locked=false;S.ink=0;
-  let h=head()+'<div class="st-bar" aria-hidden="true"><i style="width:'+(S.qi/n*100)+'%"></i></div>';
+  let h=head()+'<div class="st-bar" role="progressbar" aria-label="Số câu đã làm" aria-valuenow="'+S.qi+'" aria-valuemin="0" aria-valuemax="'+n+'"><i style="width:'+(S.qi/n*100)+'%"></i></div>';
   h+='<section class="st-q"><span class="tag">Câu '+(S.qi+1)+'/'+n+(q.tag?' · '+esc(q.tag):'')+'</span><button class="st-say" type="button" aria-label="Nghe đọc câu hỏi">🔈</button><div class="qt'+(q.q.length>70?' long':'')+'">'+esc(q.q)+'</div>'+(q.vis?'<div class="st-vis">'+q.vis+'</div>':'')+'</section>';
   if(q.type==='mc'){const long=q.view.some(o=>o.t.length>13||o.t.split(/[ \t\n]+/).some(w=>w.length>9));h+='<div class="st-opts '+(long?'one':'two')+'">'+q.view.map((o,i)=>'<button class="st-opt" type="button" data-act="opt" data-i="'+i+'"><span class="L">'+'ABCD'[i]+'</span><span class="T">'+esc(o.t)+'</span></button>').join('')+'</div>'}
   else if(q.type==='order')h+='<div class="st-line" id="st-line"></div><div class="st-bank" id="st-bank"></div>';
@@ -85,10 +93,12 @@ function sayQ(){const q=S.qs[S.qi];if(!q)return;if(q.en){say(q.en,{lang:'en'});r
   say(t)}
 function finish(ok,ansText){const q=S.qs[S.qi];S.locked=true;S.res.push(ok);if(ok)S.right++;if(window.OLI&&OLI.cau)OLI.cau(ok);
   const fb=$('#st-fb'),last=S.qi>=S.qs.length-1;
+  $('.st-bar').setAttribute('aria-valuenow',S.qi+1);
+  $('.st-bar i').style.width=((S.qi+1)/S.qs.length*100)+'%';
   fb.innerHTML='<div class="st-fb '+(ok?'ok':'no')+'" role="status"><b>'+(ok?(q.khen||pick(KHEN)):'Chưa đúng rồi.'+(ansText?' Đáp án là: '+esc(ansText):''))+'</b>'+(q.ex?'<p>💡 '+esc(q.ex)+'</p>':'')+'</div><div class="st-nav" style="margin-top:12px"><button class="st-btn" type="button" data-act="nextq">'+(last?'Xem kết quả 🎉':'Câu tiếp theo ▶')+'</button></div>';
   beep(ok?[660,880]:[300],ok?.16:.28);
   if(P.read&&LANG==='vi')say(ok?'Đúng rồi!':'Chưa đúng rồi. '+(q.ex||(ansText?'Đáp án là '+ansText:'')));
-  try{fb.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+  try{fb.scrollIntoView({block:'nearest',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}catch(e){}}
 function answer(i){if(S.locked)return;const q=S.qs[S.qi],ok=q.view[i].ok;
   main.querySelectorAll('.st-opt').forEach((b,j)=>{b.disabled=true;if(q.view[j].ok)b.classList.add('right');else if(j===i)b.classList.add('wrong');else b.classList.add('dim')});
   finish(ok,q.view.filter(x=>x.ok)[0].t)}
@@ -106,7 +116,7 @@ function initTrace(q){const box=$('#st-trace'),cv=box.querySelector('canvas'),g=
   cv.onpointerup=cv.onpointercancel=()=>{down=false}}
 function drawKq(){hush();S.phase='kq';const n=S.qs.length,r=S.right,st=r/n>=.9?3:r/n>=.6?2:1,cu=P.s[S.b.id]||0;if(st>cu)P.s[S.b.id]=st;save();if(window.HS&&HS.log)HS.log(D.key,S.b.id,r,n,st,cu);top(S.b.cd.ten,'cd-'+S.b.cd.i);
   const nx=ALL[S.b.ix+1],loi=st===3?'Tuyệt vời!':st===2?'Giỏi lắm!':'Cố gắng thêm nhé!';
-  main.innerHTML=head()+'<section class="st-kq"><img src="img/bk-'+(st===3?'trophy':st===2?'cheer':'idea')+'.webp" alt=""><h2>'+loi+'</h2><div class="sao" aria-label="'+st+' sao">'+saoHTML(st)+'</div><p>Đúng <b>'+r+'/'+n+'</b> câu</p><div class="st-nav"><button class="st-btn sub" type="button" data-act="again">🔁 Làm lại</button>'+(nx?'<a class="st-btn go" href="#bai-'+nx.id+'">Bài tiếp theo ▶</a>':'')+'</div><div class="st-nav" style="margin-top:12px"><a class="st-btn sub" style="flex:1" href="#cd-'+S.b.cd.i+'">Về danh sách bài</a></div></section>';
+  main.innerHTML=head()+'<section class="st-kq"><img src="'+(window.OLI_TRANG?'../oli-sprout.svg':'img/bk-'+(st===3?'trophy':st===2?'cheer':'idea')+'.webp')+'"  alt=""><h2>'+loi+'</h2><div class="sao" aria-label="'+st+' sao">'+saoHTML(st)+'</div><p>Đúng <b>'+r+'/'+n+'</b> câu</p><div class="st-nav"><button class="st-btn sub" type="button" data-act="again">🔁 Làm lại</button>'+(nx?'<a class="st-btn go" href="#bai-'+nx.id+'">Bài tiếp theo ▶</a>':'')+'</div><div class="st-nav" style="margin-top:12px"><a class="st-btn sub" style="flex:1" href="#cd-'+S.b.cd.i+'">Về danh sách bài</a></div></section>';
   scrollTo(0,0);beep(st===3?[523,659,784,1047]:[523,659],.16);if(P.read&&LANG==='vi')say(loi+' Con làm đúng '+r+' trên '+n+' câu.')}
 
 /* ---------- sự kiện ---------- */

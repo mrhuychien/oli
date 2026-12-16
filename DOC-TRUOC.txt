@@ -13,7 +13,9 @@ Gói này gồm Tủ sổ tay (hub) bản mới, 36 app do Claude dựng thêm, 
 
 BẢN GỘP (thư mục Ban-gop) – nên dùng bản này làm cửa vào chính
   - Một trang duy nhất chứa Tủ sổ tay + 34 sổ tay + 2 trò chơi Toán Vui lớp 1–2 + 15 app lớp 3–5 bản gốc (thư mục app/, từ 16/12/2026); liên kết giữa các trang là tương đối nên chỉ cần chia sẻ MỘT liên kết.
-  - Có hồ sơ riêng cho từng bé (tối đa 8): bấm vào thẻ tên ở góc trên bên trái Tủ sổ tay để mở trang Hồ sơ học tập:
+  - Trang học mở lớp của bé hoặc lớp 1 nếu chưa chọn lớp. Nút chọn lớp ở góc trái chỉ đổi lớp đang xem.
+  - Bản đồ các đảo ở ban-do.html. Trên điện thoại, chọn «Thêm» rồi «Bản đồ».
+  - Có hồ sơ riêng cho từng bé (tối đa 8). Bấm hình đại diện ở góc phải trang học, chọn «Xem tiến độ và quản lý hồ sơ» để
     thêm bé, đổi bé, xem số sao, số bài đã học, bảy ngày gần đây, bài cần luyện thêm, tiến độ từng sổ tay; mục «Dành cho phụ huynh»
     để chuyển hồ sơ sang máy khác, sao lưu, nhận hồ sơ, xoá sạch.
   - Tiến độ lưu trong trình duyệt của từng máy (localStorage), mỗi bé một ngăn riêng. Đổi máy, đổi địa chỉ trang hoặc xoá dữ liệu trình duyệt thì mất,
@@ -145,7 +147,7 @@ Thư mục và liên kết artifact (mặc định chỉ chủ tài khoản xem 
   Sổ tay Tư duy máy tính và AI           MoRong/Tu-Duy-May-Tinh-AI    https://claude.ai/artifact/BopegJR4estNzF54j6WWT3
 
 Tên gọi
-  - Bản gộp mang tên «Oli · Tủ sổ tay học tập»; các trang bên trong ghi «… · Oli». Phiếu in và gói này cũng đã đổi sang Oli.
+  - Trang học của bản gộp mang tên «Oli · Học tập»; các trang bên trong ghi «… · Oli». Phiếu in và gói này cũng đã đổi sang Oli.
   - Hub rời và 36 trang rời xuất bản trước đó CHƯA đổi: vẫn là «Tủ Sổ Tay Học Tập», tên chào mặc định "Chip Gấu Kiến"
     (máy nào đang lưu tên mặc định cũ "Bơ Khoai" sẽ tự đổi; tên tự đặt trong Cài đặt được giữ).
   - Tệp sao lưu hồ sơ vẫn mang nhãn kĩ thuật «tu-sach-chip-gau-kien/ho-so» để tệp sao lưu cũ còn khôi phục được.

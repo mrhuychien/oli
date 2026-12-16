@@ -83,3 +83,15 @@
   /* trong bản gộp, liên kết nội bộ mở ngay trong khung này (không nhảy ra cửa sổ ngoài) */
   document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(a&&a.target==='_top'&&a.origin===location.origin)a.target='_self'},true);
 })();
+
+/* Điểm nạp chung duy nhất của 15 ứng dụng gốc. Không thay đổi cách lưu hồ sơ. */
+(function (script) {
+  if (!script || script.getAttribute('src') !== '../../hs.js') return;
+  const route = location.pathname.match(/\/app\/([a-z0-9-]+)\/(?:index\.html)?$/);
+  if (!route) return;
+  document.documentElement.dataset.oliApp = route[1];
+  const theme = document.createElement('link');
+  theme.rel = 'stylesheet';
+  theme.href = new URL('classic.css', script.src).href;
+  document.head.appendChild(theme);
+})(document.currentScript);

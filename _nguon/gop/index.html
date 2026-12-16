@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Oli · Học tập</title>
+  <link rel="icon" href="oli-sprout.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="oli.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="hs.js"></script>
+  <script src="hs-data.js"></script>
+  <script src="oli.js"></script>
+  <script src="oli-ui.js"></script>
+  <script src="catalog.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body>
+  <a href="#subjects" class="skip">Đến danh sách môn học</a>
+  <aside class="rail">
+    <a class="logo" href="index.html" aria-label="Oli · Trang học"><img src="oli-sprout.svg" alt="">oli</a>
+    <nav id="navigation" aria-label="Điều hướng chính"></nav>
+    <button type="button" class="nav-item foot" data-panel="settings"><span data-art="settings"></span>Cài đặt</button>
+  </aside>
+  <div class="layout">
+    <header class="toolbar">
+      <button type="button" id="grade" data-panel="grades" aria-haspopup="dialog"><span data-art="bag"></span><span id="grade-label"></span><span data-art="down"></span></button>
+      <div id="wallet"></div>
+      <button type="button" id="account" data-panel="accounts" aria-label="Hồ sơ và đổi người học" aria-haspopup="dialog"></button>
+    </header>
+    <div class="columns">
+      <main id="main"></main>
+      <aside id="progress" aria-label="Tiến độ học tập"></aside>
+    </div>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <noscript>Hãy bật JavaScript để vào lớp cùng Oli.</noscript>
+</body>
+</html>

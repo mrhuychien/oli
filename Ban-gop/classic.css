@@ -1,0 +1,49 @@
+/* Ứng dụng lớp 3–5 có CSS nhúng. Giữ tranh bản đồ và tọa độ bấm theo cặp.
+   Không ghi đè màu chấm đáp án, bản in hay chế độ tối của đề thi. */
+@import url("play.css");
+html[data-oli-app] { --scenery:url("oli-hills.svg"); --sprout:url("oli-sprout.svg") }
+@media screen {
+  html[data-oli-app] :focus-visible { outline:3px solid #1576c5; outline-offset:3px }
+  html[data-oli-app] #bk-hub { border-radius:14px; font-size:16px; min-height:44px }
+  html[data-oli-app^="toan-"] body.app:is(.inworld,:not(.inworld)) { background:#fff!important }
+  html[data-oli-app^="toan-"] .poster { max-width:1050px }
+  html[data-oli-app^="toan-"] .pscroll { box-shadow:0 4px #d9e7ec; border:2px solid #d9e7ec; border-radius:20px }
+  html[data-oli-app^="toan-"] .parch,
+  html[data-oli-app^="toan-"] body.app.inworld .world.active {
+    background:#fff; border:2px solid #dfe8ee; border-radius:21px; box-shadow:0 3px #dfe8ee!important
+  }
+  html[data-oli-app^="toan-"] .parch :is(.lead,.mapttl) { color:#243951 }
+  html[data-oli-app^="toan-"] .parch .map { gap:14px }
+  html[data-oli-app^="toan-"] .parch .map a {
+    background:#fff; border:2px solid #dce7ee; border-bottom-width:5px; box-shadow:none; border-radius:17px
+  }
+  html[data-oli-app^="toan-"] .map a:is(:hover,.done) { border-color:#55d1ae; background:#edfff9 }
+  html[data-oli-app] .bk-hero { border-radius:20px; box-shadow:none }
+  html[data-oli-app] :is(.bk-work,.bkq,.bk-sheet,.bk-mbox,.bk-tipc) { border-radius:17px; box-shadow:none }
+  html[data-oli-app] .bkq .ops button { min-height:49px; border-radius:13px; border-bottom-width:4px }
+  html[data-oli-app] .bk-tabs { box-shadow:none }
+  html[data-oli-app^="tv-"] body { background:var(--bg,#f8fbfd)!important }
+  html[data-oli-app^="tv-"] .bgfx { display:none }
+  html[data-oli-app^="tv-"] .top,html[data-oli-app] .shell .topbar {
+    background:var(--card,#fff); box-shadow:none; border-bottom:2px solid var(--line,#dfe8ee); backdrop-filter:none
+  }
+  html[data-oli-app^="tv-"] :is(.card,.tiles.home .tile),
+  html[data-oli-app] .shell :is(.topic,.card,.q,.kh-cover) {
+    border:2px solid var(--line,#dfe8ee); border-radius:20px; box-shadow:0 3px var(--line,#dfe8ee)
+  }
+  html[data-oli-app^="tv-"] .hero { border-radius:22px; box-shadow:none }
+  html[data-oli-app^="tv-"] .tiles.home { gap:16px }
+  html[data-oli-app] .shell .bottombar a.on { color:#008367; background:#e4fbf2; border-radius:14px }
+  html[data-oli-app] .shell .seq-track i { background:#16bf92 }
+  html[data-oli-app] .shell .seq-nav button.main { background:#00856c; color:white; border-radius:14px; border:0; box-shadow:0 4px #00634f }
+  html[data-oli-app] .shell .opts .opt { border-radius:15px; min-height:50px; border-bottom-width:4px }
+  html[data-oli-app="tin-34"] .side-card { background:var(--card,#fff); border:2px solid var(--line,#dfe8ee); box-shadow:none; border-radius:20px }
+  html[data-oli-app="tin-34"] .nav button[aria-current=page] { background:#e8fff6; color:#00735a; border-color:#70ddbe; box-shadow:none }
+  html[data-oli-app="tin-34"] :is(.top,.hello,.card) { box-shadow:0 3px var(--line,#dfe8ee); border-radius:18px }
+  html[data-oli-app="phong-thi"] :is(.paper,.panel,.card) { border-radius:20px; border:2px solid var(--line); box-shadow:0 3px var(--line) }
+  html[data-oli-app="phong-thi"] .site { box-shadow:none; border-bottom:2px solid var(--line) }
+  html[data-oli-app="phong-thi"] button { border-radius:13px; min-height:40px }
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-oli-app] *,html[data-oli-app] *::before,html[data-oli-app] *::after { animation-duration:.01ms!important; transition:none!important }
+}

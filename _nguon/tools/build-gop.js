@@ -29,8 +29,15 @@ rep('<p class="fine">Xoá chỉ ảnh hưởng sao ở Tủ sách. Nội dung, �
 /* oli.css thu bản đồ lại khi có dải lời nhắc của Oli bằng cách chép đúng hai công thức này của tủ: nếu tủ đổi thì phải sửa oli.css theo */
 for(const x of ['#ban-do{--mh:min(calc(100dvh - var(--bar) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px),calc(100vw / 1.7768));--mw:calc(var(--mh) * 1.7768)}','@media (max-aspect-ratio:1/1){#ban-do{--mh:min(calc(100dvh - var(--bar) - 120px),155vw)}}','<div class="stage" id="stage">'])
   if(h.split(x).length!==2)throw new Error('hub: công thức bản đồ đã đổi, cần sửa oli.css: '+x.slice(0,60));
-fs.writeFileSync(OUT+'/index.html',h);
-for(const f of ['hs.js','ho-so.html','quyen-rieng-tu.html','oli.js','oli-ui.js','oli.css'])fs.copyFileSync(GOP+'/'+f,OUT+'/'+f);
+// Dùng danh mục nội bộ đã chuyển liên kết của cả 15 ứng dụng lớp 3–5.
+const start=h.indexOf('var GAMES={'),end=h.indexOf('</script>',start);
+if(start<0||end<0||!h.slice(start,end).includes('var DAO='))throw new Error('Không tìm thấy danh mục đảo lớp');
+h=h.slice(0,start).replace(/var U='https:\/\/claude\.ai\/artifact\/';\r?\n/,'')+'</script>\n<script src="catalog.js">'+h.slice(end);
+rep('</head><body>','<link rel="stylesheet" href="pages.css">\n</head><body class="atlas">');
+rep('<header class="bar">','<header class="bar">\n  <a href="index.html" class="go-home" aria-label="Trang học">← Oli</a>');
+fs.writeFileSync(OUT+'/ban-do.html',h);
+for(const f of ['index.html','home.js','home.css','art.js','catalog.js','oli-sprout.svg','oli-hills.svg','pages.css','play.css','classic.css',
+  'hs.js','ho-so.html','quyen-rieng-tu.html','oli.js','oli-ui.js','oli.css'])fs.copyFileSync(GOP+'/'+f,OUT+'/'+f);
 /* ---------- 2. Mọi sổ tay chung một thư mục st/ ---------- */
 fs.mkdirSync(OUT+'/st',{recursive:true});
 const chung={};
@@ -62,7 +69,7 @@ for(const [g,dir,n,khoa,ten] of [['g1','Lop1/Toan-Vui-1','lop-1','toan1Best','To
   fs.cpSync(ROOT+'/out/'+dir,OUT+'/'+g,{recursive:true});let s=fs.readFileSync(OUT+'/'+g+'/index.html','utf8');
   const i=s.indexOf('<script');if(i<0)throw new Error(g+': không thấy script');s=s.slice(0,i)+'<script src="../hs.js"></script>\n<script>window.OLI_TRANG={tro:1,n:"'+n+'"}</script>\n<script src="../oli.js"></script>\n<script src="../oli-ui.js"></script>\n'+s.slice(i);
   const mot=(x,y)=>{const c=s.split(x).length-1;if(c!==1)throw new Error(g+': cần 1 chỗ, thấy '+c+': '+x.slice(0,70));s=s.split(x).join(y)};
-  mot('</head>','<link rel="stylesheet" href="../oli.css">\n</head>');
+  mot('</head>','<link rel="stylesheet" href="../oli.css">\n<link rel="stylesheet" href="../play.css">\n<style>:root{--scenery:url("../oli-hills.svg");--sprout:url("../oli-sprout.svg")}</style>\n</head>');
   {const m=/<title>([^<]+)<\/title>/.exec(s);if(!m)throw new Error(g+': không thấy title');s=s.replace(m[0],'<title>'+m[1]+' · Oli</title>')}
   mot('function begin(customDeck){','function begin(customDeck){window.__oliMini=customDeck?1:0;');   // lượt «luyện lại câu sai» là lượt ngắn
   mot("$('finalScore').textContent=score+' điểm';","$('finalScore').textContent=score+' điểm';if(window.OLI&&OLI.tro)OLI.tro('toan-vui-"+g.slice(1)+"',correct,total,n,window.__oliMini);");
