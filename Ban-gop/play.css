@@ -1,5 +1,6 @@
 /* Cả năm trò Toán Vui dùng chung bố cục chọn ván. */
 html body:has(#startScreen) { background:white; color:#243951 }
+html body:has(#startScreen:not(.hidden)) { background:#f5f9fb }
 body:has(#startScreen)::before,body:has(#startScreen) .bg,#startScreen.ts::before,
 #startScreen .ts-board,#startScreen .ts-medal,#startScreen .leaf { display:none }
 #startScreen.ts {
@@ -42,7 +43,7 @@ body:has(#startScreen)::before,body:has(#startScreen) .bg,#startScreen.ts::befor
 #startScreen .ts-go { gap:12px; margin:0 }
 #startScreen .ts-go .big,body:has(#startScreen) .btnrow .big:not(.alt) {
   border-radius:16px; color:white; font-size:22px; width:min(100%,390px); padding:14px 18px;
-  background:#009e80; box-shadow:0 5px #007761; animation:none; text-shadow:none
+  background:#00816a; box-shadow:0 5px #006955; animation:none; text-shadow:none
 }
 #startScreen .ts-go .big:active { transform:translateY(3px); box-shadow:0 2px #007761 }
 #startScreen .ts-go .note { font-size:15px; box-shadow:none; color:#435871; line-height:1.4; padding:4px }
