@@ -1,4 +1,4 @@
-OLI – TỦ SỔ TAY HỌC TẬP TIỂU HỌC, PHẦN DỰNG MỚI (cập nhật 2026-12-15)
+OLI – TỦ SỔ TAY HỌC TẬP TIỂU HỌC, PHẦN DỰNG MỚI (cập nhật 2026-12-16)
 Tên dự án từ 14/12/2026 là Oli (tên cũ: Tủ sách Chip Gấu Kiến, trước nữa: Bơ Khoai). Oli cũng là tên chú mầm cây linh vật.
 
 Gói này gồm Tủ sổ tay (hub) bản mới, 36 app do Claude dựng thêm, một BẢN GỘP chạy trong một trang và bộ phiếu in:
@@ -12,14 +12,15 @@ Gói này gồm Tủ sổ tay (hub) bản mới, 36 app do Claude dựng thêm, 
   - Phieu-du-an-lien-mon.pdf: 16 trang A4 (8 mẫu phiếu + 14 thẻ dự án) in kèm Sổ tay Dự án liên môn
 
 BẢN GỘP (thư mục Ban-gop) – nên dùng bản này làm cửa vào chính
-  - Một trang duy nhất chứa Tủ sổ tay + 34 sổ tay + 2 trò chơi Toán Vui lớp 1–2; liên kết giữa các trang là tương đối nên chỉ cần chia sẻ MỘT liên kết.
+  - Một trang duy nhất chứa Tủ sổ tay + 34 sổ tay + 2 trò chơi Toán Vui lớp 1–2 + 15 app lớp 3–5 bản gốc (thư mục app/, từ 16/12/2026); liên kết giữa các trang là tương đối nên chỉ cần chia sẻ MỘT liên kết.
   - Có hồ sơ riêng cho từng bé (tối đa 8): bấm vào thẻ tên ở góc trên bên trái Tủ sổ tay để mở trang Hồ sơ học tập:
     thêm bé, đổi bé, xem số sao, số bài đã học, bảy ngày gần đây, bài cần luyện thêm, tiến độ từng sổ tay; mục «Dành cho phụ huynh»
     để chuyển hồ sơ sang máy khác, sao lưu, nhận hồ sơ, xoá sạch.
   - Tiến độ lưu trong trình duyệt của từng máy (localStorage), mỗi bé một ngăn riêng. Đổi máy, đổi địa chỉ trang hoặc xoá dữ liệu trình duyệt thì mất,
     trừ khi đã bấm «Chuyển sang máy khác» hoặc «Sao lưu» ở trang Hồ sơ rồi nhận lại ở nơi mới.
-  - 15 app lớp 3–5 và Phòng thi của bản gốc vẫn mở ở trang riêng (tài khoản cũ) nên KHÔNG ghi được vào hồ sơ.
-  - Mở Ban-gop/index.html trực tiếp trên máy tính cũng chạy (không cần mạng, trừ 15 app cũ).
+  - 15 app lớp 3–5 bản gốc (kể cả Phòng thi) nằm ở Ban-gop/app/: tiến độ ở đó tách theo từng bé, nhưng không hiện trên trang Hồ sơ,
+    không tính XP của Oli và chưa nằm trong tệp sao lưu (xem mục «15 APP LỚP 3–5 BẢN GỐC» bên dưới).
+  - Mở Ban-gop/index.html trực tiếp trên máy tính cũng chạy (không cần mạng).
   - Các trang rời (mỗi sổ tay một artifact) vẫn giữ nguyên; tiến độ ở trang rời và ở bản gộp là hai nơi lưu khác nhau.
 
 OLI – NHIỆM VỤ, THÚC ĐẨY, PHẦN THƯỞNG (chỉ có trong bản gộp, vì chỉ ở đó các sổ tay mới dùng chung một nơi lưu)
@@ -68,16 +69,16 @@ CHỮ DỄ ĐỌC (rà 15/12/2026)
     ô chữ cái A–D, nút «Luyện tập», nhãn «Câu 1/8», thẻ «Bắt đầu học», nút đang chọn dùng màu sẫm hơn; nút xanh lá của tủ và Oli, nút lam của trang Hồ sơ,
     thẻ trò chơi trên kệ, dòng «Vuốt ngang…» dưới bản đồ, năm màu thẻ câu hỏi nhạt của Toán Vui 1–2 cũng được chỉnh cho chữ nổi.
   - Cố ý để nguyên: đáp án bị làm mờ sau khi trả lời, nút khoá trong cửa hàng Oli, chữ mẫu mờ để tô, số trang trí trôi nền Toán Vui.
-  - Toán Vui lớp 3–5 và các app gốc khác nằm ngoài gói nên chưa được rà.
+  - Toán Vui lớp 3–5 và các app gốc khác (nay ở Ban-gop/app/) chưa được rà.
 
 QUYỀN RIÊNG TƯ (từ 15/12/2026) – dữ liệu của bé ở lại trên máy, không tài khoản, không máy chủ giữ dữ liệu
   - Bản gộp không gọi máy chủ nào ngoài nơi đặt trang: phông chữ Baloo 2 và Nunito nằm sẵn trong gói (trước đây Tủ sổ tay còn gọi Google Fonts).
     tools/build-gop.js (mục 5) làm hỏng lượt dựng nếu trong gói xuất hiện địa chỉ ngoài chưa được phép.
     ĐỪNG gắn công cụ đo lường, quảng cáo, phông chữ hay script của bên thứ ba; đặt trang ở Cloudflare Pages thì đừng bật Web Analytics
     (tính năng ấy tự chèn một đoạn script đo lường vào trang). Nếu buộc phải thêm, hãy sửa trang Quyền riêng tư trước.
-  - Ban-gop/quyen-rieng-tu.html nói rõ Oli lưu gì, ở đâu, cái gì rời khỏi máy (tải trang, giọng đọc trực tuyến của một số trình duyệt,
-    liên kết sang 15 app cũ và Phòng thi ở claude.ai). Trang do Claude soạn theo đúng cách mã đang chạy, CHƯA có luật sư đọc, không ghi thông tin liên hệ.
-    Đưa 15 app cũ vào gói, thêm đồng bộ hay đổi cách lưu thì phải sửa trang này.
+  - Ban-gop/quyen-rieng-tu.html nói rõ Oli lưu gì, ở đâu, cái gì rời khỏi máy (tải trang, giọng đọc trực tuyến của một số trình duyệt).
+    Trang do Claude soạn theo đúng cách mã đang chạy, CHƯA có luật sư đọc, không ghi thông tin liên hệ.
+    Thêm đồng bộ hay đổi cách lưu thì phải sửa trang này.
   - Trang Hồ sơ, mục «Dành cho phụ huynh»: Chuyển sang máy khác (gửi tệp .txt qua bảng chia sẻ của máy, một hồ sơ hoặc tất cả; máy không có
     bảng chia sẻ thì tải tệp về), Sao lưu (.json như cũ), Nhận hồ sơ (tệp .txt/.json hoặc dán nội dung; tệp nhiều hồ sơ mang nhãn «oli/nhieu-ho-so»),
     Xoá sạch dữ liệu Oli trên máy.
@@ -88,8 +89,18 @@ QUYỀN RIÊNG TƯ (từ 15/12/2026) – dữ liệu của bé ở lại trên m
   - Vì sao không làm tài khoản hay đồng bộ qua máy chủ: xem trao đổi ngày 15/12/2026 về Luật Bảo vệ dữ liệu cá nhân 91/2025 và Nghị định 356/2025
     (ghi chú để nhớ, không phải tư vấn pháp lí).
 
-KHÔNG có trong gói: 15 app lớp 3–5 và Phòng thi của bản gốc (Toán, Tiếng Việt, Khoa học, Lịch sử và Địa lí, Tin học 3–4, Toán Vui 3–5).
-Các app đó vẫn nằm ở tài khoản cũ; hub mới vẫn liên kết tới chúng.
+15 APP LỚP 3–5 BẢN GỐC NẰM TRONG GÓI (từ 16/12/2026) – thư mục Ban-gop/app/
+  - Trước đây tủ chỉ liên kết sang 15 artifact ở tài khoản cũ trên claude.ai. Nay cả 15 app (sổ tay Toán, Tiếng Việt 3–5; Khoa học, Lịch sử và Địa lí 4–5;
+    Tin học 3–4; Toán Vui 3–5; Phòng thi) nằm ở Ban-gop/app/<tên>/ và 16 mục trên bản đồ trỏ vào đó. Trong Ban-gop không còn liên kết claude.ai/artifact.
+  - Do _nguon/tools/chuyen_app_cu.py làm từ gói gốc Tu-Sach-Bo-Khoai.zip (gói gốc không có trong repo): đổi nút về tủ, nút «Chơi ngay» của Toán 3 và Toán 4,
+    bỏ Google Fonts (dùng app/fonts.css: Baloo 2, Nunito, Be Vietnam Pro), nạp hs.js để tiến độ tách theo từng bé, bỏ chế độ artifact của Phòng thi,
+    đổi khoá lưu của Lịch sử và Địa lí 4 từ st4 sang stl4 (Khoa học 4 cũng dùng st4). Ngoài các chỗ đó, nội dung app giữ nguyên bản gốc.
+  - Tiến độ ở 15 app: xoá hồ sơ và «Xoá sạch» quét được; KHÔNG hiện trên trang Hồ sơ, KHÔNG tính XP của Oli, CHƯA nằm trong tệp sao lưu và chuyển máy
+    (hs.js chỉ xuất và nhận những khoá đã có bộ lọc). Trang Quyền riêng tư và trang Hồ sơ đã ghi rõ.
+  - Phòng thi: nhãn «Họ và tên» đổi thành «Tên gọi»; app này lưu bài làm dở, lịch sử thi và tên gọi nếu có điền. Sổ tay Toán 3–5 lưu ghi chú, bài tự luận bé gõ.
+  - 15 app vẫn hiện tên cũ "Bơ Khoai" ở 19 chỗ (danh sách trong Doi-ten-lop-3-5.md) và giữ giao diện cũ.
+  - Bản artifact trên claude.ai (dựng ngày 15/12/2026) KHÔNG có thư mục app/: ở đó 16 mục này vẫn là liên kết ngoài.
+  - Thử lại bằng tools/t-appcu.js (77 phép).
 
 Mỗi thư mục app là một artifact nhiều tệp (index.html + js + css + ảnh + phông chữ); mở thẳng index.html cũng chạy.
 
@@ -139,7 +150,7 @@ Tên gọi
     (máy nào đang lưu tên mặc định cũ "Bơ Khoai" sẽ tự đổi; tên tự đặt trong Cài đặt được giữ).
   - Tệp sao lưu hồ sơ vẫn mang nhãn kĩ thuật «tu-sach-chip-gau-kien/ho-so» để tệp sao lưu cũ còn khôi phục được.
   - Nhân vật trong bài toán có lời văn lớp 1–2: Chip, Gấu, Kiến (cùng các tên Lan, Nam, Mai…).
-  - 15 app lớp 3–5 ở tài khoản cũ vẫn hiện "Bơ Khoai" cho tới khi áp tệp Doi-ten-lop-3-5.md (dán cho Claude ở tài khoản cũ).
+  - 15 app lớp 3–5 ở tài khoản cũ vẫn hiện "Bơ Khoai" cho tới khi áp tệp Doi-ten-lop-3-5.md (dán cho Claude ở tài khoản cũ). Bản trong Ban-gop/app/ cũng còn tên này.
   - Tên kĩ thuật bên trong (tệp bk-*.webp, khoá lưu tiến độ "bk.…") giữ nguyên để không mất tiến độ đã học.
 
 Nội dung – điều cần biết
@@ -157,7 +168,7 @@ Nội dung – điều cần biết
     và không có hai từ đồng âm (tools/ph-pron.py + tools/test-ph.js: 0 lỗi trên 154.800 đề). Lời tả cách đọc bằng tiếng Việt chỉ là gần đúng;
     tiếng đọc là giọng tiếng Anh có sẵn trên máy, máy nào không có giọng tiếng Anh thì không có đề nghe.
     Kĩ năng sống, Đọc tin thông minh, Nói và trình bày, Dự án liên môn: câu hỏi soạn tay, chưa có giáo viên đọc duyệt.
-  - Chưa làm: tiền tiểu học; đưa 15 app lớp 3–5 cũ vào bản gộp; các sửa đổi sách năm 2026 (nếu có) chưa được rà.
+  - Chưa làm: tiền tiểu học; đưa tiến độ của 15 app lớp 3–5 bản gốc vào trang Hồ sơ và tệp sao lưu; các sửa đổi sách năm 2026 (nếu có) chưa được rà.
   - Các thư mục app trong gói này được dựng lại bằng vỏ sổ tay mới nhất (móc ghi nhật kí cho hồ sơ, hai móc báo cho Oli, sửa xếp cột đáp án có số tiền).
     Các trang rời đã xuất bản đang chạy vỏ cũ hơn một chút; nội dung bài học giống hệt, và các móc ấy vốn không có tác dụng ở trang rời.
 
@@ -178,5 +189,6 @@ Mã nguồn (_nguon)
             ban-do.py (dựng lại bản đồ chính), t-dao.js (thử Đảo Lớp ở nhiều cỡ màn hình), t-bando.js (thử bản đồ chính), build-gop.js (bản gộp), build-phieu.js (phiếu in PDF),
             test-*.js + ph-pron.py (kiểm tra dữ liệu; test-oli.js mô phỏng nhiều ngày cho lõi Oli), t-*.js + shot.js (chạy thử bằng Chrome;
             t-oli.js đi trọn các tình huống của Oli qua nhiều ngày bằng cách dời đồng hồ của trang;
-            t-rieng.js thử phần quyền riêng tư: không gọi máy chủ ngoài, cổng phụ huynh, chuyển máy, nhận hồ sơ, xoá sạch)
+            t-rieng.js thử phần quyền riêng tư: không gọi máy chủ ngoài, cổng phụ huynh, chuyển máy, nhận hồ sơ, xoá sạch;
+            t-appcu.js thử 15 app lớp 3–5 bản gốc trong Ban-gop/app), chuyen_app_cu.py (đưa 15 app ấy từ gói gốc vào Ban-gop/app)
             Đường dẫn trong các tệp đang trỏ /home/claude/bk – sửa lại khi chạy ở máy khác; build-tv.js và build-hub.js cần bản gốc trong zip cũ.

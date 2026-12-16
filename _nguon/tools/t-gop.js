@@ -20,8 +20,8 @@ module.exports=async(page,shot)=>{
   ok('đảo mở rộng: 9 liên kết tương đối',a.length===9&&a.every(u=>/^st\/[a-z0-9]+\.html$/.test(u)),a.slice(0,3));
   a=await page.evaluate(()=>{const o={};for(const k of ['lop-1','lop-3','lop-5']){location.hash=k;}return null});
   await page.evaluate(()=>{location.hash='lop-3'});await page.waitForTimeout(700);
-  a=await page.evaluate(()=>{const xs=[...document.querySelectorAll('#dao a[href]')].map(x=>x.getAttribute('href'));return {trong:xs.filter(u=>/^(st|g\d)\//.test(u)).length,ngoai:xs.filter(u=>/^https:\/\/claude\.ai\//.test(u)).length,khac:xs.filter(u=>!/^(st|g\d)\//.test(u)&&!/^https:\/\/claude\.ai\//.test(u))}});
-  ok('đảo lớp 3: sổ mới mở trong trang, sổ cũ vẫn liên kết ngoài',a.trong>=4&&a.ngoai>=4&&!a.khac.length,a);
+  a=await page.evaluate(()=>{const xs=[...document.querySelectorAll('#dao a[href]')].map(x=>x.getAttribute('href'));return {trong:xs.filter(u=>/^(st|g\d|app)\//.test(u)).length,ngoai:xs.filter(u=>/^https?:\/\//.test(u)).length,khac:xs.filter(u=>!/^(st|g\d|app)\//.test(u)&&!/^https?:\/\//.test(u))}});
+  ok('đảo lớp 3: mọi sổ và trò chơi mở trong trang, không còn liên kết ngoài',a.trong>=8&&a.ngoai===0&&!a.khac.length,a);
   await page.evaluate(()=>{location.hash='mo-rong'});await page.waitForTimeout(700);
   await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.evaluate(()=>document.querySelector('#dao a.nhi-isl[href="st/kns.html"]').click())]);await page.waitForTimeout(500);
   ok('mở sổ Kĩ năng sống ngay trong khung',/\/st\/kns\.html$/.test(U().split('#')[0]),page.url());
