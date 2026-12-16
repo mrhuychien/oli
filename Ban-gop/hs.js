@@ -92,6 +92,7 @@
   document.documentElement.dataset.oliApp = route[1];
   const theme = document.createElement('link');
   theme.rel = 'stylesheet';
+  theme.setAttribute('blocking','render');
   theme.href = new URL('classic.css', script.src).href;
   document.head.appendChild(theme);
 })(document.currentScript);

@@ -156,7 +156,7 @@ table.dtab th{background:#eef2ff;font-weight:800}table.dtab td{font-weight:800;f
 @media print{#bk-hub,.st-top{display:none}}
 
 /* Giao diện học từng bước */
-:root { --ink:#243951; --line:#dfe8ee; --paper:white; --muted:#607386; --mint:#009e80; --low:#007761 }
+:root { --ink:#243951; --line:#dfe8ee; --paper:white; --muted:#607386; --mint:#00816a; --low:#006955 }
 body { background:#fff }
 :focus-visible { outline:3px solid #1079cc; outline-offset:3px }
 .st { padding:0 16px 42px; max-width:850px }
@@ -175,7 +175,7 @@ body { background:#fff }
 .st-tiep,.st-btn:not(.sub) { background:var(--mint); box-shadow:0 4px var(--low); border-radius:16px }
 .st-tiep { padding:12px 22px; margin-top:16px }
 .st-tiep small { font-size:15px }
-.st-tiep:hover,.st-btn:not(.sub):hover { background:#008b71 }
+.st-tiep:hover,.st-btn:not(.sub):hover { background:#00765f }
 .st-tap { font-size:24px; margin:23px 0 12px; border:none; background:none; padding:0; box-shadow:none }
 .st-map { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
 .st-isl,.st-bai,.st-card,.st-kq,.st-opt,.st-btn.sub {
