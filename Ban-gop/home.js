@@ -86,7 +86,9 @@
         return {url:b.u, label:b.t.replace(/^Sổ tay /,''), resume:false};
       }
       const stars = saved(h,s);
-      const from = b===recent ? s.b.findIndex(x=>String(x[0])===String(last[2]))+1 : 0;
+      const chessLast = s.k==='co-vua' && HS.doc(h.id,'bk.co-vua',null)?.last;
+      const from = chessLast ? Math.max(0,s.b.findIndex(x=>x[0]===chessLast)) :
+        b===recent ? s.b.findIndex(x=>String(x[0])===String(last[2]))+1 : 0;
       const lesson = s.b.slice(from).concat(s.b.slice(0,from)).find(x=>!(stars[x[0]]>=1));
       if (lesson) return {url:b.u+'#bai-'+encodeURIComponent(lesson[0]),label:b.t.replace(/^Sổ tay /,'')+' · '+lesson[1],resume:!!recent};
     }

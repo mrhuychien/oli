@@ -2,7 +2,7 @@
 globalThis.OliMaster = [
   {
     id:'hinh-vuong', title:'Đuổi kịp tốt thông',
-    intro:'Tốt thông không còn tốt địch phía trước trên cột mình và hai cột bên cạnh. Nếu tốt còn đi hai ô được, tính từ sau bước đầu. Lấy đường tới ô phong cấp làm cạnh hình vuông. Khi đường trống, vua vào kịp hình vuông sẽ đuổi kịp tốt.',
+    intro:'Tốt thông không còn tốt địch phía trước trên cột mình và hai cột bên cạnh. Lấy đường tới ô phong cấp làm cạnh hình vuông. Khi đường trống, vua cần vào kịp hình vuông để bắt tốt.',
     tasks:[
       {
         fen:'7k/8/8/4K3/p7/8/8/8 w - - 0 1',
@@ -42,7 +42,7 @@ globalThis.OliMaster = [
   },
   {
     id:'o-then-chot', title:'Mở đường cho tốt',
-    intro:'Trong tàn cuộc hai vua và một tốt trắng ở d4, ba ô then chốt là c6, d6 và e6. Nếu vua trắng chiếm được một ô ấy khi tốt còn ở d4, Trắng có thể thắng với cách đi chính xác.',
+    intro:'Trong hai thế này, ba ô then chốt của tốt trắng d4 là c6, d6 và e6. Nếu tốt còn an toàn, hãy đưa vua tới một trong ba ô ấy để mở đường thắng.',
     tasks:[
       {
         fen:'8/2k5/8/4K3/3P4/8/8/8 w - - 0 1',
@@ -87,7 +87,7 @@ globalThis.OliMaster = [
       {
         fen:'6k1/1R6/6K1/8/8/8/8/8 w - - 0 1',
         prompt:'Chiếu hết bằng xe trong một nước.',
-        hint:'Vua g6 đã giữ f7, g7 và h7. Xe chỉ cần chiếu dọc theo hàng cuối.',
+        hint:'Vua g6 đã giữ f7, g7 và h7. Xe chỉ cần chiếu ngang trên hàng cuối.',
         mate:true,
         why:'Xe ở b8 khống chế hàng 8. Vua đen không còn ô nào để đi xuống hàng 7.'
       },

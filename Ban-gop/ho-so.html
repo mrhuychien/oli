@@ -197,6 +197,10 @@ function tinh(id){
   nk.forEach(function(r){if(!Array.isArray(r))return;days[ngay(r[0])]=1;gan[r[1]]=Math.max(gan[r[1]]||0,+r[0]||0)});
   var ds=SACH.map(function(s){var P=HS.doc(id,'bk.'+s.k,null),st=P&&typeof P==='object'&&P.s&&typeof P.s==='object'?P.s:{},done=0,so=0,yeu=[],tiep=null;
     s.b.forEach(function(b){var v=st[b[0]];v=v===1||v===2||v===3?v:0;if(v){done++;so+=v}else if(!tiep)tiep=b;if(v===1)yeu.push(b)});
+    if(s.k==='co-vua' && P && P.last){
+      var from=s.b.findIndex(function(b){return b[0]===P.last});
+      if(from>=0)tiep=s.b.slice(from).find(function(b){return !st[b[0]]})||tiep;
+    }
     return {s:s,done:done,tong:s.b.length,sao:so,yeu:yeu,tiep:tiep,gan:gan[s.k]||0}});
   return {nk:nk,days:Object.keys(days).length,ds:ds,sao:ds.reduce(function(a,x){return a+x.sao},0),bai:ds.reduce(function(a,x){return a+x.done},0),mo:ds.filter(function(x){return x.done}).length}}
 function ve(){

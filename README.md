@@ -24,7 +24,7 @@ Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. C�
 | Chiến thuật | 12 | 31 | Khai cuộc, đổi quân, đòn đôi, ghim, xiên, chiếu mở và các mẫu chiếu hết |
 | Nâng cao | 12 | 24 | Đối vua, tốt thông, tàn cuộc xe, phối hợp thí quân, chiếu hết trong hai và ba nước |
 
-- Chạm ô ở hai bài đầu. Trong các bài đi quân, chọn quân rồi chọn đích. Có thể kéo bằng chuột hoặc dùng phím mũi tên và Enter. Nhấn Gợi ý một lần để xem hướng dẫn, lần nữa để xem ô cần chọn.
+- Chạm ô ở hai bài đầu. Trong các bài đi quân, chọn quân rồi chọn đích. Có thể kéo bằng chuột hoặc dùng phím mũi tên và Enter. Nút Quân cờ mở hình và cách đi của sáu loại quân. Nhấn Gợi ý một lần để xem hướng dẫn, lần nữa để xem ô cần chọn.
 - Một số bài dùng biến mẫu. Nước đúng luật có thể chưa đúng yêu cầu. Với thế chiếu hết bắt buộc, công cụ dựng xét mọi nước đỡ và lưu một cách phòng thủ cho mỗi nước giải.
 - Mỗi bài hoàn thành nhận 1–3 sao tùy số câu tự giải ngay, cùng XP theo cách tính của Oli. Điểm cao nhất và các câu đã giải của bài dở lưu theo hồ sơ trong `bk.co-vua`, dùng chung chức năng sao lưu và khôi phục. Ván đấu tập chỉ tồn tại khi đang chơi và không tính XP.
 - Vào `#dau-tap` để đấu với Oli ở ba mức hoặc chơi hai người chung thiết bị. Máy chạy tại chỗ, giới hạn thời gian suy nghĩ và không có xếp hạng Elo. Đây là chế độ tập luyện, có đi lại, gợi ý và xoay bàn. Các trường hợp hòa được xử lý gồm hòa bí, thiếu quân thông dụng, lặp thế cờ và số nước không bắt quân hay đi tốt.

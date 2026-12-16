@@ -81,6 +81,19 @@
     dialog.innerHTML=`<div class="pop-head"><h2 id="popup-title">${title}</h2><button data-action="close" aria-label="Đóng">${art('close')}</button></div>${body}`;
     if (!dialog.open) dialog.showModal();
   }
+  function reference(){
+    const rows=[
+      ['K','Đi một ô đến nơi an toàn. Khi nhập thành, vua đi hai ô về phía xe.'],
+      ['Q','Đi ngang, dọc hoặc chéo bao nhiêu ô cũng được nếu đường trống.'],
+      ['R','Đi thẳng theo hàng hoặc cột, dừng ở bất kỳ ô trống nào trước vật cản.'],
+      ['B','Đi chéo và luôn ở trên các ô cùng màu.'],
+      ['N','Nhảy hình chữ L, hai ô theo một hướng rồi một ô vuông góc. Mã nhảy qua được quân khác.'],
+      ['P','Tiến thẳng một ô, bắt chéo một ô về phía trước. Từ ô xuất phát có thể tiến hai ô nếu đường trống.']
+    ];
+    popup('Sáu loại quân cờ',`<p>Hai bên đi luân phiên, Trắng đi trước. Em thắng khi vua đối thủ bị chiếu và không còn nước nào để thoát.</p>
+      <div class="guide">${rows.map(([code,tip])=>`<div>${piece(code)}${piece(code.toLowerCase())}<p><b>${B.pieceName(code)}</b> ${tip}</p></div>`).join('')}</div>
+      <p>Các quân trừ tốt bắt quân địch theo cách chúng di chuyển. Luôn giữ vua mình an toàn sau mỗi nước.</p>`);
+  }
   function promote(choices){
     popup('Phong cấp cho tốt',`<div class="promote">${choices.map(m=>`<button data-promotion="${m}">${piece(pos.turn==='w'?m[4].toUpperCase():m[4])}${B.pieceName(m[4])}</button>`).join('')}</div>`);
   }
@@ -100,7 +113,7 @@
       <div class="lead">${head}</div>
       <div class="play">
         <div class="board" id="board"></div>
-        <div class="tools"><span id="turn"></span><button data-action="flip" title="Đổi góc nhìn">${flipIcon} Xoay bàn</button></div>
+        <div class="tools"><span id="turn"></span><button data-action="pieces" aria-label="Tra cứu quân cờ">${piece('N')} Quân cờ</button><button data-action="flip" title="Đổi góc nhìn">${flipIcon} Xoay bàn</button></div>
       </div>
       <div id="controls" aria-live="polite"></div>
     </div>`;
@@ -223,7 +236,7 @@
     clear();
     pos=R.read();flipped=!match.local && match.side==='b';
     game={moves:[],history:[pos],keys:[C.positionKey(pos)]};
-    frame(`<div class="eyebrow"><a href="#lo-trinh">${back} Lộ trình</a><span>Đấu tập</span></div>
+    frame(`<div class="eyebrow"><a href="#lo-trinh">${back} Về lộ trình</a><span>Đấu tập</span></div>
       <h1>${match.local?'Hai người chơi':'Oli · '+levels[match.level-1]}</h1>`);
     refreshMatch();
     scrollTo(0,0);
@@ -291,6 +304,7 @@
   }
   const actions={
     close:()=>dialog.close(),
+    pieces:reference,
     flip:()=>{flipped=!flipped;paint();if(!game && !task) $('#turn').textContent='Trắng đi trước'},
     next:()=>prepare(),
     again:()=>{session=C.start(session.l,true);prepare()},

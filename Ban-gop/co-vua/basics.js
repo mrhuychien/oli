@@ -26,7 +26,7 @@ globalThis.OliBasics = [
   },
   {
     id:'xep-quan', title:'Xếp quân đầu ván',
-    intro:'Mỗi bên có 16 quân. Từ mỗi góc vào giữa là xe, mã, tượng. Hậu đứng trên ô cùng màu với mình, vua đứng cạnh hậu. Tám tốt xếp thành hàng phía trước. Trắng đi trước.',
+    intro:'Mỗi bên có 16 quân. Từ mỗi góc vào giữa là xe, mã, tượng. Hậu đứng trên ô cùng màu với mình, vua đứng cạnh hậu. Tám tốt xếp thành hàng phía trước. Trắng đi trước, sau đó hai bên lần lượt đi quân.',
     tasks:[
       {
         fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
@@ -83,10 +83,10 @@ globalThis.OliBasics = [
         accept:['c1g5'], why:'Từ c1 tới g5, tượng đi chéo bốn ô. Cả năm ô trên đường này đều là ô tối.'
       },
       {
-        fen:'6k1/p7/1n6/8/8/8/5B2/4K3 w - - 0 1',
+        fen:'6k1/8/pn6/8/8/8/5B2/4K3 w - - 0 1',
         prompt:'Tượng f2 có thể bắt quân đen nào? Hãy bắt quân ấy.',
         hint:'Lần theo đường chéo f2, e3, d4, c5, b6.',
-        accept:['f2b6'], why:'Mã đen ở b6 nằm trên đường chéo của tượng. Tượng bắt quân theo đúng cách nó di chuyển.'
+        accept:['f2b6'], why:'Tượng đi chéo tới b6 để bắt mã. Tốt đen a6 chỉ bắt chéo về b5 nên không thể bắt lại tượng.'
       },
       {
         fen:'7k/8/5P2/8/8/8/1B6/K7 w - - 0 1',
@@ -140,7 +140,7 @@ globalThis.OliBasics = [
   },
   {
     id:'quan-vua', title:'Giữ vua an toàn',
-    intro:'Thông thường vua đi một ô theo bất kỳ hướng nào. Vua chỉ được đến ô an toàn, kể cả khi bắt quân. Hai vua không bao giờ được đứng sát nhau, kể cả theo đường chéo.',
+    intro:'Để thắng, em hãy chiếu hết vua đối thủ và giữ an toàn cho vua mình. Vua thường đi một ô theo bất kỳ hướng nào đến nơi an toàn. Hai vua không được đứng sát nhau.',
     tasks:[
       {
         fen:'7k/p7/8/8/8/8/8/4K3 w - - 0 1',

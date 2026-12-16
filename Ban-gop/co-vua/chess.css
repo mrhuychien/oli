@@ -49,9 +49,9 @@ nav a[aria-current=page] { color:var(--green); background:#fff; box-shadow:0 2px
 .landscape>* { position:absolute }
 .hills { inset:0; width:100%; height:100% }
 .slab { width:83%; height:72%; right:2%; bottom:-34%; background:conic-gradient(#ecac74 0 25%,#fff0cd 0 50%,#ecac74 0 75%,#fff0cd 0) center/25% 50%; transform:perspective(220px) rotateX(54deg) rotateZ(-3deg); border-radius:20px; border:7px solid #ffd295 }
-.landscape img { width:34%; bottom:11%; left:33%; transform:rotate(9deg) }
+.landscape img { width:34%; bottom:11%; left:34%; transform:rotate(9deg) }
 .landscape .pawn { width:15%; left:11%; bottom:4% }
-.landscape .knight { width:23%; left:20%; bottom:8%; transform:scaleX(-1) }
+.landscape .knight { width:23%; left:20%; bottom:8% }
 .landscape .king { width:25%; right:14%; bottom:7% }
 .landscape .small { width:17%; right:5%; bottom:2% }
 .section-heading { justify-content:space-between; margin:33px 0 17px; gap:5px }
@@ -154,6 +154,26 @@ dialog::backdrop { background:#132e48a1 }
 .pop-head button { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:#edf3f7 }
 dialog .actions { margin:20px 0 5px }
 .promote button { flex-direction:column }
+#popup:has(.guide) { width:min(540px,94%); font-size:15px; line-height:1.35 }
+#popup:has(.guide) .pop-head { position:sticky; top:-24px; background:white; padding:10px 0; margin:-10px 0 4px }
+.guide { margin:12px 0 }
+.guide>div { border-top:1px solid var(--edge); display:flex; align-items:center; padding:9px 0 }
+.guide .piece { width:41px }
+.guide p { margin-left:10px }
+.guide b { display:block; color:var(--green); font-weight:900 }
+@media(max-width:520px){
+  #popup:has(.guide) { padding:14px; font-size:14px }
+  #popup:has(.guide) .pop-head { top:-14px }
+  .guide .piece { width:32px }
+  .guide p { margin-left:5px }
+  .tools>* { gap:3px }
+  .tools { font-size:13px }
+}
+@media(max-width:390px){
+  .tools .piece { display:none }
+  .tools { font-size:12px }
+  #turn { max-width:43% }
+}
 .promote button:hover { background:#e4faf4 }
 .promote .piece { width:clamp(36px,13vw,62px) }
 @media (prefers-reduced-motion:no-preference) {
