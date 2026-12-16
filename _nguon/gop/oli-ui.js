@@ -135,6 +135,13 @@ document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowL
 window.OLI={
   /* sổ tay gọi sau mỗi câu trả lời: nối dài hay cắt mạch đúng liên tiếp */
   cau:function(ok){try{tai();const c=O.cau(S,!!ok,chay,Date.now(),ctx());chay=c;luu();if(ok&&(c===3||c===5||(c>=10&&c%5===0)))toast('✨ '+c+' câu đúng liên tiếp! '+(c>=10?'Xuất sắc!':c>=5?'Giỏi quá!':'Tiếp tục nào!'))}catch(e){}},
+  // Trò ngắn chỉ nhận XP và giữ chuỗi. Không ghi sao hoặc tiến độ hoàn thành bài.
+  mini:function(){
+    tai();
+    const reward=O.nhan(S,{k:'tro-ngan',b:'luot',mini:1,tro:1},Date.now(),ctx());
+    luu();
+    return reward;
+  },
   /* trò chơi gọi khi hết một ván: k = khoá trò chơi, r/n = số câu đúng / số câu, st = số sao, mini = lượt «luyện lại câu sai» */
   tro:function(k,r,n,st,mini){try{tai();const id=String(k),b=S.bai[id+'#luot'],e=O.nhan(S,{k:id,b:'luot',r:+r||0,n:+n||1,st:+st||0,cu:b?b[1]:0,nhom:TR.n||'',tro:1,mini:mini?1:0},Date.now(),ctx());luu();setTimeout(()=>hienThuong(e),0)}catch(err){}},
   mo:mo,the:the,ve:lamMoi,tai:tai,vatCo:()=>{tai();return O.VAT.filter(e=>O.coVat(S,e))},vatKhoa:()=>{tai();return O.VAT.filter(e=>!O.coVat(S,e))},

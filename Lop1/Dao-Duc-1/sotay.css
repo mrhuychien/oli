@@ -258,3 +258,13 @@ body { background:#fff }
   .st-opt .L { width:28px; height:30px; font-size:15px }
 }
 @media print { #bk-hub { display:none } }
+
+.st-tabs .st-games { display:inline-flex; align-items:center; justify-content:center; gap:5px; color:#6636b4; background:#efe8ff }
+.st-tabs .st-games:hover { background:#e3d7ff }
+.st-games svg { width:23px; flex:none }
+@media(max-width:620px) {
+  .st-tabs { flex-basis:100%; min-width:0; gap:3px }
+  .st-tabs button { flex:1; padding:6px 3px; white-space:nowrap; font-size:16px }
+  .st-tabs .st-games { flex:1.22 }
+}
+@media(max-width:355px) { .st-games svg { display:none } .st-tabs button { font-size:15px } }

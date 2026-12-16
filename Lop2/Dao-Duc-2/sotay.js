@@ -62,7 +62,7 @@ function viewCd(c){S=null;top(c.nhan||('Chủ đề '+c.i),'');
   main.innerHTML=h+'</div>';scrollTo(0,0)}
 
 /* ---------- bài học: thẻ ---------- */
-function head(){return '<div class="st-bh"><h1>'+esc(S.b.so+'. '+S.b.ten)+'</h1><div class="st-tabs"><button type="button" data-ph="hoc" class="'+(S.phase==='hoc'?'on':'')+'">Học bài</button><button type="button" data-ph="luyen" class="'+(S.phase!=='hoc'?'on':'')+'">Luyện tập</button></div></div>'}
+function head(){return '<div class="st-bh"><h1>'+esc(S.b.so+'. '+S.b.ten)+'</h1><div class="st-tabs"><button type="button" data-ph="hoc" class="'+(S.phase==='hoc'?'on':'')+'">Học bài</button><button type="button" data-ph="luyen" class="'+(S.phase!=='hoc'?'on':'')+'">Luyện tập</button><button type="button" data-act="games" class="st-games" aria-haspopup="dialog"><svg viewBox="0 0 28 22" aria-hidden="true"><path fill="#8257e8" d="M1 16 4 6Q5 2 10 3H18Q23 2 24 6L27 16Q28 22 22 20L17 16H11L6 20Q0 22 1 16Z"/><path stroke="white" stroke-width="2" stroke-linecap="round" d="M6 10H12M9 7V13"/><circle cx="18" cy="11" r="1.6" fill="#fff"/><circle cx="21" cy="8" r="1.6" fill="#ffdc50"/></svg>Trò chơi</button></div></div>'}
 function viewBai(b){P.last=b.id;save();top(b.cd.ten,'cd-'+b.cd.i);S={b:b,cards:D.cards(b)||[],i:0,phase:'hoc'};if(!S.cards.length)startLuyen();else drawHoc()}
 function drawHoc(){S.phase='hoc';const c=S.cards[S.i],n=S.cards.length;
   let h=head()+'<article class="st-card">'+(c.t?'<h2>'+c.t+'</h2>':'')+'<button class="st-say" type="button" aria-label="Nghe đọc">🔈</button>'+(c.big?'<div class="st-big">'+c.big+'</div>':'')+(c.d?'<div class="d">'+c.d+'</div>':'')+(c.vis?'<div class="st-vis">'+c.vis+'</div>':'')+(c.more||'')+'</article>';
@@ -119,6 +119,31 @@ function drawKq(){hush();S.phase='kq';const n=S.qs.length,r=S.right,st=r/n>=.9?3
   main.innerHTML=head()+'<section class="st-kq"><img src="'+(window.OLI_TRANG?'../oli-sprout.svg':'img/bk-'+(st===3?'trophy':st===2?'cheer':'idea')+'.webp')+'"  alt=""><h2>'+loi+'</h2><div class="sao" aria-label="'+st+' sao">'+saoHTML(st)+'</div><p>Đúng <b>'+r+'/'+n+'</b> câu</p><div class="st-nav"><button class="st-btn sub" type="button" data-act="again">🔁 Làm lại</button>'+(nx?'<a class="st-btn go" href="#bai-'+nx.id+'">Bài tiếp theo ▶</a>':'')+'</div><div class="st-nav" style="margin-top:12px"><a class="st-btn sub" style="flex:1" href="#cd-'+S.b.cd.i+'">Về danh sách bài</a></div></section>';
   scrollTo(0,0);beep(st===3?[523,659,784,1047]:[523,659],.16);if(P.read&&LANG==='vi')say(loi+' Con làm đúng '+r+' trên '+n+' câu.')}
 
+/* Nạp trò chơi theo yêu cầu. Hộp thoại giữ nguyên bài và lượt luyện bên dưới. */
+let miniLoad;
+function openGames(mode){
+  const lesson=S;
+  hush();
+  if (!miniLoad) {
+    miniLoad=Promise.all(['mini.css','mini.js'].map(file=>new Promise((resolve,reject)=>{
+      const css=file.endsWith('.css');
+      const tag=document.createElement(css?'link':'script');
+      if(css){tag.rel='stylesheet';tag.href=file}else tag.src=file;
+      tag.onload=resolve;
+      tag.onerror=()=>{tag.remove();reject(new Error(file))};
+      document.head.appendChild(tag);
+    })));
+  }
+  miniLoad.then(()=>{
+    if(lesson===S)window.OliMini.open({D,b:S.b,mode,beep,hush,read:P.read});
+  }).catch(err=>{
+    miniLoad=null;
+    if(lesson!==S)return;
+    console.error('Oli',err);
+    if(!document.getElementById('mg-error'))main.insertAdjacentHTML('afterbegin','<p role="alert" id="mg-error">Chưa mở được trò chơi. Em thử lại nhé!</p>');
+  });
+}
+
 /* ---------- sự kiện ---------- */
 main.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-ph],[data-say],.st-say');if(!t||!main.contains(t))return;
   if(t.dataset.say!=null){say(t.dataset.say,{raw:true,rate:.8,lang:t.dataset.lang||LANG});return}
@@ -126,6 +151,7 @@ main.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-ph]
   if(!S)return;
   if(t.dataset.ph){if(t.dataset.ph==='hoc'){hush();if(S.cards.length)drawHoc()}else if(S.phase==='hoc')startLuyen();return}
   switch(t.dataset.act){
+    case 'games':openGames();break;
     case 'prev':if(S.i>0){S.i--;drawHoc()}break;
     case 'next':if(S.i<S.cards.length-1){S.i++;drawHoc()}break;
     case 'luyen':case 'again':startLuyen();break;
@@ -137,6 +163,11 @@ main.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-ph]
     case 'nextq':if(S.qi<S.qs.length-1){S.qi++;drawQ()}else drawKq();break}
 });
 function route(){hush();const h=location.hash.slice(1);let m;
+  if((m=/^choi-(\d+)-(race|reveal|train|pairs)$/.exec(h))&&BAI[m[1]]){
+    viewBai(BAI[m[1]]);
+    try{history.replaceState(null,'','#bai-'+m[1])}catch(e){}
+    return openGames(m[2]);
+  }
   if((m=/^bai-(\d+)$/.exec(h))&&BAI[m[1]])return viewBai(BAI[m[1]]);
   if((m=/^cd-(\d+)$/.exec(h))&&D.cd[m[1]-1])return viewCd(D.cd[m[1]-1]);
   viewHome()}

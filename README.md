@@ -14,6 +14,21 @@ Mở `Ban-gop/index.html` để vào lớp của bé. Chọn lớp ở góc trá
 
 Hai hình dùng dữ liệu mẫu và bộ hình SVG của Oli. Hãy chạy trang để xem bố cục theo kích thước thiết bị, phông chữ và tiến độ thực của từng bé.
 
+## Chơi theo bài học
+
+Vào **Phòng chơi**, chọn môn, bài và trò. Trong mỗi bài cũng có nút **Trò chơi** cạnh **Luyện tập**. Đóng trò chơi để tiếp tục thẻ hoặc câu đang làm.
+
+| Trò | Cách chơi |
+|---|---|
+| Đua thuyền | Trả lời đúng để đi hai bước, Chim Cánh Cụt đi một bước mỗi lượt. |
+| Tranh bí ẩn | Xét đúng sai và nhận xét đáp án của Oli để mở dần các mảnh tranh, rồi đoán bạn thú. |
+| Tàu ghép đáp án | Bấm nối chữ, số hoặc cụm từ. Chạm lại để gỡ toa hoặc dùng gợi ý. |
+| Lật thẻ song ngữ | Nhớ vị trí thẻ, ghép từ tiếng Anh với nghĩa tiếng Việt trong các bài Tiếng Anh và Phonics. |
+
+Ba trò đầu dùng câu hỏi của 34 sổ tay. Trong bản gộp, hoàn thành một ván có ít nhất một câu đúng hoặc ghép đủ các cặp được 3 XP và duy trì chuỗi ngày học. Trò chơi không thay đổi số sao, nhật ký hoàn thành bài hay số lượt luyện. Bản rời chơi được và không tính XP. Các ứng dụng gốc ở `Ban-gop/app/` dùng khung riêng.
+
+Để mở thẳng một trò, dùng đường dẫn dạng `st/toan1.html#choi-1-race`. Bốn mã là `race`, `reveal`, `train` và `pairs`. Tệp nguồn là `_nguon/shared/mini.js` và `mini.css`. Khi sửa, đồng bộ sang `Ban-gop/st/` và các sổ tay rời như với `sotay.js`. Chạy `node _nguon/tools/test-mini.cjs` để kiểm tra các lượt chơi theo bài.
+
 ## Trong repo có gì
 
 | Thư mục / tệp | Là gì |

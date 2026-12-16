@@ -94,12 +94,12 @@
     if (s.day.xp >= Math.max(150,3*s.goal)) {
       return '<section class="hero"><div><h1>Giỏi lắm!</h1><p>Hôm nay em đã học rất nhiều. Cùng Oli nghỉ mắt và vận động một chút nhé!</p></div><img class="sprout" src="oli-sprout.svg" alt=""></section>';
     }
-    const explore = page==='mo-rong', play = page==='phong-choi';
-    const n = play ? null : next(h,items);
-    const title = play?'Phòng chơi':explore?'Khám phá':h.ten?'Chào '+h.ten+'!':'Chào bạn nhỏ!';
-    const subtitle = play?'Thử sức với Toán Vui lớp '+grade:explore?'Chín sổ tay để em học thêm điều mới':n.label;
-    const link = play?GAMES['tv'+grade].u:n.url;
-    const button = play?'Chơi ngay':n.resume?'Học tiếp':'Bắt đầu học';
+    const explore = page==='mo-rong';
+    const n = next(h,items);
+    const title = explore?'Khám phá':h.ten?'Chào '+h.ten+'!':'Chào bạn nhỏ!';
+    const subtitle = explore?'Chín sổ tay để em học thêm điều mới':n.label;
+    const link = n.url;
+    const button = n.resume?'Học tiếp':'Bắt đầu học';
     return '<section class="hero"><div><h1>'+esc(title)+'</h1><p>'+esc(subtitle)+'</p>'+
       '<a href="'+esc(link)+'" class="primary">'+button+art('next')+'</a></div><img class="sprout" src="oli-sprout.svg" alt=""></section>';
   }
@@ -114,6 +114,30 @@
       '<span class="drawing">'+art(m)+'</span><span class="topic"><b>'+esc(title)+'</b><small>'+esc(desc)+(book?'':art('right'))+'</small>'+
       (book?progress(completed,book.b.length):'')+'</span></a>';
   }
+  // Môn và bài được giữ khi chuyển qua lại giữa các mục của cùng một hồ sơ.
+  let room = {};
+  function gameShelf(h) {
+    const list=HS_SACH.filter(s=>s.n==='lop-'+grade||s.n==='chung'||s.n==='mo-rong');
+    const key=h.id+'-'+grade;
+    if(room.key!==key)room={key,book:list.find(s=>s.u==='st/ta'+grade+'.html')?.k};
+    const book=list.find(s=>s.k===room.book)||list[0];
+    const progress=saved(h,book);
+    const lesson=book.b.find(b=>String(b[0])===room.lesson)||book.b.find(b=>!progress[b[0]])||book.b[0];
+    const option=(id,title,on)=>'<option value="'+esc(id)+'"'+(on?' selected':'')+'>'+esc(title)+'</option>';
+    const pairs=/^st\/(ta[1-5]|phon)\.html$/.test(book.u);
+    return '<h2>Chơi theo bài học</h2><div class="mg-filters"><label>Môn học<select id="mg-book">'+
+      list.map(s=>option(s.k,s.t.replace(/^Sổ tay /,''),s===book)).join('')+
+      '</select></label><label>Bài học<select id="mg-lesson">'+book.b.map((b,i)=>option(b[0],(i+1)+'. '+b[1],b===lesson)).join('')+
+      '</select></label></div>'+OliMini.catalogue(pairs,book.u+'#choi-'+lesson[0])+
+      (pairs?'':'<p class="mg-tip">Chọn Tiếng Anh hoặc Phonics để chơi Lật thẻ song ngữ.</p>');
+  }
+  document.addEventListener('change',e=>{
+    if(page!=='phong-choi'||!['mg-book','mg-lesson'].includes(e.target.id))return;
+    if(e.target.id==='mg-book'){room.book=e.target.value;room.lesson=null}
+    else room.lesson=e.target.value;
+    $('#mg-launch').innerHTML=gameShelf(HS.dang());
+    $('#'+e.target.id).focus({preventScroll:true});
+  });
   function render() {
     const h = HS.dang(), s = OLI.trangThai();
     const hash = location.hash==='#subjects' ? (page && page!=='learn' ? page : 'lop-'+(grade || gradeOf(h))) : location.hash.slice(1);
@@ -125,11 +149,11 @@
     const items = learn ? DAO['lop-'+grade].so.slice().sort((a,b)=>order.indexOf(a.m)-order.indexOf(b.m)) :
       play ? Object.values(GAMES) : DAO['mo-rong'].so;
     const subjects = learn ? [...items,GAMES['tv'+grade]] : items;
-    const label = learn?'Môn học của em':play?'Trò chơi và phòng thi':'Sổ tay mở rộng';
+    const label = learn?'Môn học của em':play?'Toán Vui và phòng thi':'Sổ tay mở rộng';
     const group = list => '<div class="subjects">'+list.map(b=>card(h,b)).join('')+'</div>';
     document.title = (learn?'Lớp '+grade:play?'Phòng chơi':'Khám phá')+' · Oli';
     $('#main').classList.toggle('compact',compact);
-    $('#main').innerHTML = banner(h, learn ? items.concat(CHUNG) : items, s)+
+    $('#main').innerHTML = (play?'<section id="mg-launch" class="mg-launch">'+gameShelf(h)+'</section>':banner(h, learn ? items.concat(CHUNG) : items, s))+
       '<div id="subjects" class="heading" tabindex="-1"><h2>'+label+'</h2><button class="view-mode" type="button" data-mode></button></div>'+
       group(subjects)+(learn?'<h2 class="extra">Năng khiếu và trải nghiệm</h2>'+group(CHUNG):'');
     updateMode();
