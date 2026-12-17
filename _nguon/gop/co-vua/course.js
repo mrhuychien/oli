@@ -6,7 +6,8 @@
     {name:'Cơ bản', icon:'P', lessons:OliBasics},
     {name:'Chiến thuật', icon:'N', lessons:OliTactics},
     {name:'Nâng cao', icon:'Q', lessons:OliMaster},
-    {name:'Siêu nâng cao', icon:'K', lessons:OliElite}
+    {name:'Siêu nâng cao', icon:'K', lessons:OliElite},
+    {name:'Kiện tướng', icon:'k', lessons:OliLegends}
   ];
   const lessons = levels.flatMap(({lessons},level)=>lessons.map((l,i)=>({...l,level,i})));
   const key = 'bk.co-vua';
@@ -45,11 +46,11 @@
     write(l);
     return {l,prior};
   }
-  function task(session) {
-    const {l,prior}=session;
-    const q=l.tasks[prior.length];
+  function task(session,index=session.prior.length) {
+    const {l}=session;
+    const q=l.tasks[index];
     const pos=R.read(q.fen==='start' ? R.START : q.fen);
-    const lines=q.lines || OliMates[l.id+'-'+prior.length] || (q.accept || q.squares).map(m=>[m]);
+    const lines=q.lines || OliMates[l.id+'-'+index] || (q.accept || q.squares).map(m=>[m]);
     return {q,pos,lines,side:pos.turn,assisted:false,steps:[{pos,move:''}],total:Math.ceil(lines[0].length/2)};
   }
   function step(state,m) {

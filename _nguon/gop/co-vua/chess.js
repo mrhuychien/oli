@@ -14,11 +14,18 @@
   const stars=n=>`<span class="stars" aria-label="${n} sao">${art('star').repeat(n)}</span>`;
   const link=l=>'#bai-'+l.id;
   const button=(a,text,cls='')=>`<button data-action="${a}" class="btn ${cls}">${text}</button>`;
-  const roadmap=level=>level===3?'#sieu-nang-cao':'#lo-trinh';
+  const paths=['#co-ban','#chien-thuat','#nang-cao','#sieu-nang-cao','#kien-tuong'];
+  const roadmap=level=>paths[level] || '#lo-trinh';
+  const goals=[
+    'Đặt quân đúng, thoát chiếu và nhận ra khi nào ván cờ kết thúc.',
+    'Nhìn cả hai bên trước khi bắt quân. Tìm đòn đôi, ghim và chiếu mở.',
+    'Tính trước nước đáp, từ cuộc đua tốt đến chiếu hết trong ba nước.',
+    'Cứu hòa khi kém quân và ép chiếu hết trong bốn đến năm nước.',
+    'Đọc thế cờ và chọn kế hoạch qua 12 ván kinh điển từ 1852 đến 2013.'
+  ];
   const band=i=>'tone-'+i;
   let board,pos,session,task,game,flipped,last,hint,feedback,busy,timer,done,award;
   let match={level:1,side:'w',local:false};
-  let selectedLevel=C.resume().level;
   function stats() {
     const h=HS.dang(),s=OLI.trangThai();
     $('.stats').innerHTML=`<span class="streak" title="Chuỗi ngày học">${art('flame')}${s.st.n}</span>
@@ -50,33 +57,34 @@
     document.title='Cờ vua cùng Oli';
     const resume=C.resume(),count=C.lessons.filter(C.score).length;
     const total=C.lessons.length, tasks=C.lessons.reduce((n,l)=>n+l.tasks.length,0);
-    const featured=location.hash==='#sieu-nang-cao';
-    const active=featured && resume.level!==3 ? C.lessons.find(l=>l.level===3 && !C.score(l)) || C.lessons.find(l=>l.level===3) : resume;
+    const index=paths.indexOf(location.hash);
+    const featured=C.levels[index];
+    const active=featured && resume.level!==index ? C.lessons.find(l=>l.level===index && !C.score(l)) || C.lessons.find(l=>l.level===index) : resume;
     const levels=C.levels.map(({name,icon,lessons},i)=>{
       const done=lessons.filter(C.score).length;
       return `<section class="stage ${band(i)}" data-level="${i}">
         <div class="level-title">${piece(icon)}
           <div><span class="cap">Chặng ${i+1} · ${done}/${lessons.length} bài</span><h2>${name}</h2></div>
         </div>
+        <div class="aim"><span>${goals[i]}</span><a href="#on-${i+1}">Ôn 5 câu ${art('right')}</a></div>
         <div class="list">${lessons.map((l,j)=>`<a href="${link(l)}" class="row ${C.score(l)?'passed':l.id===active.id?'pending':''}">
           <span class="index">${C.score(l)?art('check'):j+1}</span><span>${l.title}</span>${C.score(l)?stars(C.score(l)):art('right')}
         </a>`).join('')}</div>
       </section>`;
     }).join('');
-    main.innerHTML=`<section class="hero${featured?' elite-hero':''}">
-        <div class="copy"><h1>${featured?'Siêu nâng cao':'Cờ vua cùng Oli'}</h1>
-          <p>${featured?'Chặng 4 · '+C.levels[3].lessons.length+' bài · '+OliElite.reduce((n,l)=>n+l.tasks.length,0)+' thử thách':total+' bài học · '+tasks+' thử thách trên bàn cờ'}</p>
+    main.innerHTML=`<section class="hero${index===4?' legend-hero':index===3?' elite-hero':''}">
+        <div class="copy"><h1>${featured?.name || 'Cờ vua cùng Oli'}</h1>
+          <p>${featured?'Chặng '+(index+1)+' · '+featured.lessons.length+' bài · '+featured.lessons.reduce((n,l)=>n+l.tasks.length,0)+' thử thách':total+' bài học · '+tasks+' thử thách trên bàn cờ'}</p>
           <a class="btn primary" href="${link(active)}">${C.score(active)?'Ôn lại':(featured ? C.last===active.id : count || C.last)?'Học tiếp':'Bắt đầu học'}${art('next')}</a>
         </div>${landscape()}
       </section>
       <div class="section-heading"><h2>Lộ trình của em</h2><span>${count}/${total} bài đã học</span></div>
       <div class="chips" role="group" aria-label="Chọn chặng">${C.levels.map((l,i)=>`<button data-stage="${i}">${l.name}</button>`).join('')}</div>
       <div class="levels">${levels}</div>`;
-    showStage(featured?3:selectedLevel);
-    if(featured)document.title='Siêu nâng cao · Cờ vua cùng Oli';
+    showStage(featured?index:resume.level);
+    if(featured)document.title=featured.name+' · Cờ vua cùng Oli';
   }
   function showStage(i){
-    selectedLevel=i;
     document.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.stage===i));
     document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('current',+s.dataset.level===i));
   }
@@ -132,14 +140,34 @@
   function clear(){
     last=hint='';done=award=feedback=null;busy=false;clearTimeout(timer);
   }
+  // Ôn xen kẽ, ưu tiên bài từng cần trợ giúp. Phiên ôn không ghi sao hay XP.
+  function quiz(level){
+    C.sync();
+    const rank=l=>[1,0,0,2][C.score(l)];
+    const pool=C.lessons.filter(l=>l.level===level);
+    for(let i=pool.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [pool[i],pool[j]]=[pool[j],pool[i]];
+    }
+    const picked=pool.sort((a,b)=>rank(a)-rank(b)).slice(0,5);
+    const tasks=picked.map(l=>({index:Math.floor(Math.random()*l.tasks.length),origin:l}));
+    session={quiz:true,prior:[],l:{level,title:'Ôn 5 câu',tasks,intro:'Tự giải trước khi xem gợi ý. Lượt ôn không cộng XP và không đổi sao của bài học.'}};
+    prepare();
+  }
   function prepare(){
     clear();
-    task=C.task(session);pos=task.pos;flipped=pos.turn==='b';
+    const origin=session.l.tasks[session.prior.length].origin;
+    if(origin){
+      const q=session.l.tasks[session.prior.length];
+      task=C.task({l:origin},q.index);
+    }else task=C.task(session);
+    pos=task.pos;flipped=pos.turn==='b';
     const {l,prior}=session;
-    selectedLevel=l.level;
     document.title=l.title+' · Cờ vua · Oli';
-    frame(`<div class="eyebrow ${band(l.level)}"><a href="${roadmap(l.level)}">${back}${C.levels[l.level].name}</a><span>Bài ${l.i+1} / ${C.levels[l.level].lessons.length}</span></div>
-      <h1>${l.title}</h1><div class="coach"><img src="../oli-sprout.svg" alt=""><p>${l.intro}</p></div>
+    frame(`<div class="eyebrow ${band(l.level)}"><a href="${roadmap(l.level)}">${back}${C.levels[l.level].name}</a><span>${session.quiz?'Tự kiểm tra':'Bài '+(l.i+1)+' / '+C.levels[l.level].lessons.length}</span></div>
+      <h1>${l.title}</h1>
+      ${task.q.history?`<div class="game-source">${(origin||l).event} · Nước ${task.q.from} <a href="${(origin||l).source}" target="_blank" rel="noopener noreferrer">Biên bản ↗</a></div>`:''}
+      <div class="coach"><img src="../oli-sprout.svg" alt=""><p>${l.intro}</p></div>
       <div class="meter">${l.tasks.map((_,i)=>`<i class="${i<prior.length?'filled':i===prior.length?'now':''}"></i>`).join('')}</div>
       <div class="question"><span class="cap">Thử thách ${prior.length+1} / ${l.tasks.length} · ${task.q.squares?'Tìm ô':'Em cầm '+B.color(task.side)}</span><h2>${task.q.prompt}</h2></div>`);
     practice();
@@ -153,7 +181,7 @@
     pos=steps[index].pos;
     last=steps[index].move;
     paint();
-    $('#playback .caption').textContent=index ? names[steps[index-1].pos.turn]+' · '+B.describe(steps[index-1].pos,last) : 'Thế xuất phát';
+    $('#playback .caption').textContent=index ? steps[index-1].pos.fullmove+'. '+names[steps[index-1].pos.turn]+' · '+B.describe(steps[index-1].pos,last) : 'Thế xuất phát';
     $('#playback .count').textContent=index+' / '+(steps.length-1);
     $('[data-action="previousMove"]').disabled=index===0;
     $('[data-action="nextMove"]').disabled=index===steps.length-1;
@@ -162,20 +190,21 @@
     paint();
     const {q}=task;
     const {l}=session;
-    const next=C.lessons[C.lessons.indexOf(l)+1];
+    const next=session.quiz?null:C.lessons[C.lessons.indexOf(l)+1];
     const controls=$('#controls');
     if(done){
       $('.now')?.classList.add('filled');
       controls.innerHTML=`<section class="answer" role="status">
-        <h2>${art('check')}${award?'Hoàn thành bài học!':'Đúng rồi!'}</h2>
+        <h2>${art('check')}${award?(session.quiz?'Đã ôn xong!':'Hoàn thành bài học!'):'Đúng rồi!'}</h2>
         <p>${q.why}</p>
-        ${award?`<div class="prize">${stars(award.rating)}<b>+${award.xp} XP</b><span>Tự giải ${award.right}/${l.tasks.length} câu</span></div>`:''}</section>
-        ${task.steps.length>2?`<div id="playback"><div class="caption"></div><div class="replay">
+        ${session.quiz&&award?`<div class="study-result">Tự giải ${award.right}/5 · ${award.repeat.length?'Nên luyện lại':'Đã tự giải cả năm câu!'}
+          ${award.repeat.map(({origin})=>`<a href="${link(origin)}">${origin.title} →</a>`).join('')}</div>`:award?`<div class="prize">${stars(award.rating)}<b>+${award.xp} XP</b><span>Tự giải ${award.right}/${l.tasks.length} câu</span></div>`:''}</section>
+        ${task.steps.length>2?`<div id="playback">${q.history?`<div class="jumps"><button data-action="firstMove">Đầu ván</button><button data-action="startTask">Đề bài</button><button data-action="lastMove">Lời giải</button></div>`:''}<div class="caption"></div><div class="replay">
           <button data-action="previousMove" aria-label="Xem nước trước">${back}</button>
           <span>Xem lại · <b class="count"></b></span>
           <button data-action="nextMove" aria-label="Xem nước sau">${art('right')}</button>
         </div></div>`:''}
-        <div class="actions">${award?button('again','Học lại'):''}
+        <div class="actions">${award?button('again',session.quiz?'Ôn lượt mới':'Học lại'):''}
         ${!award?button('next','Câu tiếp theo'+art('next'),'primary'):`<a class="btn primary" href="${next?link(next):roadmap(l.level)}">${next?'Bài tiếp theo':'Xem lộ trình'}${art('next')}</a>`}</div>`;
       if(task.steps.length>2)review(task.steps.length-1);
       stats();
@@ -183,10 +212,11 @@
       c.focus({preventScroll:true});
       c.scrollIntoView({block:'nearest'});
     } else {
-      const progress=task.total>1?`<div class="analysis-line"><b>Nước ${Math.min(task.total,Math.ceil(task.steps.length/2))}/${task.total}</b><span>${q.mateIn?'Chiếu hết bắt buộc':'Biến mẫu'}</span></div>`:'';
+      const progress=task.total>1?`<div class="analysis-line"><b>Nước ${Math.min(task.total,Math.ceil(task.steps.length/2))}/${task.total}</b><span>${q.mateIn?'Chiếu hết bắt buộc':q.history?'Theo ván gốc':'Biến mẫu'}</span></div>`:'';
       controls.innerHTML=`${progress}<div id="comment" role="status"></div>
         <div class="actions">${button('retry','Làm lại')+button('hint',bulb+(task.seen?(q.squares?'Chỉ ô đúng':'Chỉ nước đi'):'Gợi ý'),'soft')}</div>
-        <p class="help">${q.squares?'Chạm ô đúng để trả lời.':'Chọn quân rồi chạm ô đích. Các chấm tròn chỉ nước đi hợp lệ.'}</p>`;
+        <p class="help">${q.squares?'Chạm ô đúng để trả lời.':'Chọn quân rồi chạm ô đích. Các chấm tròn chỉ nước đi hợp lệ.'}</p>
+        ${!q.squares&&!busy?`<p class="help"><button class="try-line" data-action="explore">Đấu thử từ đây</button> · Tính là dùng trợ giúp</p>`:''}`;
       notice();
     }
   }
@@ -217,7 +247,7 @@
       const alternative=trap && R.move(pos,m);
       if(!alternative || !R.check(alternative) || R.legal(alternative).length)task.assisted=true;
       const text=task.q.squares?'Em vừa chọn ô '+m+'. Thử tìm lại theo cột và hàng nhé.':
-        B.describe(pos,m)+' đúng luật. Em thử tìm nước khác để đạt mục tiêu của câu nhé.';
+        B.describe(pos,m)+(task.q.history?' hợp lệ nhưng khác ván gốc. Hãy thử tìm nước của kỳ thủ.':' đúng luật. Em thử tìm nước khác để đạt mục tiêu của câu nhé.');
       feedback={kind:'try',text:trap || text};
       practice();
       return;
@@ -245,7 +275,22 @@
   }
   function complete(){
     done=true;
-    award=C.finish(session,!task.assisted);
+    if(session.quiz){
+      session.prior.push(!task.assisted);
+      if(session.prior.length===session.l.tasks.length){
+        const right=session.prior.filter(Boolean).length;
+        award={right,repeat:session.l.tasks.filter((_,i)=>!session.prior[i])};
+      }
+    }else award=C.finish(session,!task.assisted);
+    if(task.q.history){
+      let p=R.read();
+      const start=[{pos:p,move:''}];
+      for(const move of task.q.history){
+        p=R.move(p,move);
+        start.push({pos:p,move});
+      }
+      task.steps=start.concat(task.steps.slice(1));
+    }
     practice();
   }
 
@@ -272,6 +317,27 @@
       ${button('start','Bắt đầu ván cờ'+art('next'),'primary')}
       </div>`;
   }
+  // Tách ván thử ra khỏi bài. Khi quay lại, giữ nguyên lượt đang tính.
+  function explore(){
+    if(busy || done || !task || task.q.squares)return;
+    task.assisted=true;
+    const paused={session,task,pos,flipped,last,match,head:$('.lead').innerHTML};
+    match={side:pos.turn,local:false,level:3};
+    clear();
+    task=session=null;
+    game={paused,moves:[],history:[pos],keys:[C.positionKey(pos)]};
+    frame(`<div class="eyebrow"><button data-action="restore" style="display:flex">${back} Quay lại</button><span>Đấu thử</span></div>
+      <h1>Thử phương án khác</h1><p>Em cầm ${names[pos.turn]}. Oli tự chọn nước đáp ở mức Thử thách. Em có thể đi lại bất cứ lúc nào.</p>`);
+    refreshMatch();
+  }
+  function restore(){
+    clear();
+    const paused=game.paused;
+    ({session,task,pos,flipped,last,match}=paused);
+    game=null;
+    frame(paused.head);
+    practice();
+  }
   function begin(){
     clear();
     pos=R.read();flipped=!match.local && match.side==='b';
@@ -297,8 +363,8 @@
     paint();
     const message=busy?'Oli đang nghĩ…':match.local?'Đến lượt '+names[pos.turn]:'Đến lượt em · '+names[pos.turn];
     const claim=pos.halfmove>=100 || keys.filter(k=>k===keys.at(-1)).length>=3;
-    const canUndo=moves.length>(!match.local && match.side==='b'?1:0);
-    const log=moves.map((m,i)=>`<span>${i%2?'':`<b>${Math.floor(i/2)+1}.</b> `}${B.describe(history[i],m)}</span>`).join('');
+    const canUndo=moves.length>(!match.local && history[0].turn!==match.side?1:0);
+    const log=moves.map((m,i)=>`<span>${history[i].turn==='b'&&i?'':`<b>${history[i].fullmove}${history[i].turn==='b'?'…':'.'}</b> `}${B.describe(history[i],m)}</span>`).join('');
     $('#controls').innerHTML=`<div class="match" role="status">
       <h2>${done || message}</h2>
       <p>${done?'Em có thể xem lại các nước đã đi hoặc thử một ván mới.':R.check(pos)?'Vua '+B.color(pos.turn)+' đang bị chiếu. Tìm nước bảo vệ vua nào!':
@@ -307,9 +373,9 @@
       ${!done && !busy && claim?button('claim','Yêu cầu hòa','soft'):''}
       <div class="actions">
         <button class="btn" data-action="undo" ${!canUndo?'disabled':''}>${undoIcon} Đi lại</button>
-        ${done?button('restart','Ván mới','primary'):`<button class="btn soft" data-action="suggest" ${busy?'disabled':''}>${bulb} Gợi ý</button>`}
+        ${game.paused?button('restore','Trở lại bài','primary'):done?button('restart','Ván mới','primary'):`<button class="btn soft" data-action="suggest" ${busy?'disabled':''}>${bulb} Gợi ý</button>`}
       </div>
-      <div class="notation"><div><h2>Biên bản</h2>${!done?button('reset','Ván mới','link'):''}</div>
+      <div class="notation"><div><h2>Biên bản</h2>${!game.paused&&!done?button('reset','Ván mới','link'):''}</div>
       <div class="record" tabindex="0">${log || '<p>Chưa có nước đi</p>'}</div></div>`;
     const list=$('.record');list.scrollTop=list.scrollHeight;
     notice();
@@ -330,27 +396,33 @@
   function route(){
     clear();
     if (dialog.open)dialog.close();
+    if(game?.paused)match=game.paused.match;
     game=task=session=board=null;
     const hash=location.hash;
     const lesson=C.lessons.find(l=>link(l)===hash);
     $('#map').setAttribute('aria-current',hash==='#dau-tap'?'false':'page');
     $('#match').setAttribute('aria-current',hash==='#dau-tap'?'page':'false');
     stats();
-    if(hash==='#lo-trinh' && selectedLevel===3)selectedLevel=C.resume().level;
+    const drill=/^#on-([1-5])$/.exec(hash);
     if(lesson){session=C.start(lesson);prepare()}
+    else if(drill)quiz(+drill[1]-1);
     else if(hash==='#dau-tap')lobby();
     else map();
     if(!C.saved) main.insertAdjacentHTML('afterbegin','<p class="notice">Trình duyệt đang chặn lưu tiến độ. Em vẫn có thể học trong lần mở này.</p>');
     scrollTo(0,0);
   }
   const actions={
+    explore,restore,
     close:()=>dialog.close(),
     pieces:reference,
+    firstMove:()=>review(0),
+    startTask:()=>review(task.q.history.length),
+    lastMove:()=>review(task.steps.length-1),
     previousMove:()=>review(task.cursor-1),
     nextMove:()=>review(task.cursor+1),
     flip:()=>{flipped=!flipped;paint();if(!game && !task) $('#turn').textContent='Trắng đi trước'},
     next:()=>prepare(),
-    again:()=>{session=C.start(session.l,true);prepare()},
+    again:()=>{if(session.quiz)return quiz(session.l.level);session=C.start(session.l,true);prepare()},
     hint:()=>{if(!busy)hintLesson()},
     retry:()=>{const help=task.assisted;prepare();task.assisted=help},
     start:begin,
@@ -367,7 +439,7 @@
       paint();
       $('.match').innerHTML='<h2>Hòa cờ</h2><p>'+ (pos.halfmove>=100?'Mỗi bên đã đi 50 nước không đi tốt hay bắt quân.':'Thế cờ đã xuất hiện ít nhất 3 lần.')+'</p>';
       $('[data-action="claim"]').remove();
-      $('.actions').innerHTML=button('restart','Ván mới','primary');
+      $('.actions').innerHTML=game.paused?button('restore','Trở lại bài','primary'):button('restart','Ván mới','primary');
       $('.notation .link')?.remove();feedback=null;notice();
     }
   };
@@ -376,11 +448,7 @@
     if(!el || el.disabled)return;
     const d=el.dataset;
     if(d.stage!==undefined) {
-      showStage(+d.stage);
-      if(location.hash!==roadmap(selectedLevel)){
-        history.replaceState(null,'',roadmap(selectedLevel));
-        map();
-      }
+      location.hash=roadmap(+d.stage);
     }
     if(d.promotion){dialog.close();play(d.promotion)}
     if(d.option){

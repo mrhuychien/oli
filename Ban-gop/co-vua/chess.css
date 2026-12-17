@@ -320,3 +320,40 @@ dialog .actions { margin:20px 0 5px }
   .options button { font-size:14px }
   .actions .btn { gap:5px }
 }
+
+/* Năm chặng dùng chung thanh chọn, giữ đủ chỗ cho tên bài và sao. */
+.tone-4 { --accent:#a62b52; --soft:#ffedf0; --solid:#ff7991 }
+.legend-hero { background:linear-gradient(108deg,#fff0ed 25%,#ffd6db 62%,#ffb8b1) }
+.legend-hero .copy :is(h1,p) { color:#862240 }
+.legend-hero .primary { background:#bf3158; border-color:#bf3158; box-shadow:0 4px #87203c }
+.legend-hero .hills { filter:hue-rotate(200deg) }
+.legend-hero~.levels .tone-4 { border-color:#ffc3cf; box-shadow:0 4px #ffe5eb }
+.aim,.jumps { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.aim { padding:14px 12px 9px; color:#526981; font-size:15px }
+.aim a,.jumps button { display:flex; align-items:center; gap:4px; border-radius:12px; padding:9px 12px; background:var(--soft,#eef5fa); color:var(--accent,#285572); font-weight:900; white-space:nowrap }
+.jumps { margin-bottom:10px; font-size:14px }
+.jumps button { flex:1; justify-content:center; padding:8px 3px }
+.game-source { font-size:14px; line-height:1.45; margin:7px 0; color:#576984 }
+.game-source a,.study-result a { color:#00705e; text-decoration:underline; font-weight:900 }
+.study-result a { display:block; padding:5px 0 }
+@media(min-width:1021px) {
+  .levels { display:block }
+  .stage:not(.current) { display:none }
+  .chips { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; padding:6px; background:#eef4f7; border-radius:18px; margin-bottom:20px }
+  .chips button { color:#51647a; padding:11px 6px; border-radius:13px; font-weight:900 }
+  .chips button[aria-pressed=true] { background:white; box-shadow:0 2px 4px #233b5320; color:#00745d }
+  .chips button:last-child[aria-pressed=true] { color:#a62b52 }
+  .list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px 16px }
+  .row { font-size:16px; padding:12px; border:1px solid #edf1f5 }
+  .stage { padding:14px }
+  .level-title { padding:12px 16px }
+  .aim { font-size:16px }
+}
+@media(max-width:560px) {
+  .chips { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px }
+  .chips button { grid-column:span 2; font-size:13px }
+  .chips button:nth-child(n+4) { grid-column:span 3 }
+  .aim { padding:10px 6px 0; font-size:14px }
+  .aim a { padding:9px 8px }
+}
+.try-line { color:#00745e; padding:10px 0; font-weight:900; text-decoration:underline }
