@@ -182,6 +182,7 @@ dialog p{margin:0}
  <div class="vung"><span>Việc này <b>không khôi phục được</b> nếu chưa sao lưu hoặc chưa chuyển hồ sơ sang máy khác.</span></div>
  <div class="cuoi"><span></span><span class="hang"><button class="nut" type="button" id="xs-huy">Thôi, giữ lại</button><button class="nut xoa" type="submit" id="xs-ok">Xoá sạch tất cả</button></span></div>
 </form></dialog>
+<script src="lap-trinh/book.js"></script>
 <script>
 (function(){
 'use strict';
@@ -190,6 +191,7 @@ var SACH=(window.HS_SACH||[]).concat(window.OliChessBook||[]),NHOM=window.HS_NHO
 if(!window.HS){document.querySelector('main').innerHTML='<section class="card"><h2>Chưa mở được hồ sơ</h2><p class="note">Trang này cần tệp hs.js đi kèm.</p></section>';return}
 var ngay=function(t){var d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 var sao=function(n){return '<span class="sao1" aria-label="'+n+' sao">'+'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s></span>'};
+SACH.push(OliCodeBook);
 function tinh(id){
   var nk=HS.doc(id,'nk',[]);if(!Array.isArray(nk))nk=[];
   var hub=HS.doc(id,'tuSach.v2',{})||{},days={},gan={};
@@ -197,7 +199,7 @@ function tinh(id){
   nk.forEach(function(r){if(!Array.isArray(r))return;days[ngay(r[0])]=1;gan[r[1]]=Math.max(gan[r[1]]||0,+r[0]||0)});
   var ds=SACH.map(function(s){var P=HS.doc(id,'bk.'+s.k,null),st=P&&typeof P==='object'&&P.s&&typeof P.s==='object'?P.s:{},done=0,so=0,yeu=[],tiep=null;
     s.b.forEach(function(b){var v=st[b[0]];v=v===1||v===2||v===3?v:0;if(v){done++;so+=v}else if(!tiep)tiep=b;if(v===1)yeu.push(b)});
-    if(s.k==='co-vua' && P && P.last){
+    if((s.k==='co-vua'||s.k==='lap-trinh') && P && P.last){
       var from=s.b.findIndex(function(b){return b[0]===P.last});
       if(from>=0)tiep=s.b.slice(from).find(function(b){return !st[b[0]]})||tiep;
     }

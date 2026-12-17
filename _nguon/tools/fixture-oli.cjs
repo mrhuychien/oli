@@ -35,7 +35,7 @@ function load(file, memory = new Map()) {
   env.window=env;
   vm.createContext(env);
   for(const [,src,inline] of read(file).matchAll(/<script(?: src="([^"]+)")?[^>]*>([\s\S]*?)<\/script>/g)) {
-    if(inline.includes('claude.ai')) continue;
+    if(file!=='ho-so.html'&&inline.includes('claude.ai')) continue;
     const script = src?path.join(path.dirname(file),src):file;
     vm.runInContext(src?read(script):inline,env,{filename:script});
   }
