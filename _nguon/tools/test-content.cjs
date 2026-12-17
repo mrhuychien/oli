@@ -54,6 +54,12 @@ function arithmetic() {
   assert.match(cash[2],/6 000.*2 000/);
   assert.match(cash[5],/6 000 : 2 000 = 3/);
   const maths = n => assignment(app('toan-'+n,'luyen-data.js'),'window.__BK_LUYEN=');
+  const mapTasks = maths(5).bai37.tl.filter(q => q.q.includes('Một đoạn đường dài'));
+  assert.equal(mapTasks.length,2);
+  for (const problem of mapTasks) {
+    const cm = problem.q.match(/đoạn đường dài (\d+) cm/)[1];
+    assert(problem.g[1].includes('đoạn '+cm+' cm'));
+  }
   const travel = maths(5).bai61.tl[6];
   for(const field of [travel.q,travel.g[0],travel.s[0]]) assert.match(field,/157,5/);
   assert.equal(6*60+15+157.5/45*60+15,600);
@@ -132,6 +138,7 @@ function vietnamese(n) {
   for (const w of curriculum.weeks) {
     const data=weeks[w.week], label='TV'+n+' tuần '+w.week;
     assert(w.ready && data,label);
+    assert.doesNotMatch(JSON.stringify(data),/\{specs\[/);
     const pool=questions.filter(q=>q.week===w.week);
     for(const set of w.review?['review']:['quiz','practice','reading'])
       assert(pool.some(q=>q.set===set),label+' '+set);
