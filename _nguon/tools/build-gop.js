@@ -39,6 +39,7 @@ fs.writeFileSync(OUT+'/ban-do.html',h);
 for(const f of ['index.html','home.js','home.css','art.js','catalog.js','oli-sprout.svg','oli-hills.svg','pages.css','play.css','classic.css',
   'hs.js','ho-so.html','quyen-rieng-tu.html','oli.js','oli-ui.js','oli.css'])fs.copyFileSync(GOP+'/'+f,OUT+'/'+f);
 execFileSync(process.execPath,[path.join(__dirname,'build-chess.cjs'),OUT],{stdio:'inherit'});
+execFileSync(process.execPath,[path.join(__dirname,'build-code.cjs'),OUT],{stdio:'inherit'});
 /* ---------- 2. Mọi sổ tay chung một thư mục st/ ---------- */
 fs.mkdirSync(OUT+'/st',{recursive:true});
 const chung={};
