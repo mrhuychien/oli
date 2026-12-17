@@ -143,7 +143,7 @@ button.tile:hover,button.tile:focus-visible { outline:3px solid #154c99; z-index
 .keys .move { font-size:31px }
 .sets { margin-top:16px }
 .sets>div { padding:0; overflow:hidden }
-.sets button,.sets select { background:none; padding:8px 13px; border:none; font-weight:900 }
+.sets>div button,.sets select { background:none; padding:8px 13px; border:none; font-weight:900 }
 .sets select { color:white; background:#0001; border-left:2px solid #ffffff5e; padding:8px 4px }
 .sets option { color:var(--ink); background:white }
 #status { padding:12px 14px; border-radius:14px; background:#f1f7ff; color:#345b86; margin:18px 0 12px; font-size:15px }
@@ -167,7 +167,11 @@ dialog .muted { font-size:14px }
   .pill { padding:7px 10px }
 }
 @media(max-width:790px){
-  .desk { display:flex; flex-direction:column; gap:12px }
+  .desk { display:flex; flex-direction:column; gap:12px; scroll-margin-top:8px }
+  .watching .edits,.watching #palette { display:none }
+  .watching #blocks { max-height:clamp(84px,19svh,165px) }
+  .watching .board { width:min(100%,32svh,320px) }
+  .watching #actions { margin-top:10px }
   .play,.work { width:100% }
   .board { width:min(100%,34svh,335px) }
   .mission { max-width:580px; margin:auto }
@@ -185,7 +189,7 @@ dialog .muted { font-size:14px }
   .keys .move { font-size:26px }
   .keys { margin:2px auto }
   .sets { margin:11px auto 6px }
-  .sets button { padding:8px 10px }
+  .sets>div button { padding:8px 10px }
   .edits { gap:12px; font-size:13px }
   .keys .chunk,.chunk { padding:0 6px; min-width:40px }
   .intro { margin:10px 0 12px }
@@ -195,7 +199,7 @@ dialog .muted { font-size:14px }
 @media(max-width:670px){
   .wrap { width:94% }
   main { padding:14px 0 42px }
-  .bar { height:58px; gap:5px }
+  .bar { height:58px; gap:3px; white-space:nowrap }
   .brand { font-size:26px }
   .brand span { font-size:24px; margin-right:4px }
   .brand img { width:24px; height:27px }
@@ -228,13 +232,24 @@ dialog .muted { font-size:14px }
   .gap { width:24px }
   .footer { justify-content:center }
 }
+@media(max-width:430px){
+  .brand img,.profile svg { display:none }
+  .profile b { width:25px; height:25px }
+  nav { font-size:13px }
+  nav a { padding:8px 6px }
+  .scene { right:calc(20% - 177px); transform:translateY(-50%) scale(.40); top:59% }
+  .hero p { font-size:14px; max-width:59% }
+  .hero h1 { font-size:25px }
+  .keys .chunk { min-width:38px }
+  .sets { gap:5px }
+}
 @media(max-width:374px){
   .keys,.sets { gap:4px }
-  .brand img,.profile svg { display:none }
-  nav { font-size:13px }
+  .profile b { display:none }
+  nav { font-size:12px }
   .scene { transform:translateY(-50%) scale(.37) }
   .keys .chunk { min-width:36px }
-  .sets button { padding:8px 6px }
+  .sets>div button { padding:8px 6px }
   #actions .btn { font-size:14px; padding:0 5px }
   .metrics { font-size:13px }
   .pill { padding:6px 8px }

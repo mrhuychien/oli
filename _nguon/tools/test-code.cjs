@@ -55,6 +55,7 @@ assert.match(M.run(lessons[30].maps[0],prog('RRR')).error,/Cổng/);
 assert.match(M.grade(lessons[12],prog('RRRR')).error,/khối lặp/);
 assert.match(M.grade(lessons[12],prog('2(R)RR')).error,/Rút gọn/);
 assert.deepEqual(M.grade(lessons[18],prog('RR')).trials.map(t=>!!t.error),[false,true]);
+assert.match(M.grade(lessons[35],prog('4(+?R(RU:UR))')).error,/Gọi A/);
 assert.doesNotMatch(read(url),/https?:\/\//);
 goto('1-1');
 click('add','R');click('add','R');click('run');click('pause');

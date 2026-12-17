@@ -33,7 +33,7 @@
     const i=lessons.length,u=Math.floor(i/6),idx=i%6;
     const [main,fn='']=solution.split('|');
     const [m,a='']=starter.split('|');
-    const need=['','','loop','?','A',idx===2?'-':'+'][u];
+    const need=['','','loop','?','A',idx===2?'-':idx===5?['+','?','A','loop']:'+'][u];
     lessons.push({id:'dao-'+(u+1)+'-'+(idx+1),u,idx,title,maps:path.split(';').map(map),
       demo:[main,fn],start:[m,a],limit:limit||main.length,need,intro,hint,why});
   }

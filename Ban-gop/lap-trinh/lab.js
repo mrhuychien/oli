@@ -15,7 +15,11 @@
   function sync(){
     if(HS.dang().id!==owner){location.reload();return false}
     const saved=HS.doc(owner,key,{});
-    if(stored||!state)state={s:saved?.s||{},last:saved?.last};
+    if(stored||!state){
+      const s={};
+      for(const [id,n] of Object.entries(saved?.s||{}))if([1,2,3].includes(n))s[id]=n;
+      state={s,last:saved?.last};
+    }
     return true;
   }
   const score=l=>state.s[l.id]||0;
@@ -29,7 +33,7 @@
     if(!stored&&$('#save'))$('#save').textContent='Chưa lưu được. Hãy kiểm tra bộ nhớ trình duyệt.';
   }
   function save(){
-    const bank=HS.doc(owner,'codework',{})||{};
+    const bank={...HS.doc(owner,'codework',{})};
     bank[lesson.id]={m:M.encode(program.m),a:M.encode(program.a),help,...(free?{map:lesson.maps[0]}:{})};
     write('codework',bank);
     if(!free&&sync()){state.last=lesson.id;write(key,state)}
@@ -100,7 +104,7 @@
   }
   function island(){
     const map=lesson.maps[mapIndex];
-    $('#maps').innerHTML=lesson.maps.length===1?'<b>Bản đồ</b>':'Đảo thử '+lesson.maps.map((_,i)=>btn('map',i+1,'pill','data-i="'+i+'" aria-pressed="'+(mapIndex===i)+'"')).join('');
+    $('#maps').innerHTML=lesson.maps.length===1?'<b>Bản đồ</b>':'Bản đồ '+lesson.maps.map((_,i)=>btn('map',i+1,'pill','data-i="'+i+'" aria-pressed="'+(mapIndex===i)+'"')).join('');
     const tile={S:'điểm đầu',F:'cờ','*':'sao','.':'đất','#':'nước'};
     $('.board').innerHTML=[...map].map((c,i)=>{
       const type=c==='#'?'water':c==='S'?'start':'land';
@@ -161,6 +165,7 @@
         ${lesson.u>=4&&tab==='m'?cmd('A'):''}</div>`:''}`;
   }
   function controls(){
+    $('.mission').classList.toggle('watching',!!run);
     $('#actions').innerHTML=playing?btn('pause','Tạm dừng','btn soft')+btn('stop','Dừng','btn'):
       won?btn('stop','Thử lại','btn')+(free?btn('paint','Vẽ tiếp','btn primary'):nextLink()):
       (run?btn('stop','Từ đầu','btn'):'')+btn('step','Từng bước','btn soft')+btn('run',run?'Chạy tiếp':'▶ Chạy','btn primary');
@@ -243,6 +248,10 @@
       if(paintMode)paint(false);
       mapIndex=0;island();
       run={result:M.grade(lesson,program),at:0};
+      if(window.matchMedia?.('(max-width:790px)').matches){
+        $('.mission').classList.add('watching');
+        $('.desk').scrollIntoView({block:'start'});
+      }
     }
     playing=auto;
     advance();

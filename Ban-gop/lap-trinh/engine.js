@@ -107,7 +107,14 @@
     let error='';
     const n=count(p);
     if(n>lesson.limit)error='Đúng đường rồi! Rút gọn còn '+lesson.limit+' khối để hoàn thành bài.';
-    if(lesson.need&&!trials.some(t=>[...t.used].some(op=>lesson.need==='loop'?/^[2-6]$/.test(op):op.startsWith(lesson.need))))error='Hãy dùng '+({'?':'khối Nếu',A:'lệnh Gọi A','+':'khối tăng biến','-':'khối giảm biến'}[lesson.need]||'khối lặp')+' trong chương trình.';
+    const required=Array.isArray(lesson.need)?lesson.need:[lesson.need];
+    const labels={'?':'khối Nếu',A:'lệnh Gọi A','+':'khối tăng biến','-':'khối giảm biến',loop:'khối lặp'};
+    for(const need of required){
+      if(need&&!trials.some(t=>[...t.used].some(op=>need==='loop'?/^[2-6]$/.test(op):op.startsWith(need)))){
+        error='Hãy dùng '+labels[need]+' trong chương trình.';
+        break;
+      }
+    }
     return {trials,error,ok:!error};
   }
   const api={parse,encode,flatten,grid,block,check,count,run,grade,names};
