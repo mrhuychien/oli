@@ -3,6 +3,7 @@
 <script src="hs.js"></script>
 <script src="hs-data.js"></script>
 <script src="co-vua/book.js"></script>
+<script src="co-vua/elo.js"></script>
 <script>window.OLI_TRANG={hoSo:1}</script>
 <script src="oli.js"></script>
 <script src="oli-ui.js"></script>
@@ -125,6 +126,7 @@ dialog p{margin:0}
  <section class="card" aria-labelledby="h-chon"><h2 id="h-chon">Ai đang học? <small>Mỗi bé một hồ sơ riêng: sao, bài đã học và nhiệm vụ không lẫn vào nhau.</small></h2><div class="ds" id="ds"></div></section>
  <section class="card" id="the" aria-live="polite"></section>
  <section class="card" id="oli-the"></section>
+ <section class="card" id="chess-rank"></section>
  <section class="card" aria-labelledby="h-tuan"><h2 id="h-tuan">Bảy ngày gần đây <small>Số bài luyện tập đã làm xong mỗi ngày</small></h2><div class="tuan" id="tuan"></div></section>
  <section class="card" aria-labelledby="h-tiep"><h2 id="h-tiep">Học tiếp</h2><ul class="dsb" id="tiep"></ul></section>
  <section class="card" id="k-luyen" aria-labelledby="h-luyen"><h2 id="h-luyen">Cần luyện thêm <small>Những bài mới đạt một sao</small></h2><ul class="dsb" id="luyen"></ul></section>
@@ -211,6 +213,11 @@ function ve(){
   $('#the').innerHTML='<div class="dang"><span class="av'+kh(h.id)+'" style="background:'+h.mau+'" aria-hidden="true">'+h.hinh+'</span><div><h2>'+esc(HS.goi(h))+'</h2><p>'+(h.lop?'Đang học lớp '+h.lop:'Chưa chọn lớp. Bấm Sửa để chọn, trang này sẽ gợi ý sổ tay đúng lớp.')+'</p></div><button class="nut sua" type="button" id="b-sua">✏️ Sửa hồ sơ</button></div>'+
     '<div class="o4"><div class="o"><b>'+T.sao+'</b><span>sao đã đạt</span></div><div class="o"><b>'+T.bai+'</b><span>bài đã học</span></div><div class="o"><b>'+T.mo+'</b><span>sổ tay đã mở</span></div><div class="o"><b>'+T.days+'</b><span>ngày có học</span></div></div>'+
     (HS.ok?'':'<p class="note">Trình duyệt đang chặn bộ nhớ của trang nên hồ sơ không lưu lại được sau khi đóng.</p>');
+  var e=OliElo.read(h.id),n=OliElo.total(e);
+  $('#chess-rank').innerHTML='<h2>Cờ vua · '+e.rating+' Elo Oli'+(n<OliElo.placement?' (tạm tính)':'')+'</h2>'+
+    '<p>'+n+' ván xếp hạng · '+e.w+' thắng · '+e.d+' hòa · '+e.l+' thua · Cao nhất '+e.peak+'</p>'+
+    '<p class="note">Điểm luyện tập nội bộ, chưa hiệu chuẩn theo Elo FIDE.</p>'+
+    '<a href="co-vua/#elo" style="color:#00755c;font-weight:800">'+(e.active?'Tiếp tục ván xếp hạng':'Xem bảng Elo và đấu xếp hạng')+' →</a>';
   /* bảy ngày */
   var now=new Date(),cnt=[],mx=1;for(var i=6;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=ngay(d.getTime()),n=T.nk.filter(function(r){return Array.isArray(r)&&ngay(r[0])===k}).length;cnt.push([d,n]);mx=Math.max(mx,n)}
   $('#tuan').innerHTML=cnt.map(function(c,i){return '<div'+(i===6?' class="nay"':'')+'><b>'+(c[1]||'')+'</b><i class="'+(c[1]?'':'k')+'" style="height:'+Math.max(3,Math.round(c[1]/mx*78))+'px"></i><span>'+(i===6?'Nay':THU[c[0].getDay()])+'</span></div>'}).join('');

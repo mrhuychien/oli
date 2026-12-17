@@ -4,8 +4,8 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const src = path.join(__dirname,'../gop/co-vua');
 const out = path.resolve(process.argv[2] || path.join(__dirname,'../../Ban-gop'),'co-vua');
 const R = require(src+'/rules.js'), solve = require('./chess-mate.cjs');
-for (const name of ['basics','tactics','master','elite','legends']) require(src+'/'+name+'.js');
-const levels = [OliBasics,OliTactics,OliMaster,OliElite,OliLegends];
+for (const name of ['basics','tactics','master','elite','legends','grand']) require(src+'/'+name+'.js');
+const levels = [OliBasics,OliTactics,OliMaster,OliElite,OliLegends,OliGrand];
 const book = {t:'Cờ vua',k:'co-vua',u:'co-vua/index.html',m:'#00a586',n:'chung',b:[]};
 const answers = {};
 let total=0;
@@ -39,7 +39,7 @@ for (const lesson of levels.flat()) {
       assert(t.squares.length && t.squares.every(s=>/^[a-h][1-8]$/.test(s)),label);
       continue;
     }
-    const lines = t.mateIn || t.mate ? answers[label]=solve(p,t.mateIn || 1) : t.lines || t.accept.map(m=>[m]);
+    const lines = t.mateIn || t.mate ? answers[label]=solve(p,t.mateIn || 1,t.checksOnly) : t.lines || t.accept.map(m=>[m]);
     assert(lines.length,label);
     const replies = new Map();
     for (const line of lines) {
@@ -56,6 +56,7 @@ for (const lesson of levels.flat()) {
         assert(!R.draw(pos),label);
         assert(R.legal(pos).includes(m),label+' · '+prefix+' sai luật');
         pos=R.move(pos,m);
+        if(t.checksOnly && ply%2===0)assert(R.check(pos),label);
         validate(pos);
         keys.push(R.fen(pos).split(' ').slice(0,4).join(' '));
       }
