@@ -24,7 +24,7 @@ function build(k){
   for(const n of ['wave','trophy','cheer','idea'])fs.copyFileSync(img3+n+'.webp',out+'/img/bk-'+n+'.webp');
   const tv=a.mon==='tv',js=JS[a.mon];
   for(const f of fs.readdirSync(SH+'/fonts'))if(tv||!/playwrite/.test(f))fs.copyFileSync(SH+'/fonts/'+f,out+'/fonts/'+f);
-  for(const f of ['sotay.css','fonts.css'].concat(tv?['fonts-viet.css']:[],js.filter(f=>f!=='data.js'&&f!=='vis.js')))fs.copyFileSync(SH+'/'+f,out+'/'+f);
+  for(const f of ['sotay.css','mini.js','mini.css','fonts.css'].concat(tv?['fonts-viet.css']:[],js.filter(f=>f!=='data.js'&&f!=='vis.js')))fs.copyFileSync(SH+'/'+f,out+'/'+f);
   if(a.mon==='toan')fs.copyFileSync(ROOT+'/out/Lop1/Toan-Vui-1/vis.js',out+'/vis.js');
   fs.writeFileSync(out+'/data.js',data);
   const m=MAU[a.mau],ve=a.dao?LINKS.hub+'#'+a.dao:(a.grade?LINKS.hub+'#lop-'+a.grade:LINKS.hub),mr=/^mr/.test(a.mon);

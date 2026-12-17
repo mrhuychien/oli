@@ -1,0 +1,80 @@
+/* Cả năm trò Toán Vui dùng chung bố cục chọn ván. */
+html body:has(#startScreen) { background:white; color:#243951 }
+html body:has(#startScreen:not(.hidden)) { background:#f5f9fb }
+body:has(#startScreen)::before,body:has(#startScreen) .bg,#startScreen.ts::before,
+#startScreen .ts-board,#startScreen .ts-medal,#startScreen .leaf { display:none }
+#startScreen.ts {
+  width:min(100%,890px); margin:auto; padding:14px clamp(12px,3vw,22px) 40px;
+  min-height:100dvh; height:auto; overflow:visible; background:white; color:#243951
+}
+#startScreen .ts-art {
+  position:relative; inset:auto; margin:60px auto 20px; width:100%; height:auto;
+  min-height:155px; display:flex; align-items:center; padding:20px 28% 24px 5%;
+  background:#d5f6ff var(--scenery,none) center/100% 100% no-repeat;
+  border-radius:22px; mask:none; -webkit-mask:none
+}
+#startScreen .ts-art::after { content:""; position:absolute; right:4%; bottom:5%; width:22%; height:91%;
+  background:var(--sprout,none) center/contain no-repeat }
+#startScreen .ts-sign { position:static; width:auto; min-height:0; text-align:left; padding:0; gap:5px;
+  background:none; box-shadow:none; border:0; transform:none; animation:none; display:block; filter:none }
+#startScreen .ts-sign::before,#startScreen .ts-sign::after { display:none }
+#startScreen .ts-sign h2,#startScreen .ts-sign h2 b,#startScreen .ts-sign p,#startScreen .ts-back {
+  text-shadow:none; -webkit-text-stroke:0; color:#1c4361; white-space:normal; background:none; box-shadow:none; letter-spacing:0
+}
+#startScreen .ts-sign h2 { font-size:clamp(25px,5vw,38px); line-height:1.15 }
+#startScreen .ts-sign p { padding:4px 0 0; border:0; font:700 16px/1.4 Nunito,system-ui,sans-serif; text-align:left }
+#startScreen .ts-back { position:absolute; inset:13px auto auto 2.8%; color:#00765e;
+  border:2px solid #dfe8ee; border-bottom-width:4px; border-radius:14px; font:800 16px/1.3 Nunito,system-ui,sans-serif; padding:9px 16px }
+#startScreen .ts-back i { color:#009a7e; font-size:17px }
+#startScreen .ts-panel {
+  width:100%; height:auto; max-height:none; min-height:0; padding:0 3px; margin:0; overflow:visible;
+  background:white; border:0; box-shadow:none; gap:21px; font-size:16px
+}
+#startScreen .ts-sec h3 { color:#243951; font-size:21px; margin-bottom:10px; flex-wrap:wrap }
+#startScreen .ts-sec h3 small { color:#607386; font-size:14px }
+#startScreen .ts-sec .chips { gap:11px }
+#startScreen .ts-sec .chips .chip {
+  padding:9px 10px; font-size:16px; min-height:46px; height:auto; color:#395369; background:#fff;
+  border:2px solid #e0e9ef; border-radius:14px; box-shadow:0 3px #e0e9ef; line-height:1.22
+}
+#startScreen .chips .chip small { font-size:13px; color:inherit; opacity:.9 }
+#startScreen .ts-sec .chips .chip.active { background:#e3fcf3; color:#006a54; border-color:#5dd4ae; box-shadow:0 3px #5dd4ae }
+#startScreen .ts-sec .chips .chip:hover { border-color:#35bc96 }
+#startScreen .ts-go { gap:12px; margin:0 }
+#startScreen .ts-go .big,body:has(#startScreen) .btnrow .big:not(.alt) {
+  border-radius:16px; color:white; font-size:22px; width:min(100%,390px); padding:14px 18px;
+  background:#00816a; box-shadow:0 5px #006955; animation:none; text-shadow:none
+}
+#startScreen .ts-go .big:active { transform:translateY(3px); box-shadow:0 2px #007761 }
+#startScreen .ts-go .note { font-size:15px; box-shadow:none; color:#435871; line-height:1.4; padding:4px }
+#startScreen .ts-tip { color:#5f6e83; font-size:14px }
+body:has(#startScreen) .app { width:min(100%,720px); padding-bottom:65px }
+#card.card { color:#243951; border:2px solid #dfe8ee; border-radius:24px; box-shadow:0 4px #dfe8ee }
+#card .top h1,#card .screen h2 { color:#243951; background:none; -webkit-text-fill-color:currentColor }
+#card .iconbtn,#card .key:not(.del,.ok),#card .opt:not(.right,.wrong) {
+  border:2px solid #dfe8ee; background:white; box-shadow:0 3px #dfe8ee; border-radius:14px
+}
+#card .qcard { background:#edf8ff; color:#183f60; border-radius:20px; box-shadow:none }
+#card .qcard .tag { background:white; color:#17659f }
+#card .opt:not(.right,.wrong) .L { background:#e6f3fa; color:#22507b }
+#card .screen { background:#fff; border-radius:24px }
+#card .dots { flex-wrap:wrap }
+body:has(#startScreen) #bk-hub { background:#fff; color:#007761; border:2px solid #dfe8ee; border-radius:14px; box-shadow:0 3px #dfe8ee }
+@media(max-width:600px) {
+  #startScreen .ts-sign p { font-size:14px }
+  #startScreen .ts-sec .chips .chip { padding:8px 6px; font-size:15px; overflow-wrap:anywhere }
+  #startScreen #catChips .chip { flex:1 1 42%; min-width:0 }
+  #startScreen #speedChips .chip { white-space:normal }
+  #startScreen .ts-panel { gap:18px }
+  #startScreen .ts-sec h3 { font-size:19px }
+  body:has(#startScreen) #bk-hub { position:static; margin-top:22px }
+  body:has(#startScreen) { flex-direction:column; align-items:center }
+}
+@media(max-width:360px) {
+  #startScreen #catChips .chip { flex-basis:100% }
+  #startScreen .ts-art { padding:16px; min-height:106px }
+  #startScreen .ts-art::after { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  #startScreen *,#card * { animation:none!important; transition:none!important }
+}

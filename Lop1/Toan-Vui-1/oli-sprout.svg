@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 250" fill="none">
+  <defs>
+    <radialGradient id="fruit" cx=".38" cy=".26" r=".76">
+      <stop stop-color="#ffea92"/><stop offset=".62" stop-color="#ffce54"/><stop offset="1" stop-color="#ffa431"/>
+    </radialGradient>
+    <linearGradient id="leaf" x2=".35" y2="1">
+      <stop stop-color="#acf22c"/><stop offset="1" stop-color="#32bd58"/>
+    </linearGradient>
+    <g id="eye">
+      <ellipse cy="2" rx="10" ry="14" fill="#ffea9b"/>
+      <ellipse rx="10" ry="14" fill="#402c32"/>
+      <circle cx="-3" cy="-6" r="3.8" fill="white"/>
+      <circle cx="4" cy="4" r="2" fill="#925136"/>
+    </g>
+  </defs>
+  <g transform="rotate(-9 133 150)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cặp sách và đôi chân -->
+    <path d="M177 115Q230 105 236 142L239 172Q240 201 206 199L179 188Z" fill="#197dca"/>
+    <path d="M212 119Q231 117 234 145L221 148Z" fill="#4ecaff"/>
+    <path d="M225 154Q243 146 244 159L244 177Q244 188 227 188Z" fill="#19b1ef"/>
+    <path d="M87 192Q55 193 50 213C43 242 77 240 107 210M150 197Q141 227 173 238C201 245 213 217 185 192" fill="#ed8426"/>
+    <path d="M53 213Q52 196 83 196Q66 225 53 213M163 212Q192 199 195 220Q191 236 178 233Z" fill="#ffae31"/>
+    <!-- Tay vẫy -->
+    <path d="M72 138C49 145 46 109 25 107C-3 104 7 155 42 171Q59 179 76 162" fill="#f99827"/>
+    <path d="M58 137C38 130 40 109 23 109C1 110 13 146 45 157L66 149" fill="#ffce55"/>
+    <path d="M20 125Q17 118 25 117" stroke="#ffe897" stroke-width="5"/>
+    <path d="M39 104Q51 94 49 84M24 97Q27 92 26 84" stroke="#fff" stroke-width="5"/>
+    <!-- Mầm cây -->
+    <path d="M147 76Q126 38 98 36Q132 37 146 53Q157 34 185 29Q150 41 154 76" fill="#1d9a57"/>
+    <path d="M145 51C110 64 77 43 80 13C114 2 144 19 145 51Z" fill="#179855"/>
+    <path d="M145 49Q109 54 80 13C120 2 143 21 145 49Z" fill="url(#leaf)"/>
+    <path d="M148 53C145 18 186 3 211 20C204 56 171 67 148 53Z" fill="#0da35e"/>
+    <path d="M148 53Q185 51 211 20Q165 1 148 53Z" fill="url(#leaf)"/>
+    <path d="M96 18Q108 16 118 23M177 24L183 22" stroke="#dcfb80" stroke-width="6"/>
+    <!-- Khuôn mặt -->
+    <path d="M130 59C186 57 222 101 219 160C217 203 179 218 125 218C69 218 42 195 44 152C46 105 77 62 130 59" fill="#ed8826"/>
+    <path d="M130 59C186 57 218 101 216 152C214 193 181 209 126 209C70 209 43 192 44 152C46 105 77 62 130 59" fill="url(#fruit)"/>
+    <path d="M77 89Q88 78 101 75" stroke="#fff4b2" stroke-width="8"/>
+    <circle cx="67" cy="101" r="4" fill="#fff2ad"/>
+    <ellipse cx="73" cy="155" rx="15" ry="9" fill="#ff9264"/>
+    <ellipse cx="162" cy="155" rx="15" ry="9" fill="#ff9264"/>
+    <use href="#eye" x="86" y="132"/><use href="#eye" x="149" y="132"/>
+    <path d="M99 150Q98 144 105 146Q117 150 130 146Q136 144 135 151C133 177 103 178 99 150" fill="#502835"/>
+    <path d="M104 161Q115 150 131 160Q119 178 104 161" fill="#fd676c"/>
+    <path d="M181 86Q210 100 209 151L195 159Q194 111 174 94Q173 87 181 86" fill="#1681c9"/>
+    <path d="M180 85Q205 96 208 138L199 141Q195 103 176 92Q175 87 180 85" fill="#49caff"/>
+    <path d="M186 153C184 173 192 189 211 185C235 180 221 145 203 138" fill="#ed9026"/>
+    <path d="M188 152C185 168 197 184 211 179C227 174 220 154 206 141Q194 131 188 152" fill="#ffca45"/>
+    <path d="M196 152Q196 146 202 147" stroke="#ffea91" stroke-width="5"/>
+  </g>
+</svg>

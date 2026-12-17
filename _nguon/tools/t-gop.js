@@ -13,17 +13,17 @@ module.exports=async(page,shot)=>{
       await page.waitForTimeout(160);if(!(await tap('[data-act="nextq"]')))await tap('[data-act="next"]');await page.waitForTimeout(220)}
     return !!(await page.$('.st-kq'))};
   await page.waitForTimeout(900);
-  let a=await page.evaluate(()=>({ten:document.getElementById('ten').textContent,hinh:document.getElementById('hs-hinh').textContent,who:document.querySelector('a.who').getAttribute('href'),hs:HS.ds().length,ok:HS.ok}));
-  ok('tủ: thẻ hồ sơ trên thanh chào',a.ten==='Bé 1'&&a.who==='ho-so.html'&&a.hs===1&&a.ok,a);await shot('1-tu');
-  await page.evaluate(()=>document.querySelector('#map .sign[data-go="mo-rong"]').click());await page.waitForTimeout(800);
-  a=await page.evaluate(()=>[...document.querySelectorAll('#dao a.nhi-isl')].map(x=>x.getAttribute('href')));
+  let a=await page.evaluate(()=>({ten:document.querySelector('#account b').textContent,hs:HS.ds().length,ok:HS.ok}));
+  ok('Trang học hiển thị hồ sơ',a.ten==='Bé 1'&&a.hs===1&&a.ok,a);await shot('1-tu');
+  await tap('a.item-mo-rong');await page.waitForSelector('a.subject[href="st/kns.html"]');
+  a=await page.evaluate(()=>[...document.querySelectorAll('a.subject')].map(x=>x.getAttribute('href')));
   ok('đảo mở rộng: 9 liên kết tương đối',a.length===9&&a.every(u=>/^st\/[a-z0-9]+\.html$/.test(u)),a.slice(0,3));
   a=await page.evaluate(()=>{const o={};for(const k of ['lop-1','lop-3','lop-5']){location.hash=k;}return null});
   await page.evaluate(()=>{location.hash='lop-3'});await page.waitForTimeout(700);
-  a=await page.evaluate(()=>{const xs=[...document.querySelectorAll('#dao a[href]')].map(x=>x.getAttribute('href'));return {trong:xs.filter(u=>/^(st|g\d|app)\//.test(u)).length,ngoai:xs.filter(u=>/^https?:\/\//.test(u)).length,khac:xs.filter(u=>!/^(st|g\d|app)\//.test(u)&&!/^https?:\/\//.test(u))}});
+  a=await page.evaluate(()=>{const xs=[...document.querySelectorAll('a.subject[href]')].map(x=>x.getAttribute('href'));return {trong:xs.filter(u=>/^(st|g\d|app)\//.test(u)).length,ngoai:xs.filter(u=>/^https?:\/\//.test(u)).length,khac:xs.filter(u=>!/^(st|g\d|app)\//.test(u)&&!/^https?:\/\//.test(u))}});
   ok('đảo lớp 3: mọi sổ và trò chơi mở trong trang, không còn liên kết ngoài',a.trong>=8&&a.ngoai===0&&!a.khac.length,a);
   await page.evaluate(()=>{location.hash='mo-rong'});await page.waitForTimeout(700);
-  await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.evaluate(()=>document.querySelector('#dao a.nhi-isl[href="st/kns.html"]').click())]);await page.waitForTimeout(500);
+  await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.evaluate(()=>document.querySelector('a.subject[href="st/kns.html"]').click())]);await page.waitForTimeout(500);
   ok('mở sổ Kĩ năng sống ngay trong khung',/\/st\/kns\.html$/.test(U().split('#')[0]),page.url());
   await page.evaluate(()=>{location.hash='#bai-1'});await page.waitForTimeout(400);
   ok('làm xong một bài',await lam());await shot('2-ketqua');
@@ -31,7 +31,8 @@ module.exports=async(page,shot)=>{
   ok('tiến độ ghi vào ngăn của bé',a.P&&a.P.s&&a.P.s[1]>=1&&a.nk.length===1&&a.nk[0][1]==='sotay-kns'&&a.tho&&a.khoa.every(k=>k==='tuSach.hoSo'||k==='tuSach.fx'||/^hs\.[a-z0-9]+\//.test(k)),{s:a.P&&a.P.s,nk:a.nk.length,khoa:a.khoa.map(k=>k.replace(/^hs\.[a-z0-9]+\//,'hs.*/'))});
   await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.evaluate(()=>document.getElementById('bk-hub').click())]);await page.waitForTimeout(700);
   ok('nút «Tủ sổ tay» về đúng Đảo Mở rộng',/\/index\.html#mo-rong$/.test(U()),page.url());
-  await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.evaluate(()=>document.querySelector('a.who').click())]);await page.waitForTimeout(500);
+  await tap('#account');
+  await Promise.all([page.waitForNavigation({waitUntil:'load'}),tap('#sheet a[href="ho-so.html"]')]);await page.waitForTimeout(500);
   a=await page.evaluate(()=>({o:[...document.querySelectorAll('.o b')].map(x=>x.textContent),tiep:[...document.querySelectorAll('#tiep a')].map(x=>x.getAttribute('href')),nhom:[...document.querySelectorAll('#so details')].map(d=>d.querySelector('summary').textContent.trim()+(d.open?' [mở]':'')),dong:document.querySelectorAll('#so .dong').length,luyenAn:document.getElementById('k-luyen').hidden,und:/undefined|NaN/.test(document.body.innerText)}));
   ok('trang hồ sơ: số liệu của Bé 1',+a.o[1]===1&&+a.o[2]===1&&+a.o[0]>=1&&a.tiep[0]==='st/kns.html#bai-2'&&a.dong===36&&!a.und,a);await shot('3-hoso');
   /* thêm bé thứ hai */
@@ -45,7 +46,12 @@ module.exports=async(page,shot)=>{
   await page.evaluate(()=>{location.hash='#bai-3'});await page.waitForTimeout(300);ok('bé thứ hai làm bài 3',await lam());
   /* tủ: đổi tên trong cài đặt của tủ → hồ sơ đổi theo */
   await page.goto(page.url().split('/st/')[0]+'/index.html',{waitUntil:'load'});await page.waitForTimeout(800);
-  a=await page.evaluate(()=>{document.getElementById('nut-cd').click();const v0=document.getElementById('o-ten').value;document.getElementById('o-ten').value='Gấu';document.getElementById('luu-ten').click();return {v0:v0,ten:document.getElementById('ten').textContent,hs:HS.dang().ten,hinh:document.getElementById('hs-hinh').textContent}});
+  await tap('.foot[data-panel="settings"]');
+  a=await page.evaluate(()=>{
+    const input=document.querySelector('#preferences [name=name]'),v0=input.value;
+    input.value='Gấu';document.querySelector('#preferences').requestSubmit();
+    return {v0,ten:document.querySelector('#account b').textContent,hs:HS.dang().ten,hinh:HS.dang().hinh}
+  });
   ok('đổi tên trong tủ thì hồ sơ đổi theo',a.v0==='Kiến b'&&a.ten==='Gấu'&&a.hs==='Gấu'&&a.hinh==='🐜',a);
   /* về hồ sơ: đổi sang Bé 1, sao lưu, khôi phục, xoá */
   await page.goto(U().split('/index.html')[0]+'/ho-so.html',{waitUntil:'load'});await page.waitForTimeout(400);

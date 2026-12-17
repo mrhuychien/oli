@@ -1,0 +1,70 @@
+/* Thanh điều hướng và các bề mặt chung cho hồ sơ, quyền riêng tư, bản đồ. */
+:root { --ink:#243951; --muted:#5c7184; --line:#e0e8ee; --acc:#00836d }
+body:not(.atlas) { background:white }
+.bar { background:white; backdrop-filter:none; border-bottom:2px solid var(--line); padding:10px max(16px,(100vw - 948px)/2); gap:16px }
+.bar .ve,.go-home,.atlas .back,.atlas .btn:not(.warn),.nut.chinh {
+  background:#00816a; color:white; border:0; border-radius:13px; box-shadow:0 4px #007661;
+  padding:10px 15px; font:800 16px/1.2 var(--body); text-shadow:none; text-decoration:none;
+}
+main:not(.view) { padding:22px 16px 62px; gap:20px }
+.card { border-radius:21px; padding:20px; box-shadow:0 3px var(--line); min-width:0 }
+.card>h2 { margin-bottom:14px; line-height:1.25 }
+.card>h2 small { font-weight:700; line-height:1.45; margin-top:5px }
+.card:first-child:has(.ds) { background:#effbf9; border-color:#cceee5; box-shadow:none }
+.hs,.hs.them,.dsb a,.o,.chan,.nut:not(.chinh) { background:white; border-radius:15px }
+.hs.on,.hs:hover,.dsb a:hover { background:#e3fcf3; border-color:#52caa8 }
+.dang .av,.hs .av { box-shadow:none }
+.dang h2,.hs b { color:#193c53 }
+.nut { min-height:44px; padding:9px 15px }
+.o,.oli-o4 button { background:#f4f8fb; padding:14px 6px; border-color:#eaf0f5 }
+.o:nth-child(2n),.oli-o4 button:nth-child(2n) { background:#f1fcf7; border-color:#ddf4eb }
+#k-ph { scroll-margin-top:85px }
+summary { padding:14px }
+.tom li { background:#eefcf6; border-color:#cfefe4 }
+.chan { padding:16px }
+dialog::backdrop { background:#15394d66 }
+.atlas .bar { padding:6px 14px; gap:9px }
+.go-home { flex:none; white-space:nowrap }
+.atlas .who,.atlas .chip,.atlas .oli-noi,.atlas .dlg,.atlas .field input { background:white; color:#293f53; box-shadow:none; border:2px solid var(--line); border-radius:15px }
+.atlas .oli-noi { background:#f5fffa; border-color:#8cd5c5 }
+.atlas .sign,.atlas .plaque,.atlas .nhi-isl b,.atlas .quick button,.atlas .lop-dau button,.atlas .lop-mon b {
+  background:#fff; color:#175772; border:2px solid #bce8f1; border-radius:14px; box-shadow:0 3px #7cb5c6; text-shadow:none; -webkit-text-stroke:0
+}
+.atlas .sign:is(:hover,.on),.atlas .quick button:hover { color:#006651; background:#cbffe7; border-color:#49c497 }
+.atlas .inner:not(.wide),.atlas .sec { background:#ffffffed; border-radius:22px; border:2px solid var(--line); box-shadow:none }
+.atlas .book,.atlas .game { border-radius:17px; box-shadow:0 3px var(--line); border:2px solid var(--line) }
+.atlas .fine,#cd-rieng { line-height:1.55 }
+:focus-visible { outline:3px solid #1373bf; outline-offset:3px }
+@media(max-width:660px) {
+  .bar { padding:9px 12px; gap:12px }
+  .bar .ve,.go-home { padding:9px 11px; font-size:15px }
+  .card { padding:15px }
+  .hs { flex:1 1 130px; min-width:0 }
+  .atlas .bar { padding-inline:6px; gap:5px }
+  .atlas .who p { display:none }
+  .atlas .who { padding:0; border:0 }
+  .atlas .chip { padding:6px; gap:3px }
+}
+@media(max-width:460px) {
+  .atlas.oli-on a.who { min-width:32px }
+  .atlas .hs-h { width:32px; height:32px; font-size:20px }
+  .atlas .chip.oli-cmt { display:none }
+  .atlas .chip.oli-cnv { display:inline-flex }
+  .atlas .oli-noi { grid-template-columns:auto minmax(0,1fr) auto; padding:10px; gap:7px 10px }
+  .atlas .oli-n { overflow-wrap:anywhere }
+  .atlas .oli-noi .oli-x { grid-area:1/3; align-self:start }
+  .atlas .oli-di { grid-area:2/2/3/4; justify-self:start; margin-bottom:4px }
+  .atlas .oli-di small { max-width:150px }
+}
+@media(max-width:390px) {
+  .atlas .bar { gap:4px }
+  .atlas .go-home { padding:9px 7px }
+  .atlas.oli-on .spacer { display:none }
+  .atlas #oli-thanh { display:flex; align-items:center; justify-content:space-evenly; flex:1; gap:2px }
+  .atlas #oli-thanh .oli-c { flex-direction:column; padding:3px 1px; min-width:37px;
+    min-height:43px; font-size:13px; gap:3px; border:0 }
+  .atlas #oli-thanh .oli-dot { min-width:18px; height:16px; font-size:11px }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}

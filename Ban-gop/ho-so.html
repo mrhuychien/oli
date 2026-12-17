@@ -2,13 +2,14 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script src="hs.js"></script>
 <script src="hs-data.js"></script>
+<script src="co-vua/book.js"></script>
 <script>window.OLI_TRANG={hoSo:1}</script>
 <script src="oli.js"></script>
 <script src="oli-ui.js"></script>
 <title>Hồ sơ học tập · Oli</title>
 <meta name="claude:search" content="Hồ sơ học tập của từng bé trong Oli: tạo và đổi hồ sơ, xem chuỗi ngày học, điểm XP, ngọc, huy hiệu, số sao, số bài đã học, những bài cần luyện thêm và tiến độ từng sổ tay theo lớp. Cuối trang có mục dành cho phụ huynh để chuyển hồ sơ sang máy khác, sao lưu, nhận hồ sơ và xoá dữ liệu, sau một phép tính dành cho người lớn.">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<link rel="icon" href="data:,">
+<link rel="icon" href="oli-sprout.svg">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="oli.css">
 <style>
@@ -117,8 +118,9 @@ dialog p{margin:0}
 @media (max-width:620px){.dang{grid-template-columns:auto 1fr}.dang .sua{grid-column:1/-1;justify-self:start}.o4{grid-template-columns:repeat(2,minmax(0,1fr))}.dong{grid-template-columns:1fr auto}.dong .thanh{grid-column:1/-1;order:3}.hs{min-width:0;flex:1 1 44%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="pages.css">
 </head><body>
-<header class="bar"><a class="ve" href="index.html">← Bản đồ</a><h1>Hồ sơ học tập</h1></header>
+<header class="bar"><a class="ve" href="index.html">← Trang học</a><h1>Hồ sơ học tập</h1></header>
 <main>
  <section class="card" aria-labelledby="h-chon"><h2 id="h-chon">Ai đang học? <small>Mỗi bé một hồ sơ riêng: sao, bài đã học và nhiệm vụ không lẫn vào nhau.</small></h2><div class="ds" id="ds"></div></section>
  <section class="card" id="the" aria-live="polite"></section>
@@ -184,7 +186,7 @@ dialog p{margin:0}
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var SACH=window.HS_SACH||[],NHOM=window.HS_NHOM||[],TRO=window.HS_TRO||[],THU=['CN','T2','T3','T4','T5','T6','T7'];
+var SACH=(window.HS_SACH||[]).concat(window.OliChessBook||[]),NHOM=window.HS_NHOM||[],TRO=window.HS_TRO||[],THU=['CN','T2','T3','T4','T5','T6','T7'];
 if(!window.HS){document.querySelector('main').innerHTML='<section class="card"><h2>Chưa mở được hồ sơ</h2><p class="note">Trang này cần tệp hs.js đi kèm.</p></section>';return}
 var ngay=function(t){var d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 var sao=function(n){return '<span class="sao1" aria-label="'+n+' sao">'+'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s></span>'};
@@ -195,6 +197,10 @@ function tinh(id){
   nk.forEach(function(r){if(!Array.isArray(r))return;days[ngay(r[0])]=1;gan[r[1]]=Math.max(gan[r[1]]||0,+r[0]||0)});
   var ds=SACH.map(function(s){var P=HS.doc(id,'bk.'+s.k,null),st=P&&typeof P==='object'&&P.s&&typeof P.s==='object'?P.s:{},done=0,so=0,yeu=[],tiep=null;
     s.b.forEach(function(b){var v=st[b[0]];v=v===1||v===2||v===3?v:0;if(v){done++;so+=v}else if(!tiep)tiep=b;if(v===1)yeu.push(b)});
+    if(s.k==='co-vua' && P && P.last){
+      var from=s.b.findIndex(function(b){return b[0]===P.last});
+      if(from>=0)tiep=s.b.slice(from).find(function(b){return !st[b[0]]})||tiep;
+    }
     return {s:s,done:done,tong:s.b.length,sao:so,yeu:yeu,tiep:tiep,gan:gan[s.k]||0}});
   return {nk:nk,days:Object.keys(days).length,ds:ds,sao:ds.reduce(function(a,x){return a+x.sao},0),bai:ds.reduce(function(a,x){return a+x.done},0),mo:ds.filter(function(x){return x.done}).length}}
 function ve(){
