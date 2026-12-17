@@ -2,7 +2,7 @@
 // Giữ mọi đáp án đúng của học sinh và một cách phòng thủ kéo dài mỗi biến.
 const R = require('../gop/co-vua/rules.js');
 
-function solve(pos, depth) {
+function solve(pos, depth, checksOnly=false) {
   const memo = new Map();
   function winning(p, left, all) {
     const key = left+'|'+R.fen(p).split(' ').slice(0,4).join(' ');
@@ -11,7 +11,7 @@ function solve(pos, depth) {
     for (const m of R.legal(p)) {
       const next = R.move(p,m);
       const check = R.check(next);
-      if (left === 1 && !check) continue;
+      if ((checksOnly || left === 1) && !check) continue;
       const replies = R.legal(next);
       if (!replies.length) {
         if (!check) continue;

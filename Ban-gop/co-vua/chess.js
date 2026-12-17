@@ -14,14 +14,15 @@
   const stars=n=>`<span class="stars" aria-label="${n} sao">${art('star').repeat(n)}</span>`;
   const link=l=>'#bai-'+l.id;
   const button=(a,text,cls='')=>`<button data-action="${a}" class="btn ${cls}">${text}</button>`;
-  const paths=['#co-ban','#chien-thuat','#nang-cao','#sieu-nang-cao','#kien-tuong'];
+  const paths=['#co-ban','#chien-thuat','#nang-cao','#sieu-nang-cao','#kien-tuong','#dai-kien-tuong'];
   const roadmap=level=>paths[level] || '#lo-trinh';
   const goals=[
     'Đặt quân đúng, thoát chiếu và nhận ra khi nào ván cờ kết thúc.',
     'Nhìn cả hai bên trước khi bắt quân. Tìm đòn đôi, ghim và chiếu mở.',
     'Tính trước nước đáp, từ cuộc đua tốt đến chiếu hết trong ba nước.',
     'Cứu hòa khi kém quân và ép chiếu hết trong bốn đến năm nước.',
-    'Đọc thế cờ và chọn kế hoạch qua 12 ván kinh điển từ 1852 đến 2013.'
+    'Đọc thế cờ và chọn kế hoạch qua 12 ván kinh điển từ 1852 đến 2013.',
+    'Giải cờ thế, so sánh các cách phong quân và tính chuỗi chiếu tới bảy nước.'
   ];
   const band=i=>'tone-'+i;
   let board,pos,session,task,game,flipped,last,hint,feedback,busy,timer,done,award;
@@ -72,7 +73,7 @@
         </a>`).join('')}</div>
       </section>`;
     }).join('');
-    main.innerHTML=`<section class="hero${index===4?' legend-hero':index===3?' elite-hero':''}">
+    main.innerHTML=`<section class="hero${index===5?' grand-hero':index===4?' legend-hero':index===3?' elite-hero':''}">
         <div class="copy"><h1>${featured?.name || 'Cờ vua cùng Oli'}</h1>
           <p>${featured?'Chặng '+(index+1)+' · '+featured.lessons.length+' bài · '+featured.lessons.reduce((n,l)=>n+l.tasks.length,0)+' thử thách':total+' bài học · '+tasks+' thử thách trên bàn cờ'}</p>
           <a class="btn primary" href="${link(active)}">${C.score(active)?'Ôn lại':(featured ? C.last===active.id : count || C.last)?'Học tiếp':'Bắt đầu học'}${art('next')}</a>
@@ -166,6 +167,7 @@
     document.title=l.title+' · Cờ vua · Oli';
     frame(`<div class="eyebrow ${band(l.level)}"><a href="${roadmap(l.level)}">${back}${C.levels[l.level].name}</a><span>${session.quiz?'Tự kiểm tra':'Bài '+(l.i+1)+' / '+C.levels[l.level].lessons.length}</span></div>
       <h1>${l.title}</h1>
+      ${(origin||l).author?`<div class="game-source">${(origin||l).author} · <a href="${(origin||l).source}" target="_blank" rel="noopener noreferrer">Nguồn cờ thế ↗</a></div>`:''}
       ${task.q.history?`<div class="game-source">${(origin||l).event} · Nước ${task.q.from} <a href="${(origin||l).source}" target="_blank" rel="noopener noreferrer">Biên bản ↗</a></div>`:''}
       <div class="coach"><img src="../oli-sprout.svg" alt=""><p>${l.intro}</p></div>
       <div class="meter">${l.tasks.map((_,i)=>`<i class="${i<prior.length?'filled':i===prior.length?'now':''}"></i>`).join('')}</div>
@@ -212,7 +214,7 @@
       c.focus({preventScroll:true});
       c.scrollIntoView({block:'nearest'});
     } else {
-      const progress=task.total>1?`<div class="analysis-line"><b>Nước ${Math.min(task.total,Math.ceil(task.steps.length/2))}/${task.total}</b><span>${q.mateIn?'Chiếu hết bắt buộc':q.history?'Theo ván gốc':'Biến mẫu'}</span></div>`:'';
+      const progress=task.total>1?`<div class="analysis-line"><b>Nước ${Math.min(task.total,Math.ceil(task.steps.length/2))}/${task.total}</b><span>${q.checksOnly?'Chiếu liên tiếp':q.mateIn?'Chiếu hết bắt buộc':q.history?'Theo ván gốc':'Biến mẫu'}</span></div>`:'';
       controls.innerHTML=`${progress}<div id="comment" role="status"></div>
         <div class="actions">${button('retry','Làm lại')+button('hint',bulb+(task.seen?(q.squares?'Chỉ ô đúng':'Chỉ nước đi'):'Gợi ý'),'soft')}</div>
         <p class="help">${q.squares?'Chạm ô đúng để trả lời.':'Chọn quân rồi chạm ô đích. Các chấm tròn chỉ nước đi hợp lệ.'}</p>
@@ -248,7 +250,8 @@
       if(!alternative || !R.check(alternative) || R.legal(alternative).length)task.assisted=true;
       const text=task.q.squares?'Em vừa chọn ô '+m+'. Thử tìm lại theo cột và hàng nhé.':
         B.describe(pos,m)+(task.q.history?' hợp lệ nhưng khác ván gốc. Hãy thử tìm nước của kỳ thủ.':' đúng luật. Em thử tìm nước khác để đạt mục tiêu của câu nhé.');
-      feedback={kind:'try',text:trap || text};
+      const missedCheck=task.q.checksOnly&&!R.check(R.move(pos,m));
+      feedback={kind:'try',text:trap || (missedCheck?'Nước này không chiếu vua. Hãy giữ nhịp chiếu ở mọi lượt.':text)};
       practice();
       return;
     }
@@ -294,6 +297,95 @@
     practice();
   }
 
+  const E=OliElo, signed=n=>n>0?'+'+n:String(n);
+  function trend(p){
+    if(!p.log.length)return '<p>Đồ thị sẽ xuất hiện sau ván đầu tiên.</p>';
+    const rows=p.log.slice(-10), scores=[rows[0].after-rows[0].delta,...rows.map(r=>r.after)];
+    const low=Math.min(...scores),high=Math.max(...scores);
+    const points=scores.map((n,i)=>[6+i*288/(scores.length-1),high===low?35:63-56*(n-low)/(high-low)]);
+    return `<svg class="trend" viewBox="0 0 300 70" role="img" aria-label="Điểm Elo lần lượt là ${scores.join(', ')}">
+      <path d="M6 7H294M6 35H294M6 63H294" stroke="#cee4ed" stroke-dasharray="4 4"/>
+      <polyline fill="none" stroke="#087761" stroke-width="3" stroke-linejoin="round" points="${points.join(' ')}"/>
+      ${points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#00755d"/>`).join('')}</svg>
+      <p>${scores[0]} → ${p.rating} · ${signed(p.rating-scores[0])} điểm qua ${rows.length} ván gần nhất</p>`;
+  }
+  function arena(message=''){
+    clear();game=task=session=board=null;
+    const p=E.read(C.owner),n=E.total(p),a=p.active;
+    document.title='Elo Oli · Cờ vua';
+    if(dialog.open)dialog.close();
+    match={level:a?.level||E.recommended(p),side:a?.side||(n%2?'b':'w'),local:false};
+    main.innerHTML=`<section class="arena">
+      <div class="rating">
+        <div class="ranktop"><div><span class="cap">Elo Oli · ${n<E.placement?'Tạm tính':'Cá nhân'}</span>
+          <h1>${p.rating}</h1></div>${piece('K')}</div>
+        <p>${n<E.placement?'Định hạng · '+n+'/'+E.placement+' ván':'Đã đấu '+n+' ván'} · Cao nhất ${p.peak}</p>
+        <div class="wdl"><span><b>${p.w}</b> Thắng</span><span><b>${p.d}</b> Hòa</span><span><b>${p.l}</b> Thua</span></div>
+        ${trend(p)}
+      </div>
+      <div class="setup rated"><h2>${a?'Ván đang chơi':'Đấu xếp hạng'}</h2>
+        ${message?`<p class="notice" role="alert">${message}</p>`:''}
+        <p>Không dùng gợi ý hay đi lại. Rời trang để tạm dừng. Xin thua được tính như một ván thua.</p>
+        <div id="ratedOptions"></div>
+        <p class="rating-note">Điểm nội bộ trên thiết bị này. Mức của máy do Oli đặt, chưa hiệu chuẩn theo Elo FIDE.</p>
+      </div>
+      <div class="past"><h2>Lịch sử xếp hạng</h2>
+        ${p.log.length?p.log.slice().reverse().map(r=>`<div class="past-row">
+          <span>${new Date(r.at).toLocaleDateString('vi-VN')}</span>
+          <span>${names[r.side]} · Oli ${E.bots[r.level-1]}</span>
+          <b>${r.result===1?'Thắng':r.result===0?'Thua':'Hòa'}</b>
+          <strong class="${r.delta<0?'down':''}">${signed(r.delta)}</strong><b>${r.after}</b>
+        </div>`).join(''):'<p>Chưa có kết quả. Hãy chơi một ván để bắt đầu.</p>'}
+      </div>
+      <details><summary>Cách tính điểm</summary>
+        <p>Khởi đầu 1.000 điểm. Năm ván đầu dùng hệ số 40, các ván sau dùng 24. Thắng được 1, hòa 0,5 và thua 0. Điểm mới bằng điểm cũ cộng hệ số nhân với chênh lệch giữa kết quả và điểm kỳ vọng, làm tròn đến số nguyên, tối thiểu 100.</p>
+        <p>Kỳ vọng = 1 / (1 + 10<sup>((điểm máy − điểm em) / 400)</sup>). Hòa với máy mạnh hơn có thể tăng điểm. Chỉ ván xếp hạng mới tính Elo. Hồ sơ lưu 30 kết quả gần nhất. Sao lưu mang theo điểm đã chốt, ván dở chỉ lưu trên trình duyệt hiện tại.</p>
+      </details></section>`;
+    ratedOptions();
+  }
+  function ratedOptions(){
+    const p=E.read(C.owner),a=p.active;
+    $('#ratedOptions').innerHTML=!HS.ok?'<p>Hãy cho phép lưu dữ liệu để đấu xếp hạng.</p>':
+      (a?`<h2>Em cầm ${names[a.side]} · Oli ${E.bots[a.level-1]}</h2><p>Đã đi ${a.moves.length} lượt.</p>`:
+      `<h2>Chọn đối thủ</h2>${setting('level',levels.map((name,i)=>[i+1,name+'<br>'+E.bots[i]]),match.level)}
+      <h2>Em cầm quân</h2>${setting('side',[['w',piece('K')+'Trắng'],['b',piece('k')+'Đen']],match.side)}`)+
+      `<p class="forecast">Thắng ${signed(E.change(p,match.level,1))} · Hòa ${signed(E.change(p,match.level,.5))} · Thua ${signed(E.change(p,match.level,0))}</p>`+
+      button('rated',a?'Tiếp tục ván đấu':'Bắt đầu tính Elo','primary');
+  }
+  function rated(){
+    const a=E.open(C.owner,match.level,match.side);
+    if(!a)return arena('Chưa lưu được ván. Kiểm tra dung lượng hoặc tải lại trang.');
+    clear();
+    match={level:a.level,side:a.side,local:false};
+    flipped=a.side==='b';
+    pos=R.read();
+    game={rated:a,moves:a.moves.slice(),history:[pos],keys:[C.positionKey(pos)]};
+    for(const m of a.moves){
+      if(!R.legal(pos).includes(m))return arena('Không thể đọc biên bản đã lưu.');
+      pos=R.move(pos,m);
+      game.keys.push(C.positionKey(pos));game.history.push(pos);
+    }
+    frame(`<div class="eyebrow"><button data-action="pause">‹ Tạm dừng</button><span>Xếp hạng · ${E.read(C.owner).rating} Elo</span></div>
+      <h1>Oli · ${E.bots[a.level-1]}</h1><p>Em cầm ${names[a.side]} · ${levels[a.level-1]}</p>`);
+    refreshMatch();
+    scrollTo(0,0);
+  }
+  function finishRated(result,reason,move=''){
+    if(dialog.open)dialog.close();
+    clearTimeout(timer);busy=false;
+    const row=E.commit(C.owner,game.rated,move,result);
+    if(!row)return arena('Không thể ghi kết quả. Kiểm tra ván đang lưu hoặc thẻ khác.');
+    done=reason;
+    paint();
+    $('#controls').innerHTML=`<section class="answer rated-result" role="status">
+      <h2>${result===1?'Em thắng!':result===0?'Em thua ván này':'Hòa cờ'}</h2>
+      <p>${reason}</p><strong>${row.after-row.delta} → ${row.after} Elo (${signed(row.delta)})</strong>
+      <p>${result===1?'Hãy thử sức với đối thủ tiếp theo.':'Xem lại biên bản để tìm thời điểm thế cờ thay đổi.'}</p></section>
+      <div class="actions">${button('pause','Xem bảng Elo','primary')}</div>
+      <div class="notation"><h2>Biên bản</h2><div class="record" tabindex="0">${game.moves.map((m,i)=>`<span>${i%2?'':Math.floor(i/2)+1+'. '}${B.describe(game.history[i],m)}</span>`).join('')}</div></div>`;
+    stats();
+  }
+
   function setting(name,values,active) {
     return `<div class="options">${values.map(([key,label])=>`<button data-option="${name}" data-value="${key}" aria-pressed="${key===active}">${label}</button>`).join('')}</div>`;
   }
@@ -302,7 +394,7 @@
     pos=R.read();flipped=!match.local && match.side==='b';
     document.title='Đấu tập · Cờ vua · Oli';
     frame(`<div class="eyebrow"><a href="#lo-trinh">${back} Về lộ trình</a></div><h1>Đấu tập</h1>
-      <p>Thử những nước vừa học trong một ván cờ không tính giờ.</p>`);
+      <p>Đấu tập không tính điểm. <a class="try-line" href="#elo">Đấu xếp hạng Elo →</a></p>`);
     busy=true;
     board.paint({pos,flip:flipped,locked:true});
     $('#turn').textContent='Trắng đi trước';
@@ -352,6 +444,16 @@
     game.history.push(pos);
     game.keys.push(C.positionKey(pos));
     game.moves.push(m);
+    if(game.rated){
+      const reason=C.outcome(pos,game.keys);
+      if(reason){
+        const mate=R.check(pos)&&!R.legal(pos).length;
+        return finishRated(mate?Number(pos.turn!==match.side):.5,reason,m);
+      }
+      const updated=E.commit(C.owner,game.rated,m);
+      if(!updated)return arena('Ván đã thay đổi hoặc chưa lưu được. Hãy mở lại ván đang lưu.');
+      game.rated=updated;
+    }
     feedback=null;hint='';
     refreshMatch();
   }
@@ -371,11 +473,11 @@
         last ? names[history.at(-2).turn]+' vừa đi '+B.describe(history.at(-2),last)+'.':'Chạm quân muốn đi, rồi chạm vào một ô được đánh dấu.'}</p>
       </div><div id="comment" role="status"></div>
       ${!done && !busy && claim?button('claim','Yêu cầu hòa','soft'):''}
-      <div class="actions">
+      ${game.rated?`<div class="actions">${button('pause','Tạm dừng')+button('resign','Xin thua')}</div>`:`<div class="actions">
         <button class="btn" data-action="undo" ${!canUndo?'disabled':''}>${undoIcon} Đi lại</button>
         ${game.paused?button('restore','Trở lại bài','primary'):done?button('restart','Ván mới','primary'):`<button class="btn soft" data-action="suggest" ${busy?'disabled':''}>${bulb} Gợi ý</button>`}
-      </div>
-      <div class="notation"><div><h2>Biên bản</h2>${!game.paused&&!done?button('reset','Ván mới','link'):''}</div>
+      </div>`}
+      <div class="notation"><div><h2>Biên bản</h2>${!game.rated&&!game.paused&&!done?button('reset','Ván mới','link'):''}</div>
       <div class="record" tabindex="0">${log || '<p>Chưa có nước đi</p>'}</div></div>`;
     const list=$('.record');list.scrollTop=list.scrollHeight;
     notice();
@@ -385,6 +487,7 @@
     },420);
   }
   function undo() {
+    if(game?.rated)return;
     clear();
     const {history,moves,keys}=game;
     do {
@@ -400,19 +503,25 @@
     game=task=session=board=null;
     const hash=location.hash;
     const lesson=C.lessons.find(l=>link(l)===hash);
-    $('#map').setAttribute('aria-current',hash==='#dau-tap'?'false':'page');
+    $('#map').setAttribute('aria-current',(hash==='#dau-tap'||hash==='#elo')?'false':'page');
     $('#match').setAttribute('aria-current',hash==='#dau-tap'?'page':'false');
     stats();
-    const drill=/^#on-([1-5])$/.exec(hash);
+    $('#elo').setAttribute('aria-current',hash==='#elo'?'page':'false');
+    const drill=/^#on-([1-6])$/.exec(hash);
     if(lesson){session=C.start(lesson);prepare()}
     else if(drill)quiz(+drill[1]-1);
     else if(hash==='#dau-tap')lobby();
+    else if(hash==='#elo')arena();
     else map();
     if(!C.saved) main.insertAdjacentHTML('afterbegin','<p class="notice">Trình duyệt đang chặn lưu tiến độ. Em vẫn có thể học trong lần mở này.</p>');
     scrollTo(0,0);
   }
   const actions={
-    explore,restore,
+    explore,restore,rated,
+    pause:()=>{arena();scrollTo(0,0)},
+    resign:()=>{if(game?.rated&&!done)popup('Xin thua ván này?',`<p>Kết quả thua sẽ được tính vào Elo Oli.</p><div class="actions">${button('close','Chơi tiếp')+button('confirmLoss','Xin thua','primary')}</div>`)},
+    confirmLoss:()=>{dialog.close();if(game?.rated&&!done)finishRated(0,'Em đã xin thua.')},
+
     close:()=>dialog.close(),
     pieces:reference,
     firstMove:()=>review(0),
@@ -430,11 +539,17 @@
     restart:()=>{dialog.close();lobby();scrollTo(0,0)},
     undo,
     suggest:()=>{
+      if(game?.rated)return;
       hint=OliOpponent(pos,3);
       feedback={kind:'tip',text:'Oli gợi ý '+B.describe(pos,hint)+'.'};
       paint();notice();
     },
     claim:()=>{
+      if(game?.rated){
+        if(!busy&&!done&&(pos.halfmove>=100||game.keys.filter(k=>k===game.keys.at(-1)).length>=3))
+          finishRated(.5,'Hai bên hòa cờ theo yêu cầu.');
+        return;
+      }
       done='Hai bên hòa cờ.';
       paint();
       $('.match').innerHTML='<h2>Hòa cờ</h2><p>'+ (pos.halfmove>=100?'Mỗi bên đã đi 50 nước không đi tốt hay bắt quân.':'Thế cờ đã xuất hiện ít nhất 3 lần.')+'</p>';
@@ -453,9 +568,12 @@
     if(d.promotion){dialog.close();play(d.promotion)}
     if(d.option){
       match[d.option]=d.option==='local'?d.value==='true':d.option==='level'?+d.value:d.value;
-      flipped=!match.local && match.side==='b';
-      board.paint({pos,flip:flipped,locked:true});
-      choices();
+      if(location.hash==='#elo')ratedOptions();
+      else{
+        flipped=!match.local && match.side==='b';
+        board.paint({pos,flip:flipped,locked:true});
+        choices();
+      }
       $('button[data-option="'+d.option+'"][aria-pressed="true"]').focus({preventScroll:true});
     }
     if(d.action)actions[d.action]();
@@ -468,6 +586,7 @@
   window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
   window.addEventListener('storage',e=>{
     if(e.key==='hs.'+C.owner+'/bk.co-vua'){C.sync();if(!board)map()}
+    else if(e.key==='hs.'+C.owner+'/'+E.key && location.hash==='#elo')arena('Kết quả hoặc ván đang chơi đã thay đổi ở thẻ khác.');
     else if(e.key==='tuSach.hoSo')sync();
   });
   try{if(localStorage.getItem('tuSach.fx')==='0')document.body.classList.add('still')}catch{}

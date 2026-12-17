@@ -21,6 +21,20 @@ function solve(line){
 }
 route('#kien-tuong');
 assert.match(el('#app').innerHTML,/Chặng 5 · 12 bài · 24 thử thách/);
+route('#dai-kien-tuong');
+assert.match(el('#app').innerHTML,/Chặng 6 · 12 bài · 24 thử thách/);
+for(const l of C.lessons.filter(l=>l.level===5)){
+  route('#bai-'+l.id);
+  for(const [i,q] of l.tasks.entries()){
+    if(i)act('next');
+    const moves=C.task({l},i).lines[0];
+    solve(moves);
+    assert.match(el('#controls').innerHTML,/Xem nước trước/);
+    act('previousMove');act('nextMove');
+    assert.equal(el('#playback .count').textContent,moves.length+' / '+moves.length);
+  }
+  assert.equal(C.score(l),3);
+}
 for(const l of C.lessons.filter(l=>l.level===4)){
   route('#bai-'+l.id);
   for(const [i,q] of l.tasks.entries()){
@@ -52,7 +66,7 @@ const before=JSON.stringify(env.HS.doc(C.owner,'bk.co-vua',{})),xp=env.OLI.trang
 const task=C.task;
 let current;
 C.task=(...args)=>current=task(...args);
-for(let level=1;level<=5;level++){
+for(let level=1;level<=6;level++){
   route('#on-'+level);
   const seen=new Set();
   for(let i=0;i<5;i++){
@@ -69,4 +83,4 @@ for(let level=1;level<=5;level++){
   assert.equal(env.OLI.trangThai().xp,xp);
   assert.equal(JSON.stringify(env.HS.doc(C.owner,'bk.co-vua',{})),before);
 }
-console.log('OK · 12 ván · xem lại 24 đoạn · 5 lượt ôn · không đổi XP và tiến độ');
+console.log('OK · 12 ván · 24 thử thách Đại kiện tướng · 6 lượt ôn · không đổi XP và tiến độ');

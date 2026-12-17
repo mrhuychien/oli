@@ -357,3 +357,72 @@ dialog .actions { margin:20px 0 5px }
   .aim a { padding:9px 8px }
 }
 .try-line { color:#00745e; padding:10px 0; font-weight:900; text-decoration:underline }
+
+/* Chặng 6 và phòng xếp hạng */
+.tone-5 { --accent:#394ba6; --soft:#e9ecff; --solid:#8d9bfa }
+.grand-hero { background:linear-gradient(110deg,#e9eaff,#d1ddff 56%,#a2e2f1) }
+.grand-hero .copy :is(h1,p) { color:#253975 }
+.grand-hero .primary { background:#4954be; border-color:#4954be; box-shadow:0 4px #2b378d }
+.grand-hero .hills { filter:hue-rotate(65deg) }
+.grand-hero~.levels .tone-5 { border-color:#bdc8ff; box-shadow:0 4px #e2e8ff }
+.arena { max-width:960px; margin:34px auto; display:grid; grid-template-columns:1fr 1.15fr; gap:22px; align-items:start }
+.arena>*,.arena details { padding:24px; border-radius:24px; border:2px solid var(--edge); min-width:0 }
+.arena .rating { background:linear-gradient(145deg,#e5fff3,#eef5ff); border-color:#c8eddf; color:#245465 }
+.ranktop,.wdl { display:flex; gap:10px; justify-content:space-between; align-items:center }
+.ranktop h1 { font-size:60px; color:#084c49; margin:5px 0 }
+.ranktop .piece { width:80px; padding:9px; background:#ffce5b; box-shadow:0 5px #df9934; transform:rotate(8deg); border-radius:24px }
+.wdl { margin:20px 0 }
+.wdl span { text-align:center; font-size:14px; background:#ffffffbf; flex:1; padding:9px 2px; border-radius:14px }
+.wdl b { display:block; font-size:24px }
+.trend { width:100%; height:auto; margin-bottom:10px }
+.arena .past,.arena details { grid-column:1/-1 }
+.arena details p,.past p { margin-top:10px; color:#4c6379 }
+.arena summary { cursor:pointer; font-weight:900 }
+.rated h2:first-child { margin-top:0 }
+.rated .forecast { color:#006652; text-align:center }
+.rated .rating-note { font-size:14px; line-height:1.45 }
+.rated-result strong { display:block; font-size:21px; margin-top:10px }
+.past-row { display:grid; grid-template-columns:1fr 1.5fr 1fr .7fr .7fr; align-items:center; gap:5px; padding:13px 0; border-bottom:1px solid var(--edge) }
+.past-row strong { color:#007660 }
+.past-row strong.down { color:#b53646 }
+.past-row b:last-child { text-align:right }
+@media(min-width:1021px){
+  .chips { grid-template-columns:repeat(6,1fr) }
+  .chips button:last-child[aria-pressed=true] { color:#394ba6 }
+}
+@media(max-width:900px){
+  nav a { padding:8px 12px }
+  .arena { gap:14px; margin:18px auto }
+  .arena>* { padding:16px }
+}
+@media(max-width:760px){
+  .arena { display:block }
+  .arena>* { margin-bottom:14px }
+  .chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px }
+  .chips button:nth-child(n) { grid-column:span 1 }
+  .chips button { font-size:clamp(12px,3.3vw,15px) }
+  .ranktop h1 { font-size:46px }
+  .ranktop .piece { width:60px }
+  .trend { max-height:84px }
+  .wdl { margin:10px 0 }
+  .past-row { font-size:14px }
+}
+@media(max-width:600px){
+  nav a { padding:8px 7px }
+  .brand { font-size:0; gap:2px }
+  .brand span { margin-right:0 }
+}
+@media(max-width:490px){
+  .stats .xp { display:none }
+  .stats a { display:grid }
+  .past-row { grid-template-columns:1fr 1.5fr .7fr .55fr .65fr; font-size:12px; gap:4px }
+  .past-row span { overflow-wrap:anywhere }
+  .arena>* { padding:13px }
+  .arena .options button { font-size:14px }
+  .arena .forecast { font-size:14px }
+}
+@media(max-width:355px){
+  nav a { font-size:13px; padding:8px 5px }
+  .brand img { width:30px }
+  .arena .options { gap:4px }
+}

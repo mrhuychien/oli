@@ -7,7 +7,8 @@
     {name:'Chiến thuật', icon:'N', lessons:OliTactics},
     {name:'Nâng cao', icon:'Q', lessons:OliMaster},
     {name:'Siêu nâng cao', icon:'K', lessons:OliElite},
-    {name:'Kiện tướng', icon:'k', lessons:OliLegends}
+    {name:'Kiện tướng', icon:'k', lessons:OliLegends},
+    {name:'Đại kiện tướng', icon:'R', lessons:OliGrand}
   ];
   const lessons = levels.flatMap(({lessons},level)=>lessons.map((l,i)=>({...l,level,i})));
   const key = 'bk.co-vua';
