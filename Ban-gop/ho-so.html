@@ -59,6 +59,8 @@ main{max-width:980px;margin:0 auto;padding:14px 12px 40px;display:grid;gap:14px}
 .tuan b{font-size:13px;line-height:1;font-variant-numeric:tabular-nums}
 .tuan span{font-size:12px;color:var(--muted);line-height:1}
 .tuan .nay span{color:var(--ink);font-weight:800}
+#vuon .hang{justify-content:space-between;margin-bottom:10px}
+#vuon .dsb{overflow-wrap:anywhere}
 /* danh sách */
 .dsb{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .dsb a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-decoration:none;color:inherit;background:#F5FAFE;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
@@ -128,6 +130,12 @@ dialog p{margin:0}
  <section class="card" id="oli-the"></section>
  <section class="card" id="chess-rank"></section>
  <section class="card" aria-labelledby="h-tuan"><h2 id="h-tuan">Bảy ngày gần đây <small>Số bài luyện tập đã làm xong mỗi ngày</small></h2><div class="tuan" id="tuan"></div></section>
+ <section class="card" id="vuon" aria-labelledby="h-vuon" hidden>
+  <h2 id="h-vuon">Vườn trí nhớ <small id="vuon-tuan"></small></h2>
+  <div class="hang"><b id="vuon-hen"></b><a class="nut chinh" href="st/vuon.html">Vào vườn →</a></div>
+  <ul class="dsb" id="vuon-bai"></ul>
+  <p class="note">Khi bé tự nhớ đúng vào ngày ôn, Oli hẹn bài đó xa hơn. Ba mẹ thử hỏi “Con đã nghĩ thế nào?” và để bé tự kể lại cách làm nhé.</p>
+ </section>
  <section class="card" aria-labelledby="h-tiep"><h2 id="h-tiep">Học tiếp</h2><ul class="dsb" id="tiep"></ul></section>
  <section class="card" id="k-luyen" aria-labelledby="h-luyen"><h2 id="h-luyen">Cần luyện thêm <small>Những bài mới đạt một sao</small></h2><ul class="dsb" id="luyen"></ul></section>
  <section class="card" aria-labelledby="h-so"><h2 id="h-so">Tiến độ từng sổ tay</h2><div id="so"></div></section>
@@ -187,6 +195,8 @@ dialog p{margin:0}
 <script src="lap-trinh/book.js"></script>
 <script src="xuong/book.js"></script>
 <script src="xuong/bridge.js"></script>
+<script src="vuon/legacy.js"></script>
+<script src="vuon/memory.js"></script>
 <script>
 (function(){
 'use strict';
@@ -209,9 +219,30 @@ function tinh(id){
     }
     return {s:s,done:done,tong:s.b.length,sao:so,yeu:yeu,tiep:tiep,gan:gan[s.k]||0}});
   return {nk:nk,days:Object.keys(days).length,ds:ds,sao:ds.reduce(function(a,x){return a+x.sao},0),bai:ds.reduce(function(a,x){return a+x.done},0),mo:ds.filter(function(x){return x.done}).length}}
+function veVuon(id){
+  var G=window.OliGarden;
+  if(!G)return;
+  var state=G.read(id),d=G.today(),tong=0,dung=0;
+  for(var i=0;i<7;i++){
+    var ngayOn=state.days[d-i];
+    if(ngayOn){tong+=ngayOn.delayed;dung+=ngayOn.remembered}
+  }
+  $('#vuon-tuan').textContent=tong?
+    'Trong 7 ngày qua, bé trả lời đúng ngay lần đầu '+dung+'/'+tong+' câu khi ôn cách ngày theo lịch.':
+    'Trong 7 ngày qua, bé chưa ôn cách ngày theo lịch.';
+  var hen=G.list(state).filter(function(x){return x.p.due<=d});
+  $('#vuon-hen').textContent=hen.length?hen.length+' bài đến lượt ôn':'Hiện không có bài đến hạn ôn.';
+  $('#vuon-bai').innerHTML=hen.slice(0,3).map(function(x){
+    return '<li><a href="st/vuon.html#bai-'+encodeURIComponent(x.id)+'" style="--m:'+(x.p.weak?'#DA8126':'#00836D')+'">'+
+      '<span class="ch"></span><span><b>'+esc(x.title)+'</b><small>'+esc(x.book.t)+(x.p.weak?' · Cần ôn kỹ':'')+
+      '</small></span><em>Ôn ▸</em></a></li>';
+  }).join('');
+  $('#vuon').hidden=false;
+}
 function ve(){
   var a=HS.ds(),h=HS.dang(),T=tinh(h.id),kh=function(id){var k=window.OLI?OLI.khung(id):'';return k?' oli-k-'+k:''};
   if(window.OLI&&$('#oli-the'))OLI.the($('#oli-the'));
+  veVuon(h.id);
   $('#ds').innerHTML=a.map(function(x){return '<button class="hs'+(x.id===h.id?' on':'')+'" type="button" data-id="'+x.id+'" aria-pressed="'+(x.id===h.id)+'"><span class="av'+kh(x.id)+'" style="background:'+x.mau+'" aria-hidden="true">'+x.hinh+'</span><span><b>'+esc(HS.goi(x))+'</b><small>'+(x.lop?'Lớp '+x.lop:'Chưa chọn lớp')+(x.id===h.id?' · đang học':'')+'</small></span></button>'}).join('')+
     (a.length<HS.TOI_DA?'<button class="hs them" type="button" id="b-them">＋ Thêm bé</button>':'');
   $('#the').innerHTML='<div class="dang"><span class="av'+kh(h.id)+'" style="background:'+h.mau+'" aria-hidden="true">'+h.hinh+'</span><div><h2>'+esc(HS.goi(h))+'</h2><p>'+(h.lop?'Đang học lớp '+h.lop:'Chưa chọn lớp. Bấm Sửa để chọn, trang này sẽ gợi ý sổ tay đúng lớp.')+'</p></div><button class="nut sua" type="button" id="b-sua">✏️ Sửa hồ sơ</button></div>'+
@@ -320,6 +351,7 @@ $('#b-sach').onclick=function(){phuHuynh(function(){var a=HS.ds();$('#xs-gi').te
 $('#xs-huy').onclick=function(){dongD($('#dlg-sach'))};
 $('#frm-xs').addEventListener('submit',function(e){e.preventDefault();HS.xoaSach();try{location.hash='#da-xoa-sach'}catch(e2){}location.reload()});
 if(window.OLI)OLI.khiDoi=function(){ve();if(dlg.open)luoi()};
+addEventListener('pageshow',function(e){if(e.persisted)ve()});
 ve();
 if(location.hash==='#sua'){moHop(HS.dang());try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 if(location.hash==='#da-xoa-sach'){tb($('#tb-ph'),'Đã xoá sạch. Oli trở về như lúc mới mở lần đầu.',false);$('#k-ph').scrollIntoView();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}

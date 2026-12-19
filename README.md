@@ -14,6 +14,17 @@ Mở `Ban-gop/index.html` để vào lớp của bé. Chọn lớp ở góc trá
 
 Hai hình dùng dữ liệu mẫu và bộ hình SVG của Oli. Hãy chạy trang để xem bố cục theo kích thước thiết bị, phông chữ và tiến độ thực của từng bé.
 
+## Vườn trí nhớ
+
+Mở [Vườn trí nhớ](Ban-gop/st/vuon.html) từ trang học, từ kết quả của sổ tay hoặc từ [Hồ sơ](Ban-gop/ho-so.html). Chọn lớp, môn, bài cụ thể hoặc để Oli xen kẽ các môn. Mỗi lượt có tối đa 3, 5 hoặc 7 câu chính. Mỗi câu chưa nhớ quay lại một lần ở cuối lượt.
+
+- 990 bài trong 34 sổ dùng bộ sinh câu hỏi của bài gốc. Tách bộ sinh trong một khung cục bộ để giữ nguyên trạng thái trang chính. Cờ vua, Tư duy lập trình và Xưởng thực hành dùng dữ liệu của 184 bài. Riêng 12 mục môn học trong nhóm ứng dụng cũ lớp 3–5 có 36 bài ôn bổ sung và 108 câu riêng. Vườn không nhập điểm cũ của nhóm này.
+- Mỗi bài có một cây. Nhật ký làm bài gốc giúp xếp lịch theo bài. Trong Vườn, nếu trả lời sai, Oli lưu số khởi tạo và vị trí câu để tạo lại vào hôm sau. Chỉ tính lần trả lời đầu của mỗi bài khi đến lịch và đã sang ngày khác. Các khoảng ôn là 1, 3, 7, 14 và 30 ngày theo giờ máy. Nếu sai, giữ cây và hẹn lại sau 1 ngày. Mốc này là lựa chọn thiết kế. Chỉ số bảy ngày ở Hồ sơ đếm số lần đúng ngay trên số lượt ôn cách ngày đến hạn.
+- Một bài trả lời đúng hoặc sửa đúng nhận 1 giọt và 3 XP, tối đa 5 bài mỗi ngày. Giọt mở 6 bạn và các phong cảnh. Lượt ôn không ghi thêm sao, Elo hay số bài hoàn thành. Nút luyện lại câu sai ở kết quả của 34 sổ tay giữ nguyên điểm gốc.
+- Trạng thái `vuon` nằm theo từng hồ sơ, tham gia sao lưu, nhận và xóa hồ sơ. Khóa bài phải ổn định khi thêm dữ liệu. Giữ nguyên thứ tự câu hỏi cũ trong các bộ thẻ tĩnh để có thể tìm lại câu từng sai.
+
+Chạy `node _nguon/tools/build-garden.cjs` sau khi sửa `_nguon/gop/vuon/`. Lệnh chép cả trang học, hồ sơ và mã sổ tay dùng chung sang bản gộp. Chạy các tệp `_nguon/tools/test-garden*.cjs` bằng Node để kiểm tra lịch, câu hỏi, giới hạn thưởng và cách ly hồ sơ.
+
 ## Khám phá và Xưởng thực hành
 
 Mở [Khám phá](Ban-gop/index.html#mo-rong) hoặc [Xưởng thực hành](Ban-gop/xuong/index.html). Đây là phần thực hành của bản gộp. Các sổ tay rời giữ nguyên bài, mã và tiến độ. Trong bản gộp, mỗi sổ tay mở rộng có lối vào xưởng và từng tình huống có liên kết về bài học liên quan.

@@ -9,7 +9,9 @@ const hrefs = () => [...el('#main').innerHTML.matchAll(/href="([^"]+)"/g)].map(m
 const all = new Set();
 for(const key of ['lop-1','lop-2','lop-3','lop-4','lop-5','mo-rong','phong-choi']) {
   route('#'+key);
-  const urls=key==='phong-choi'?hrefs().filter(u=>!u.includes('#choi-')):hrefs().slice(1);
+  assert.equal(hrefs().filter(u=>u.startsWith('st/vuon.html?lop=')).length,1);
+  const subjectUrls=hrefs().filter(u=>!u.startsWith('st/vuon.html?lop='));
+  const urls=key==='phong-choi'?subjectUrls.filter(u=>!u.includes('#choi-')):subjectUrls.slice(1);
   if(key==='phong-choi') assert.equal(hrefs().filter(u=>u.includes('#choi-')).length,4);
   const d=env.DAO[key];
   const expected=key==='phong-choi' ? Object.values(env.GAMES) :

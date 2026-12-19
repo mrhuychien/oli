@@ -1,0 +1,14 @@
+.gr-scene,.gr-plant,.gr-prize{display:block;width:100%;height:auto;overflow:hidden;pointer-events:none}
+@keyframes gr-fly{from{transform:translate(-4px,4px)}to{transform:translate(4px,-4px)}}
+@keyframes gr-clouds{to{transform:translateX(18px)}}
+@keyframes gr-breeze{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes gr-turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:no-preference){
+  .gr-scene .gr-hover{animation:gr-fly 2.7s ease-in-out infinite alternate}
+  .gr-scene>g:nth-of-type(odd) .gr-hover{animation-delay:-2.2s}
+  .gr-scene .gr-drift{animation:gr-clouds 14s ease-in-out infinite alternate}
+  .gr-scene .gr-sway{transform-box:fill-box;transform-origin:50% 100%;animation:gr-breeze 3.2s ease-in-out infinite alternate}
+  .gr-scene>g:nth-of-type(even) .gr-sway{animation-delay:-1.6s}
+  .gr-scene .gr-spin{transform-box:fill-box;transform-origin:center;animation:gr-turn 16s linear infinite}
+  .still .gr-scene g,.gr-scene.still g{animation:none}
+}

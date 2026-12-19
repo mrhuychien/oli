@@ -223,3 +223,13 @@ main { min-width:0; container-type:inline-size }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important }
 }
+.garden-link { display:flex; gap:14px; align-items:center; margin-top:16px; border:2px solid #c8edda; background:#f1fcf4; border-radius:20px; padding:8px 22px 8px 12px; color:#086655; font:800 22px/1.2 var(--display) }
+.garden-link .gr-plant { width:62px; height:62px; flex:none }
+.garden-link small { display:block; color:#3d655b; font:750 15px/1.35 var(--body) }
+.garden-link svg:last-child { margin-left:auto; flex:none; width:23px; height:23px }
+.garden-link:hover { border-color:#5ecea3; background:#e4fbea }
+@container (max-width:420px) {
+  .garden-link { gap:9px; padding:10px 12px 10px 5px; font-size:20px }
+  .garden-link .gr-plant { width:50px; height:50px }
+  .garden-link small { font-size:14px }
+}

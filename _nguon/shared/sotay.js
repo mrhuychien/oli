@@ -76,12 +76,16 @@ function prep(q){q=Object.assign({type:'mc'},q);
   if(q.type==='mc'){const o=q.opts.map((t,i)=>({t:String(t),ok:i===(q.ans||0)}));q.view=q.keep?o:shuffle(o)}
   if(q.type==='order'){const w=q.words.map((x,i)=>({w:x,i:i}));let pool=shuffle(w),g=0;while(pool.map(x=>x.w).join(' ')===q.words.join(' ')&&g++<6)pool=shuffle(w);q.pool=pool;q.put=[]}
   return q}
-function startLuyen(){hush();const qs=(D.luyen(S.b,D.nq||8)||[]).map(prep);S.phase='luyen';S.qs=qs;S.qi=0;S.right=0;S.res=[];
+function startLuyen(retry){hush();
+  // Giữ đề gốc để xếp lại lựa chọn và khôi phục đủ các thẻ từ khi luyện lại.
+  S.retry=!!retry;
+  S.raw=retry?shuffle(retry):(D.luyen(S.b,D.nq||8)||[]);
+  const qs=S.raw.map(prep);S.phase='luyen';S.qs=qs;S.qi=0;S.right=0;S.res=[];
   if(!qs.length){main.innerHTML=head()+'<section class="st-kq"><h2>Bài này chưa có phần luyện tập</h2><div class="st-nav"><a class="st-btn sub" style="flex:1" href="#cd-'+S.b.cd.i+'">Về danh sách bài</a></div></section>';return}
   drawQ()}
 function drawQ(){const q=S.qs[S.qi],n=S.qs.length;S.locked=false;S.ink=0;
   let h=head()+'<div class="st-bar" role="progressbar" aria-label="Số câu đã làm" aria-valuenow="'+S.qi+'" aria-valuemin="0" aria-valuemax="'+n+'"><i style="width:'+(S.qi/n*100)+'%"></i></div>';
-  h+='<section class="st-q"><span class="tag">Câu '+(S.qi+1)+'/'+n+(q.tag?' · '+esc(q.tag):'')+'</span><button class="st-say" type="button" aria-label="Nghe đọc câu hỏi">🔈</button><div class="qt'+(q.q.length>70?' long':'')+'">'+esc(q.q)+'</div>'+(q.vis?'<div class="st-vis">'+q.vis+'</div>':'')+'</section>';
+  h+='<section class="st-q"><span class="tag">'+(S.retry?'Luyện lại · ':'')+'Câu '+(S.qi+1)+'/'+n+(q.tag?' · '+esc(q.tag):'')+'</span><button class="st-say" type="button" aria-label="Nghe đọc câu hỏi">🔈</button><div class="qt'+(q.q.length>70?' long':'')+'">'+esc(q.q)+'</div>'+(q.vis?'<div class="st-vis">'+q.vis+'</div>':'')+'</section>';
   if(q.type==='mc'){const long=q.view.some(o=>o.t.length>13||o.t.split(/[ \t\n]+/).some(w=>w.length>9));h+='<div class="st-opts '+(long?'one':'two')+'">'+q.view.map((o,i)=>'<button class="st-opt" type="button" data-act="opt" data-i="'+i+'"><span class="L">'+'ABCD'[i]+'</span><span class="T">'+esc(o.t)+'</span></button>').join('')+'</div>'}
   else if(q.type==='order')h+='<div class="st-line" id="st-line"></div><div class="st-bank" id="st-bank"></div>';
   else if(q.type==='trace')h+='<div class="st-trace" id="st-trace"><div class="g" id="st-g">'+esc(q.glyph)+'</div><canvas></canvas></div><div class="st-nav" style="margin-top:12px"><button class="st-btn sub" type="button" data-act="clear">🧽 Xoá</button><button class="st-btn go" type="button" data-act="traced">Con viết xong rồi ✓</button></div>';
@@ -91,7 +95,7 @@ function drawQ(){const q=S.qs[S.qi],n=S.qs.length;S.locked=false;S.ink=0;
 function sayQ(){const q=S.qs[S.qi];if(!q)return;if(q.en){say(q.en,{lang:'en'});return}if(LANG!=='vi')return;let t=q.say||q.q;
   if(q.type==='mc'&&q.view.every(o=>o.t.length<26&&!/^[<>=]$/.test(o.t)&&/[a-zà-ỹ0-9]/i.test(o.t)))t+='. '+q.view.map((o,i)=>'ABCD'[i]+': '+o.t).join('. ');
   say(t)}
-function finish(ok,ansText){const q=S.qs[S.qi];S.locked=true;S.res.push(ok);if(ok)S.right++;if(window.OLI&&OLI.cau)OLI.cau(ok);
+function finish(ok,ansText){const q=S.qs[S.qi];S.locked=true;S.res.push(ok);if(ok)S.right++;if(!S.retry&&window.OLI&&OLI.cau)OLI.cau(ok);
   const fb=$('#st-fb'),last=S.qi>=S.qs.length-1;
   $('.st-bar').setAttribute('aria-valuenow',S.qi+1);
   $('.st-bar i').style.width=((S.qi+1)/S.qs.length*100)+'%';
@@ -114,9 +118,22 @@ function initTrace(q){const box=$('#st-trace'),cv=box.querySelector('canvas'),g=
   cv.onpointerdown=e=>{if(S.locked)return;down=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}const p=pos(e);lx=p[0];ly=p[1];ctx.beginPath();ctx.arc(lx,ly,5.5,0,7);ctx.fill();S.ink+=4;e.preventDefault()};
   cv.onpointermove=e=>{if(!down)return;const p=pos(e);ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p[0],p[1]);ctx.stroke();S.ink+=Math.hypot(p[0]-lx,p[1]-ly);lx=p[0];ly=p[1];e.preventDefault()};
   cv.onpointerup=cv.onpointercancel=()=>{down=false}}
-function drawKq(){hush();S.phase='kq';const n=S.qs.length,r=S.right,st=r/n>=.9?3:r/n>=.6?2:1,cu=P.s[S.b.id]||0;if(st>cu)P.s[S.b.id]=st;save();if(window.HS&&HS.log)HS.log(D.key,S.b.id,r,n,st,cu);top(S.b.cd.ten,'cd-'+S.b.cd.i);
-  const nx=ALL[S.b.ix+1],loi=st===3?'Tuyệt vời!':st===2?'Giỏi lắm!':'Cố gắng thêm nhé!';
-  main.innerHTML=head()+'<section class="st-kq"><img src="'+(window.OLI_TRANG?'../oli-sprout.svg':'img/bk-'+(st===3?'trophy':st===2?'cheer':'idea')+'.webp')+'"  alt=""><h2>'+loi+'</h2><div class="sao" aria-label="'+st+' sao">'+saoHTML(st)+'</div><p>Đúng <b>'+r+'/'+n+'</b> câu</p><div class="st-nav"><button class="st-btn sub" type="button" data-act="again">🔁 Làm lại</button>'+(nx?'<a class="st-btn go" href="#bai-'+nx.id+'">Bài tiếp theo ▶</a>':'')+'</div><div class="st-nav" style="margin-top:12px"><a class="st-btn sub" style="flex:1" href="#cd-'+S.b.cd.i+'">Về danh sách bài</a></div></section>';
+function drawKq(){hush();S.phase='kq';
+  const n=S.qs.length,r=S.right,st=r/n>=.9?3:r/n>=.6?2:1,cu=P.s[S.b.id]||0;
+  if(!S.retry){
+    if(st>cu)P.s[S.b.id]=st;
+    save();if(window.HS&&HS.log)HS.log(D.key,S.b.id,r,n,st,cu);
+  }
+  top(S.b.cd.ten,'cd-'+S.b.cd.i);
+  const nx=ALL[S.b.ix+1],loi=S.retry?(r===n?'Con đã làm đúng hết rồi!':'Mình thử lại nhé!'):st===3?'Tuyệt vời!':st===2?'Giỏi lắm!':'Cố gắng thêm nhé!';
+  S.missed=S.raw.filter((q,i)=>!S.res[i]&&q.type!=='trace');
+  const garden=window.OLI_TRANG?.st&&window.HS;
+  main.innerHTML=head()+'<section class="st-kq"><img src="'+(window.OLI_TRANG?'../oli-sprout.svg':'img/bk-'+(st===3?'trophy':st===2?'cheer':'idea')+'.webp')+'" alt=""><h2>'+loi+'</h2>'+
+    (S.retry?'<p>Lượt luyện lại · Giữ nguyên số sao</p>':'<div class="sao" aria-label="'+st+' sao">'+saoHTML(st)+'</div>')+
+    '<p>Đúng <b>'+r+'/'+n+'</b> câu</p>'+
+    (garden&&S.missed.length?'<div class="st-nav"><button class="st-btn" type="button" data-act="retry">Luyện lại '+S.missed.length+' câu sai</button></div>':'')+
+    (garden?'<div class="st-nav"><a class="st-btn sub" style="flex:1" href="vuon.html#bai-'+esc(D.key)+'~'+S.b.id+'">🌱 Vào Vườn trí nhớ</a></div>':'')+
+    '<div class="st-nav"><button class="st-btn sub" type="button" data-act="again">🔁 Làm lại cả bài</button>'+(nx?'<a class="st-btn go" href="#bai-'+nx.id+'">Bài tiếp theo ▶</a>':'')+'</div><div class="st-nav" style="margin-top:12px"><a class="st-btn sub" style="flex:1" href="#cd-'+S.b.cd.i+'">Về danh sách bài</a></div></section>';
   scrollTo(0,0);beep(st===3?[523,659,784,1047]:[523,659],.16);if(P.read&&LANG==='vi')say(loi+' Con làm đúng '+r+' trên '+n+' câu.')}
 
 /* Nạp trò chơi theo yêu cầu. Hộp thoại giữ nguyên bài và lượt luyện bên dưới. */
@@ -155,12 +172,13 @@ main.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-ph]
     case 'prev':if(S.i>0){S.i--;drawHoc()}break;
     case 'next':if(S.i<S.cards.length-1){S.i++;drawHoc()}break;
     case 'luyen':case 'again':startLuyen();break;
+    case 'retry':if(S.phase==='kq'&&S.missed.length)startLuyen(S.missed);break;
     case 'opt':answer(+t.dataset.i);break;
     case 'chip':chip(+t.dataset.k,false);break;
     case 'unchip':chip(+t.dataset.k,true);break;
     case 'clear':{const cv=main.querySelector('.st-trace canvas');if(cv&&!S.locked){cv.getContext('2d').clearRect(0,0,cv.width,cv.height);S.ink=0}break}
     case 'traced':if(S.locked)break;if(S.ink<160){$('#st-fb').innerHTML='<div class="st-fb no"><b>Con hãy đặt tay lên chữ mờ và tô theo nhé!</b></div>';break}finish(true,'');break;
-    case 'nextq':if(S.qi<S.qs.length-1){S.qi++;drawQ()}else drawKq();break}
+    case 'nextq':if(S.phase!=='luyen'||!S.locked)break;if(S.qi<S.qs.length-1){S.qi++;drawQ()}else drawKq();break}
 });
 function route(){hush();const h=location.hash.slice(1);let m;
   if((m=/^choi-(\d+)-(race|reveal|train|pairs)$/.exec(h))&&BAI[m[1]]){

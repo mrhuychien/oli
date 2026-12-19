@@ -153,6 +153,17 @@
     $('#mg-launch').innerHTML=gameShelf(HS.dang());
     $('#'+e.target.id).focus({preventScroll:true});
   });
+  function garden(h) {
+    if (!window.OliGarden || !window.GardenArt) return '';
+    const G=OliGarden, state=G.read(h.id), day=G.today();
+    const within=G.list(state).filter(x=>G.inGrade(x.book,grade));
+    const due=within.filter(x=>x.p.due<=day).length;
+    const tried=state.days[day]?.tried || 0;
+    const note=due ? due+' bài đến lượt ôn' : tried ? 'Hôm nay em đã ôn '+tried+' bài' :
+      within.length ? 'Xem cây và lịch ôn của em' : 'Ôn 3 câu để gieo mầm đầu tiên';
+    return '<a class="garden-link" href="st/vuon.html?lop='+grade+'">'+GardenArt.plant(within[0]?.p.stage||1,2)+
+      '<span>Vườn trí nhớ<small>'+note+'</small></span>'+art('next')+'</a>';
+  }
   function render() {
     const h = HS.dang(), s = OLI.trangThai();
     const hash = location.hash==='#subjects' ? (page && page!=='learn' ? page : 'lop-'+(grade || gradeOf(h))) : location.hash.slice(1);
@@ -169,7 +180,7 @@
     document.title = (learn?'Lớp '+grade:play?'Phòng chơi':'Khám phá')+' · Oli';
     $('#main').classList.toggle('compact',compact);
     $('#main').innerHTML = (play?'<section id="mg-launch" class="mg-launch">'+gameShelf(h)+'</section>':banner(h, learn ? items.concat(CHUNG,chess) : [workshop,code,...items,chess], s))+
-      '<div id="subjects" class="heading" tabindex="-1"><h2>'+label+'</h2><button class="view-mode" type="button" data-mode></button></div>'+
+      garden(h)+'<div id="subjects" class="heading" tabindex="-1"><h2>'+label+'</h2><button class="view-mode" type="button" data-mode></button></div>'+
       group(subjects)+(learn?'<h2 class="extra">Năng khiếu và trải nghiệm</h2>'+group(CHUNG):'');
     updateMode();
     sidebar(s);
