@@ -14,7 +14,7 @@
   const stars=n=>`<span class="stars" aria-label="${n} sao">${art('star').repeat(n)}</span>`;
   const link=l=>'#bai-'+l.id;
   const button=(a,text,cls='')=>`<button data-action="${a}" class="btn ${cls}">${text}</button>`;
-  const paths=['#co-ban','#chien-thuat','#nang-cao','#sieu-nang-cao','#kien-tuong','#dai-kien-tuong'];
+  const paths=['#co-ban','#chien-thuat','#nang-cao','#sieu-nang-cao','#kien-tuong','#dai-kien-tuong','#phong-thu'];
   const roadmap=level=>paths[level] || '#lo-trinh';
   const goals=[
     'Đặt quân đúng, thoát chiếu và nhận ra khi nào ván cờ kết thúc.',
@@ -22,9 +22,11 @@
     'Tính trước nước đáp, từ cuộc đua tốt đến chiếu hết trong ba nước.',
     'Cứu hòa khi kém quân và ép chiếu hết trong bốn đến năm nước.',
     'Đọc thế cờ và chọn kế hoạch qua 12 ván kinh điển từ 1852 đến 2013.',
-    'Giải cờ thế, so sánh các cách phong quân và tính chuỗi chiếu tới bảy nước.'
+    'Giải cờ thế, so sánh các cách phong quân và tính chuỗi chiếu tới bảy nước.',
+    'Thử tấn công rồi đổi vai. Đỡ mọi đòn chiếu hết ở ngay lượt kế của đối thủ.'
   ];
   const band=i=>'tone-'+i;
+  const stageName=i=>C.levels[i].topic?'Chuyên đề':'Chặng '+(i+1);
   let board,pos,session,task,game,flipped,last,hint,feedback,busy,timer,done,award;
   let match={level:1,side:'w',local:false};
   function stats() {
@@ -65,7 +67,7 @@
       const done=lessons.filter(C.score).length;
       return `<section class="stage ${band(i)}" data-level="${i}">
         <div class="level-title">${piece(icon)}
-          <div><span class="cap">Chặng ${i+1} · ${done}/${lessons.length} bài</span><h2>${name}</h2></div>
+          <div><span class="cap">${stageName(i)} · ${done}/${lessons.length} bài</span><h2>${name}</h2></div>
         </div>
         <div class="aim"><span>${goals[i]}</span><a href="#on-${i+1}">Ôn 5 câu ${art('right')}</a></div>
         <div class="list">${lessons.map((l,j)=>`<a href="${link(l)}" class="row ${C.score(l)?'passed':l.id===active.id?'pending':''}">
@@ -75,7 +77,7 @@
     }).join('');
     main.innerHTML=`<section class="hero${index===5?' grand-hero':index===4?' legend-hero':index===3?' elite-hero':''}">
         <div class="copy"><h1>${featured?.name || 'Cờ vua cùng Oli'}</h1>
-          <p>${featured?'Chặng '+(index+1)+' · '+featured.lessons.length+' bài · '+featured.lessons.reduce((n,l)=>n+l.tasks.length,0)+' thử thách':total+' bài học · '+tasks+' thử thách trên bàn cờ'}</p>
+          <p>${featured?stageName(index)+' · '+featured.lessons.length+' bài · '+featured.lessons.reduce((n,l)=>n+l.tasks.length,0)+' thử thách':total+' bài học · '+tasks+' thử thách trên bàn cờ'}</p>
           <a class="btn primary" href="${link(active)}">${C.score(active)?'Ôn lại':(featured ? C.last===active.id : count || C.last)?'Học tiếp':'Bắt đầu học'}${art('next')}</a>
         </div>${landscape()}
       </section>
@@ -132,9 +134,9 @@
     board=new B($('#board'),{warn,play,promote});
   }
   function paint(){
-    board.paint({pos,flip:flipped,last,hint,locked:busy || !!done,tap:!!task?.q.squares});
+    board.paint({pos,flip:flipped,last,hint,locked:busy || !!done || !!task?.trial,tap:!!task?.q.squares});
     const replay=done && task && task.cursor<task.steps.length-1;
-    const turn=replay?'Xem lại':task?.q.squares?'Chạm vào một ô':done?(session?'Đã giải đúng':'Kết thúc ván'):
+    const turn=task?.trial?(task.trial.end?'Chiếu hết':'Nước thử'):replay?'Xem lại':task?.q.squares?'Chạm vào một ô':done?(session?'Đã giải đúng':'Kết thúc ván'):
       (busy?'Oli đang nghĩ…':names[pos.turn]+' đi'+(R.check(pos)?' · Đang bị chiếu':''));
     $('#turn').innerHTML=piece((task?.q.squares ? task.side:pos.turn)==='w'?'P':'p')+turn;
   }
@@ -198,7 +200,7 @@
       $('.now')?.classList.add('filled');
       controls.innerHTML=`<section class="answer" role="status">
         <h2>${art('check')}${award?(session.quiz?'Đã ôn xong!':'Hoàn thành bài học!'):'Đúng rồi!'}</h2>
-        <p>${q.why}</p>
+        <p>${q.after?.[last] || q.why}</p>
         ${session.quiz&&award?`<div class="study-result">Tự giải ${award.right}/5 · ${award.repeat.length?'Nên luyện lại':'Đã tự giải cả năm câu!'}
           ${award.repeat.map(({origin})=>`<a href="${link(origin)}">${origin.title} →</a>`).join('')}</div>`:award?`<div class="prize">${stars(award.rating)}<b>+${award.xp} XP</b><span>Tự giải ${award.right}/${l.tasks.length} câu</span></div>`:''}</section>
         ${task.steps.length>2?`<div id="playback">${q.history?`<div class="jumps"><button data-action="firstMove">Đầu ván</button><button data-action="startTask">Đề bài</button><button data-action="lastMove">Lời giải</button></div>`:''}<div class="caption"></div><div class="replay">
@@ -217,7 +219,7 @@
       const progress=task.total>1?`<div class="analysis-line"><b>Nước ${Math.min(task.total,Math.ceil(task.steps.length/2))}/${task.total}</b><span>${q.checksOnly?'Chiếu liên tiếp':q.mateIn?'Chiếu hết bắt buộc':q.history?'Theo ván gốc':'Biến mẫu'}</span></div>`:'';
       controls.innerHTML=`${progress}<div id="comment" role="status"></div>
         <div class="actions">${button('retry','Làm lại')+button('hint',bulb+(task.seen?(q.squares?'Chỉ ô đúng':'Chỉ nước đi'):'Gợi ý'),'soft')}</div>
-        <p class="help">${q.squares?'Chạm ô đúng để trả lời.':'Chọn quân rồi chạm ô đích. Các chấm tròn chỉ nước đi hợp lệ.'}</p>
+        <p class="help">${q.defend?'Mọi nước tránh được chiếu hết ngay lượt đáp đều được tính.':q.squares?'Chạm ô đúng để trả lời.':'Chọn quân rồi chạm ô đích. Các chấm tròn chỉ nước đi hợp lệ.'}</p>
         ${!q.squares&&!busy?`<p class="help"><button class="try-line" data-action="explore">Đấu thử từ đây</button> · Tính là dùng trợ giúp</p>`:''}`;
       notice();
     }
@@ -232,7 +234,7 @@
   function hintLesson(){
     task.assisted=true;
     if(task.seen){
-      hint=task.lines[0][0];
+      hint=task.q.prefer || task.lines[0][0];
       feedback={kind:'tip',text:B.describe(pos,hint)+'. Em thử làm theo trên bàn cờ nhé.'};
     }else{
       task.seen=true;
@@ -240,11 +242,43 @@
     }
     practice();
   }
+  // Xem lại đúng hai nước trên bàn. Nước thử không tham gia biên bản bài giải.
+  function showTrial(end) {
+    const t=task.trial;
+    t.end=end;
+    const start=task.pos, tried=R.move(start,t.move);
+    pos=end?R.move(tried,t.reply):tried;
+    last=end?t.reply:t.move;
+    hint='';
+    paint();
+    const controls=$('#controls');
+    controls.innerHTML=`<section class="answer counter" role="status">
+        <h2>${end?'Vua bị chiếu hết':'Sau nước em thử'}</h2>
+        <p>${names[start.turn]} đi ${B.describe(start,t.move)}. ${end?names[tried.turn]+' đáp '+B.describe(tried,t.reply)+' và chiếu hết.':'Em thấy đối thủ có thể chiếu hết ở đâu không?'}</p>
+      </section><div class="actions">${button('trial',end?'Xem nước đi':'Xem nước đáp')+button('returnToTask','Thử cách khác','primary')}</div>`;
+    const btn=controls.querySelector('[data-action="trial"]');
+    btn.focus({preventScroll:true});
+    btn.scrollIntoView({block:'nearest'});
+  }
+  function returnToTask(){
+    task.trial=null;
+    pos=task.pos;
+    feedback=null;
+    last='';
+    practice();
+    $('#board .sq[tabindex="0"]')?.focus({preventScroll:true});
+    $('#board').scrollIntoView({block:'nearest'});
+  }
   function play(m){
     if(busy || done || (m.length>2 && !R.legal(pos).includes(m))) return;
     if(game) return gameMove(m);
     const result=C.step(task,m);
     if(result.wrong){
+      if(result.counter){
+        task.assisted=true;
+        task.trial={move:m,reply:result.counter};
+        return showTrial(true);
+      }
       const trap=task.q.traps?.[m];
       const alternative=trap && R.move(pos,m);
       if(!alternative || !R.check(alternative) || R.legal(alternative).length)task.assisted=true;
@@ -507,9 +541,9 @@
     $('#match').setAttribute('aria-current',hash==='#dau-tap'?'page':'false');
     stats();
     $('#elo').setAttribute('aria-current',hash==='#elo'?'page':'false');
-    const drill=/^#on-([1-6])$/.exec(hash);
+    const drill=/^#on-([1-9]\d*)$/.exec(hash);
     if(lesson){session=C.start(lesson);prepare()}
-    else if(drill)quiz(+drill[1]-1);
+    else if(drill && C.levels[+drill[1]-1])quiz(+drill[1]-1);
     else if(hash==='#dau-tap')lobby();
     else if(hash==='#elo')arena();
     else map();
@@ -517,7 +551,8 @@
     scrollTo(0,0);
   }
   const actions={
-    explore,restore,rated,
+    explore,restore,rated,returnToTask,
+    trial:()=>showTrial(!task.trial.end),
     pause:()=>{arena();scrollTo(0,0)},
     resign:()=>{if(game?.rated&&!done)popup('Xin thua ván này?',`<p>Kết quả thua sẽ được tính vào Elo Oli.</p><div class="actions">${button('close','Chơi tiếp')+button('confirmLoss','Xin thua','primary')}</div>`)},
     confirmLoss:()=>{dialog.close();if(game?.rated&&!done)finishRated(0,'Em đã xin thua.')},

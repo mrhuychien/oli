@@ -25,10 +25,10 @@ function run(){
   }
   assert.equal(tasks.size,0);
 }
-assert.equal(lessons.length,36);
-assert.equal(env.OliCodeBook.b.length,36);
-assert.match(el('main').innerHTML,/0\/36 bài/);
-assert.equal(new Set(lessons.flatMap(l=>l.maps)).size,49);
+assert.equal(lessons.length,48);
+assert.equal(env.OliCodeBook.b.length,48);
+assert.match(el('main').innerHTML,/0\/48 bài/);
+assert.equal(new Set(lessons.flatMap(l=>l.maps)).size,85);
 for(const [idx,l] of lessons.entries()){
   const [id,title]=env.OliCodeBook.b[idx];
   assert.equal(l.id,id);assert.equal(l.title,title);
@@ -39,6 +39,16 @@ for(const [idx,l] of lessons.entries()){
   assert.equal(M.encode(p.m),l.demo[0]);
   assert.equal(M.encode(p.a),l.demo[1]);
 }
+// Các bài kiểm thử đều yêu cầu so sánh trường hợp đạt với hai trường hợp trượt.
+for(const l of lessons.filter(l=>l.u===6)){
+  const starter=M.grade(l,prog(...l.start));
+  assert.deepEqual(starter.trials.map(t=>!t.error),[true,false,false],l.id);
+}
+for(const l of lessons.filter(l=>l.u===7)){
+  const result=M.grade(l,prog(...l.demo));
+  assert(result.trials.every(t=>t.used.has('T')),l.id);
+  assert.equal(new Set(result.trials.map(t=>t.frames.length)).size,3,l.id);
+}
 assert(!M.check(prog('A','2(A)')));
 assert(!M.check(prog('2(3(4(2(2(R)))))')));
 assert(!M.check(prog('R'.repeat(49))));
@@ -47,6 +57,16 @@ assert.throws(()=>M.parse('?R(U)'));
 assert(!M.grid('F'.repeat(36)));
 const map=lessons[0].maps[0];
 assert.match(M.run(map,prog('A')).error,/trống/);
+assert.match(M.run(map,prog('T()')).error,/trống/);
+assert.match(M.run(map,prog('T(?D(D:))')).error,/nguyên ô/);
+assert.match(M.run(map,prog('T(RL)')).error,/nguyên ô/);
+assert.match(M.run(map,prog('T(+)')).error,/240/);
+assert.equal(M.run(map,prog('T(+)')).frames.length,241);
+assert.equal(M.run(map,prog('RRT(U)')).error,''); // Đã đến cờ trước lượt đầu.
+assert.match(M.run(map,prog('T(RRR)')).error,/nước/); // Chỉ xét cờ ở đầu lượt.
+assert.throws(()=>M.parse('T(R'));
+assert.deepEqual(M.grade(lessons[42],prog('T(R)')).trials.map(t=>t.frames.filter(f=>f.block?.op==='R').length),[2,3,5]);
+
 assert.match(M.run(map,prog('2()')).error,/trống/);
 assert.match(M.run(map,prog('6(6(6(6(+))))')).error,/240/);
 assert.match(M.run('.....SF'+'#'.repeat(29),prog('R')).error,/ngoài/);
@@ -68,7 +88,7 @@ assert.equal(xp(),first);
 const home=load('index.html',memory);
 home.route('#mo-rong');
 assert.match(home.el('#main').innerHTML,/lap-trinh\/index.html#bai-dao-1-2/);
-assert.match(home.el('#main').innerHTML,/1 \/ 36 bài/);
+assert.match(home.el('#main').innerHTML,/1 \/ 48 bài/);
 const hs=load('ho-so.html',memory);
 assert.match(hs.el('#tiep').innerHTML,/lap-trinh\/index.html#bai-dao-1-2/);
 assert.match(hs.el('#so').innerHTML,/Tư duy lập trình/);
@@ -88,6 +108,39 @@ click('tab','m');click('add','A');click('add','A');run();
 assert.equal(saved()['dao-5-1'],2);
 goto('6-6');click('hint');click('demo');run();
 assert.equal(saved()['dao-6-6'],1);
+goto('7-2');
+const beforeTest=xp();
+click('test');
+assert.match(el('dialog').innerHTML,/Đúng đường 1\/3/);
+assert.match(el('dialog').innerHTML,/còn sao/);
+click('inspect',1);
+assert.match(el('#status').textContent,/còn sao/);
+assert.match(el('#actions').innerHTML,/Sửa lệnh/);
+const finalStep=el('#status').textContent;
+click('back');assert.notEqual(el('#status').textContent,finalStep);
+click('forward');assert.equal(el('#status').textContent,finalStep);
+click('stop');
+assert.equal(xp(),beforeTest);
+goto('7-6');
+assert.match(el('#palette').innerHTML,/data-i="\+"/);
+click('tab','a');click('add','-');click('test');
+assert.equal(saved()['dao-7-6'],3);
+click('close');
+goto('8-1');
+assert.match(el('#palette').innerHTML,/Đến cờ/);
+click('remove',0);click('add','T');click('add','R');click('out');
+assert.equal(draft('dao-8-1').m,'T(R)');
+run();assert.equal(saved()['dao-8-1'],3);
+click('close');click('stop');
+const earned=xp();
+click('test');assert.equal(xp(),earned);click('close');
+goto('8-3');click('test');click('inspect',0);
+assert.match(el('#status').textContent,/nguyên ô/);
+click('stop');
+goto('8-6');click('hint');click('demo');click('test');
+assert.equal(saved()['dao-8-6'],1);
+assert.match(el('dialog').innerHTML,/Về lộ trình/);
+click('close');
 goto('6-1');click('add','+');click('run');
 route('#xuong');assert.equal(tasks.size,0);
 const before=xp();
@@ -104,12 +157,29 @@ assert.match(reload.el('#size').textContent,/1 \/ 5/);
 const copy=hs.env.HS.xuat(owner);
 assert(copy.dl.codework);
 const restored=hs.env.HS.nhap(copy).hoSo;
+assert.equal(hs.env.HS.doc(restored.id,'codework',{})['dao-8-1'].m,'T(R)');
+assert.equal(hs.env.HS.doc(restored.id,'codework',{})['dao-8-6'].a,'+?L(LD:DL)');
 assert.equal(hs.env.HS.doc(restored.id,'codework',{}).xuong.map,draft('xuong').map);
 assert.equal(hs.env.HS.doc(restored.id,'bk.lap-trinh',{}).s['dao-1-1'],3);
 const other=env.HS.them({ten:'Hai',lop:3});
 env.HS.chon(other.id);
 const second=load(url,memory);
-assert.match(second.el('main').innerHTML,/0\/36 bài/);
+assert.match(second.el('main').innerHTML,/0\/48 bài/);
 assert.equal(second.env.OLI.trangThai().xp,0);
 assert.equal(second.env.HS.doc(other.id,'codework',null),null);
-console.log('OK · 36 bài · 49 bản đồ · chạy từng bước, sửa lỗi, đa bản đồ, điểm, xưởng, hồ sơ và sao lưu');
+// Thử hết 12 bài mới trong giao diện với cùng một hồ sơ, không ảnh hưởng hồ sơ cũ.
+const solve=load(url),attempt=act=>solve.click('document',{act});
+for(const l of lessons.slice(36)){
+  solve.route('#bai-'+l.id);
+  assert.doesNotMatch(solve.el('main').innerHTML,/undefined|NaN/);
+  assert.equal(solve.el('#maps').innerHTML.match(/data-act="map"/g).length,3);
+  assert.equal(solve.el('#palette').innerHTML.includes('data-i="T"'),l.u===7);
+  assert.match(solve.el('#actions').innerHTML,/Thử nhanh/);
+  attempt('hint');attempt('demo');attempt('test');
+  assert.equal(solve.el('#status').className,'good',l.id);
+  assert.match(solve.el('dialog').innerHTML,/Đến đích rồi!/);
+  attempt('close');
+}
+solve.route('#lo-trinh');
+assert.match(solve.el('main').innerHTML,/12\/48 bài/);
+console.log('OK · 48 bài · 85 bản đồ · chạy từng bước, xem lại lỗi, thử nhanh, lặp đến cờ, điểm, xưởng, hồ sơ và sao lưu');

@@ -7,7 +7,7 @@ const {load,read} = require('./fixture-oli.cjs');
 const memory = new Map();
 function open(storage=memory) {
   const {env} = load('index.html',storage);
-  for (const name of ['rules','basics','tactics','master','elite','legends','grand','answers','course']) {
+  for (const name of ['rules','basics','tactics','master','elite','legends','grand','defense','answers','course']) {
     const filename = 'co-vua/'+name+'.js';
     vm.runInContext(read(filename),env,{filename});
   }
@@ -16,7 +16,8 @@ function open(storage=memory) {
 
 const env = open();
 const {OliRules:R,OliCourse:C,HS,OLI,OliChessBook:book} = env;
-assert.equal(C.levels.length,6);
+assert.equal(C.levels.filter(l=>!l.topic).length,6);
+assert.equal(C.levels.find(l=>l.topic).lessons.length,8);
 assert.equal(C.levels[3].lessons.length,12);
 assert.ok(C.levels.every(level=>level.lessons.length));
 assert.deepEqual(Array.from(book.b,b=>b[0]),Array.from(C.lessons,l=>l.id));
@@ -29,12 +30,34 @@ assert.equal(xp(),0);
 assert.equal(C.resume(),C.lessons[0]);
 
 // Thử mọi nhánh, cả đáp án thay thế và nước đáp của đối thủ.
-let tasks=0, variants=0, replies=0, wrongMoves=0;
+let tasks=0, variants=0, replies=0, wrongMoves=0, saves=0, counters=0;
 function solve(session) {
   const {q,lines} = C.task(session);
   const label = session.l.id+'-'+session.prior.length;
   assert.ok(q.prompt && q.hint && q.why && lines.length,label);
   tasks++;
+  if(q.defend){
+    const state=C.task(session);
+    for(const m of [q.prefer,...Object.keys(q.after||{})].filter(Boolean)){
+      assert(lines.some(line=>line[0]===m),label+' · gợi ý '+m);
+    }
+    for(const m of R.legal(state.pos)){
+      const after=R.move(state.pos,m);
+      const mates=R.legal(after).filter(reply=>{
+        const end=R.move(after,reply);
+        return R.check(end)&&!R.legal(end).length;
+      });
+      const verdict=C.step(state,m);
+      // Mọi đáp án tránh được chiếu hết đều đúng. Mọi lời phản bác phải chiếu hết thật.
+      if(mates.length){
+        assert(verdict.wrong && mates.includes(verdict.counter),label+' '+m);
+        counters++;
+      }else{
+        assert(verdict.complete && !verdict.wrong && !verdict.reply,label+' '+m);
+        saves++;
+      }
+    }
+  }
   for (const line of lines) {
     variants++;
     const state = C.task(session);
@@ -103,7 +126,7 @@ for (const l of C.lessons) {
     }
   }
 }
-assert.ok(wrongMoves && replies);
+assert.ok(wrongMoves && replies && saves && counters);
 assert.equal(Object.keys(progress(first).s).length,C.lessons.length);
 assert.equal(C.resume(),C.lessons[0]);
 assert.equal(OLI.trangThai().day.n,C.lessons.length);
@@ -195,4 +218,4 @@ for (let loop=1;loop<=4;loop++) {
   if (loop<4) assert.equal(C.outcome(pos,keys),'');
 }
 assert.match(C.outcome(pos,keys),/5 lần/);
-console.log('OK · 6 cấp ·',C.lessons.length,'bài ·',tasks,'thử thách ·',variants,'lời giải ·',replies,'nước đáp · 2 hồ sơ · sao lưu, XP và kết quả ván');
+console.log('OK · 6 cấp và chuyên đề phòng thủ ·',C.lessons.length,'bài ·',tasks,'thử thách ·',variants,'lời giải ·',replies,'nước đáp ·',saves,'cách đỡ ·',counters,'phản đòn · 2 hồ sơ · sao lưu, XP và kết quả ván');

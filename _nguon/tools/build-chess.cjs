@@ -4,10 +4,29 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const src = path.join(__dirname,'../gop/co-vua');
 const out = path.resolve(process.argv[2] || path.join(__dirname,'../../Ban-gop'),'co-vua');
 const R = require(src+'/rules.js'), solve = require('./chess-mate.cjs');
-for (const name of ['basics','tactics','master','elite','legends','grand']) require(src+'/'+name+'.js');
-const levels = [OliBasics,OliTactics,OliMaster,OliElite,OliLegends,OliGrand];
+for (const name of ['basics','tactics','master','elite','legends','grand','defense']) require(src+'/'+name+'.js');
+const levels = [OliBasics,OliTactics,OliMaster,OliElite,OliLegends,OliGrand,OliDefense];
 const book = {t:'Cờ vua',k:'co-vua',u:'co-vua/index.html',m:'#00a586',n:'chung',b:[]};
-const answers = {};
+const answers = {}, counters = {};
+// Bài phòng thủ chỉ xét nguy cơ chiếu hết ở lượt đáp ngay sau nước đi.
+// Với mỗi cách đỡ sai, ghi một nước phản đòn thật để trẻ xem trên bàn.
+function mateReply(p) {
+  return R.legal(p).find(m=>{
+    const next=R.move(p,m);
+    return R.check(next) && !R.legal(next).length;
+  });
+}
+function defend(p,label) {
+  assert(mateReply({...p,turn:p.turn==='w'?'b':'w'}),label+' · không có đòn chiếu hết');
+  const safe=[], replies=counters[label]={};
+  for (const m of R.legal(p)) {
+    const reply=mateReply(R.move(p,m));
+    if (reply) replies[m]=reply;
+    else safe.push([m]);
+  }
+  assert(Object.keys(replies).length,label+' · không có nước sai');
+  return safe;
+}
 let total=0;
 for (const lesson of levels.flat()) {
   assert.match(lesson.id,/^[a-z0-9-]{1,20}$/);
@@ -34,12 +53,12 @@ for (const lesson of levels.flat()) {
       assert.equal(R.fen(at),t.fen);
       assert.equal(at.fullmove,t.from);
     }
-    assert.equal([t.squares,t.accept,t.lines,t.mate,t.mateIn].filter(Boolean).length,1,label);
+    assert.equal([t.squares,t.accept,t.lines,t.mate,t.mateIn,t.defend].filter(Boolean).length,1,label);
     if (t.squares) {
       assert(t.squares.length && t.squares.every(s=>/^[a-h][1-8]$/.test(s)),label);
       continue;
     }
-    const lines = t.mateIn || t.mate ? answers[label]=solve(p,t.mateIn || 1,t.checksOnly) : t.lines || t.accept.map(m=>[m]);
+    const lines = t.defend ? answers[label]=defend(p,label) : t.mateIn || t.mate ? answers[label]=solve(p,t.mateIn || 1,t.checksOnly) : t.lines || t.accept.map(m=>[m]);
     assert(lines.length,label);
     const replies = new Map();
     for (const line of lines) {
@@ -69,6 +88,7 @@ for (const lesson of levels.flat()) {
 }
 fs.cpSync(src,out,{recursive:true});
 for (const [file,name,obj] of [['book','OliChessBook',book],['answers','OliMates',answers]]) {
-  fs.writeFileSync(path.join(out,file+'.js'),'// Tự tạo bởi build-chess.cjs\nglobalThis.'+name+' = '+JSON.stringify(obj)+';\n');
+  const extra=file==='answers'?'globalThis.OliCounters = '+JSON.stringify(counters)+';\n':'';
+  fs.writeFileSync(path.join(out,file+'.js'),'// Tự tạo bởi build-chess.cjs\nglobalThis.'+name+' = '+JSON.stringify(obj)+';\n'+extra);
 }
-console.log('OK · '+levels.map(a=>a.length).join(' + ')+' bài · '+total+' thử thách · '+Object.keys(answers).length+' thế chiếu hết');
+console.log('OK · '+levels.map(a=>a.length).join(' + ')+' bài · '+total+' thử thách · '+(Object.keys(answers).length-Object.keys(counters).length)+' thế chiếu hết · '+Object.keys(counters).length+' thế phòng thủ');

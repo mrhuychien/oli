@@ -426,3 +426,16 @@ dialog .actions { margin:20px 0 5px }
   .brand img { width:30px }
   .arena .options { gap:4px }
 }
+
+/* Chuyên đề phòng thủ có thể học song song với sáu chặng. */
+.tone-6 { --accent:#08677a; --soft:#ddf8fa; --solid:#55d0d7 }
+.answer.counter { background:#fff1e2; color:#924415 }
+.chips button[data-stage="6"] { background:#ddf8fa; color:#08677a }
+.chips button[data-stage="6"][aria-pressed=true] { background:#08677a; color:white }
+@media(min-width:1021px){
+  .chips { grid-template-columns:repeat(7,minmax(0,1fr)) }
+  .chips button { font-size:clamp(14px,1.3vw,16px) }
+}
+@media(max-width:760px){
+  .chips button[data-stage="6"] { grid-column:1/-1 }
+}

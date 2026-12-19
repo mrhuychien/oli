@@ -14,9 +14,37 @@ Mở `Ban-gop/index.html` để vào lớp của bé. Chọn lớp ở góc trá
 
 Hai hình dùng dữ liệu mẫu và bộ hình SVG của Oli. Hãy chạy trang để xem bố cục theo kích thước thiết bị, phông chữ và tiến độ thực của từng bé.
 
+## Khám phá và Xưởng thực hành
+
+Mở [Khám phá](Ban-gop/index.html#mo-rong) hoặc [Xưởng thực hành](Ban-gop/xuong/index.html). Đây là phần thực hành của bản gộp. Các sổ tay rời giữ nguyên bài, mã và tiến độ. Trong bản gộp, mỗi sổ tay mở rộng có lối vào xưởng và từng tình huống có liên kết về bài học liên quan.
+
+Mỗi môn có 6 tình huống, chia đều cho ba mức gợi ý lớp 1–2, lớp 3 và lớp 4–5. Cả 54 tình huống đều mở sẵn. Học sinh giải ba bước, xem lời giải, thực hành trên giấy hoặc trao đổi với bạn rồi tự kiểm tra hai tiêu chí. Nút **In phiếu** in tình huống và bài tập để làm ngoài màn hình.
+
+| Môn | Ví dụ thực hành |
+|---|---|
+| [Toán tư duy](Ban-gop/xuong/index.html#mon-tdt) | Chuyển sao giấy giữa hai tổ và thử đổi loại bàn trong hội sách |
+| [Tư duy máy tính và AI](Ban-gop/xuong/index.html#mon-tdm) | Viết lệnh cho rô-bốt, tìm lỗi đếm và đối chiếu bản tóm tắt với bảng gốc |
+| [Kĩ năng sống](Ban-gop/xuong/index.html#mon-kns) | Sắp lịch tập trống và phân công khi có bạn vắng |
+| [Tiền bạc cho trẻ](Ban-gop/xuong/index.html#mon-tien) | Trả lại tiền, theo dõi heo đất và tính lãi của gian hàng giả lập |
+| [Đọc tin thông minh](Ban-gop/xuong/index.html#mon-tin) | Kiểm tra lịch đổi sân và tìm nguồn của bốn lời kể |
+| [Nhà khoa học nhí](Ban-gop/xuong/index.html#mon-khoa) | Di chuyển dải giấy trên thước, nhận xét kết quả nhiều lần đo |
+| [Nói và trình bày](Ban-gop/xuong/index.html#mon-noi) | Phỏng vấn, biên tập bài nói và góp ý có dẫn chứng |
+| [Phonics](Ban-gop/xuong/index.html#mon-phon) | Phân biệt âm đầu và ghép vần. Nút nghe dùng giọng tiếng Anh của thiết bị |
+| [Dự án liên môn](Ban-gop/xuong/index.html#mon-duan) | Dàn trang báo tường và lập lịch trình theo nhiều điều kiện |
+
+Một bước được tính là tự giải khi đúng ngay lần kiểm tra đầu và chưa dùng gợi ý. Để hoàn thành, bé cần làm đúng cả ba bước. Bé nhận 1 sao nếu tự giải 0–1 bước, 2 sao cho 2 bước và 3 sao cho 3 bước. Xưởng chỉ ghi nhật ký và cộng XP khi đạt kỉ lục mới. Hộp tự đánh giá không tính điểm. Mỗi hồ sơ giữ riêng kỉ lục trong `bk.xuong`, bước đang làm, gợi ý và tự đánh giá trong `xuongwork`. Hai mục đi theo bản sao lưu trên trang Hồ sơ. Các lựa chọn nháp và thao tác trên mô hình chỉ tồn tại trong bước đang xem.
+
+Sửa nội dung trong `_nguon/gop/xuong/`, giữ mã tình huống cố định. Chạy `node _nguon/tools/build-studio.cjs` để kiểm tra cấu trúc, dựng danh mục, gắn lối vào 9 sổ tay và đồng bộ trang học, hồ sơ cùng xưởng vào bản gộp. Chạy `node _nguon/tools/test-studio.cjs` và `node _nguon/tools/test-home.cjs` để kiểm tra tương tác và tiến độ.
+
+## Tư duy lập trình
+
+[48 bài trên 8 đảo](Ban-gop/lap-trinh/index.html) có 85 bản đồ. Sau sáu đảo học lệnh, tìm lỗi, vòng lặp, điều kiện, hàm và biến, bé có thể vào [Phòng kiểm thử](Ban-gop/lap-trinh/index.html#bai-dao-7-1) để dùng một chương trình trên ba bản đồ. Chọn **Thử nhanh**, **Xem lỗi** rồi **Lùi** hoặc **Tiến** để tìm chỗ sai. [Lặp đến cờ](Ban-gop/lap-trinh/index.html#bai-dao-8-1) luyện điều kiện dừng trên những đường đi có độ dài khác nhau.
+
+Sửa trong `_nguon/gop/lap-trinh/`, chạy `node _nguon/tools/build-code.cjs` và `node _nguon/tools/test-code.cjs`.
+
 ## Cờ vua cùng Oli
 
-Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. Cả bốn chặng đều mở sẵn. Bé có thể bắt đầu ở bài đầu hoặc chọn đúng kỹ năng muốn luyện.
+Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. Cả sáu chặng và chuyên đề Phòng thủ đều mở sẵn. Bé có thể bắt đầu ở bài đầu hoặc chọn đúng kỹ năng muốn luyện.
 
 | Chặng | Bài | Thử thách | Nội dung |
 |---|---:|---:|---|
@@ -24,17 +52,20 @@ Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. C�
 | Chiến thuật | 12 | 31 | Khai cuộc, đổi quân, đòn đôi, ghim, xiên, chiếu mở và các mẫu chiếu hết |
 | Nâng cao | 12 | 24 | Đối vua, tốt thông, tàn cuộc xe, phối hợp thí quân, chiếu hết trong hai và ba nước |
 | Siêu nâng cao | 12 | 24 | Đột phá tốt, cứu hòa, tàn cuộc xe, bẫy khai cuộc và chiếu hết bắt buộc trong bốn hoặc năm nước |
+| Kiện tướng | 12 | 24 | Phân tích các đoạn ván đấu, xem lại và thử biến |
+| Đại kiện tướng | 12 | 24 | Thế cờ nghiên cứu, biến mẫu và chuỗi chiếu bắt buộc |
+| [Phòng thủ](Ban-gop/co-vua/index.html#phong-thu) | 8 | 24 | Tìm đòn chiếu hết, đổi vai cứu vua rồi xử lý thế biến đổi |
 
-Mở ngay chặng 4 bằng `co-vua/index.html#sieu-nang-cao`. Cả khóa có 50 bài và 118 thử thách. Với bài nhiều nước, hai nút mũi tên sau khi giải cho phép xem lại từng lượt mà vẫn giữ nguyên kết quả.
+Cả khóa có 82 bài và 190 thử thách. Trong các bài cứu vua, mọi nước hợp lệ chặn được chiếu hết ngay lượt đáp đều được chấp nhận. Khi đi sai, bé có thể xem đối thủ chiếu hết thế nào rồi quay lại thử tiếp. Bài chỉ xét mối đe dọa ở lượt đáp kế tiếp. Với bài nhiều nước, hai nút mũi tên sau khi giải cho phép xem lại từng lượt mà vẫn giữ nguyên kết quả.
 
 
 - Chạm ô ở hai bài đầu. Trong các bài đi quân, chọn quân rồi chọn đích. Có thể kéo bằng chuột hoặc dùng phím mũi tên và Enter. Nút Quân cờ mở hình và cách đi của sáu loại quân. Nhấn Gợi ý một lần để xem hướng dẫn, lần nữa để xem ô cần chọn.
 - Bài ghi **Biến mẫu** yêu cầu thực hành theo một phương án cụ thể. Nước đúng luật có thể chưa đúng yêu cầu. Với thế chiếu hết bắt buộc, công cụ dựng xét mọi nước đỡ và lưu một cách phòng thủ cho mỗi nước giải.
 - Mỗi bài hoàn thành nhận 1–3 sao tùy số câu tự giải ngay, cùng XP theo cách tính của Oli. Điểm cao nhất và các câu đã giải của bài dở lưu theo hồ sơ trong `bk.co-vua`, dùng chung chức năng sao lưu và khôi phục. Ván đấu tập chỉ tồn tại khi đang chơi và không tính XP.
-- Vào `#dau-tap` để đấu với Oli ở ba mức hoặc chơi hai người chung thiết bị. Máy chạy tại chỗ, giới hạn thời gian suy nghĩ và không có xếp hạng Elo. Đây là chế độ tập luyện, có đi lại, gợi ý và xoay bàn. Các trường hợp hòa được xử lý gồm hòa bí, thiếu quân thông dụng, lặp thế cờ và số nước không bắt quân hay đi tốt.
+- Vào `#dau-tap` để đấu với Oli ở ba mức hoặc chơi hai người chung thiết bị. Máy chạy tại chỗ, giới hạn thời gian suy nghĩ và không có xếp hạng Elo. Chế độ này có đi lại, gợi ý và xoay bàn. [Đấu xếp hạng](Ban-gop/co-vua/index.html#elo) dùng điểm Elo nội bộ trên thiết bị, chưa hiệu chuẩn theo Elo FIDE. Các trường hợp hòa được xử lý gồm hòa bí, thiếu quân thông dụng, lặp thế cờ và số nước không bắt quân hay đi tốt.
 - Liên kết thẳng có dạng `co-vua/index.html#bai-quan-ma`. Mỗi bài có mã cố định để giữ tiến độ khi đổi tên.
 
-Sửa nội dung và giao diện trong `_nguon/gop/co-vua/`. Chạy `node _nguon/tools/build-chess.cjs` để kiểm tra thế cờ, cập nhật bản tĩnh, danh mục `book.js` và lời giải `answers.js`. Chạy lần lượt `node _nguon/tools/test-chess-rules.cjs`, `node _nguon/tools/test-chess-course.cjs` và `node _nguon/tools/test-chess-opponent.cjs` để kiểm tra luật, lộ trình, điểm, sao lưu và đối thủ.
+Sửa nội dung và giao diện trong `_nguon/gop/co-vua/`. Chạy `node _nguon/tools/build-chess.cjs` để kiểm tra thế cờ, cập nhật bản tĩnh, danh mục `book.js` và lời giải `answers.js`. Chạy lần lượt `node _nguon/tools/test-chess-rules.cjs`, `node _nguon/tools/test-chess-course.cjs`, `node _nguon/tools/test-chess-opponent.cjs`, `node _nguon/tools/test-chess-elo.cjs` và `node _nguon/tools/test-chess-review.cjs` để kiểm tra luật, lộ trình, điểm, sao lưu, đối thủ và xem lại nước đi.
 
 
 ## Chơi theo bài học

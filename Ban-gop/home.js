@@ -9,9 +9,11 @@
   books.set(chess.u,OliChessBook);
   const code = {m:'code',id:'lap-trinh',t:OliCodeBook.t,u:OliCodeBook.u};
   books.set(code.u,OliCodeBook);
+  const workshop={m:'chest',id:'xuong',t:OliStudioBook.t,u:OliStudioBook.u};
+  books.set(workshop.u,OliStudioBook);
   const order = ['toan','tv','ta','tnxh','kh','lsdl','dd','th','cn'];
   const accent = {
-    code:'#3779df',chess:'#14b8a0',tv:'#ff7162',ta:'#9666f5',dd:'#ff6090',tnxh:'#6ec337',kh:'#0fb998',
+    chest:'#ffa72b',code:'#3779df',chess:'#14b8a0',tv:'#ff7162',ta:'#9666f5',dd:'#ff6090',tnxh:'#6ec337',kh:'#0fb998',
     cn:'#5f87ea',th:'#5b84ec',lsdl:'#05af9c',an:'#a36dee',mt:'#ff9c30',
     tc:'#4286e9',tn:'#11b59d',game:'#9262ef',thi:'#ffab1d',kns:'#ff657c',tdm:'#38b3ff',
     tien:'#ffae00',noi:'#9964f8',phon:'#7768fc',duan:'#ff9b25',khoa:'#18b99f',tin:'#15afa7'
@@ -80,7 +82,13 @@
   function next(h, items) {
     const log = HS.doc(h.id,'nk',[]);
     const last = Array.isArray(log) && log.slice().reverse().find(r => Array.isArray(r) && items.some(b=>books.get(b.u)?.k===r[1]));
-    const recent = last && items.find(b=>books.get(b.u)?.k===last[1]);
+    const work = items.includes(workshop) && HS.doc(h.id,'bk.xuong',null);
+    const pending = work?.last && HS.doc(h.id,'xuongwork',null)?.[work.last];
+    const recent = pending && pending.done<3 ? workshop : last && items.find(b=>books.get(b.u)?.k===last[1]);
+    if(recent===workshop && pending?.done<3){
+      const x = OliStudioBook.b.find(x=>x[0]===work.last);
+      if(x)return {url:workshop.u+'#bai-'+x[0],label:workshop.t+' · '+x[1],resume:true};
+    }
     for (const b of recent ? [recent,...items.filter(x=>x!==recent)] : items) {
       const s = books.get(b.u);
       if (!s) {
@@ -88,7 +96,7 @@
         return {url:b.u, label:b.t.replace(/^Sổ tay /,''), resume:false};
       }
       const stars = saved(h,s);
-      const courseLast = ['co-vua','lap-trinh'].includes(s.k) && HS.doc(h.id,'bk.'+s.k,null)?.last;
+      const courseLast = ['co-vua','lap-trinh','xuong'].includes(s.k) && HS.doc(h.id,'bk.'+s.k,null)?.last;
       const from = courseLast ? Math.max(0,s.b.findIndex(x=>x[0]===courseLast)) :
         b===recent ? s.b.findIndex(x=>String(x[0])===String(last[2]))+1 : 0;
       const lesson = s.b.slice(from).concat(s.b.slice(0,from)).find(x=>!(stars[x[0]]>=1));
@@ -103,9 +111,10 @@
     const explore = page==='mo-rong';
     const n = next(h,items);
     const title = explore?'Khám phá':h.ten?'Chào '+h.ten+'!':'Chào bạn nhỏ!';
-    const subtitle = explore&&!n.resume?'Tư duy lập trình, Cờ vua và 9 sổ tay':n.label;
-    const link = n.url;
-    const button = n.resume?'Học tiếp':'Bắt đầu học';
+    const first = explore && !n.resume;
+    const subtitle = first?OliStudioBook.b.length+' tình huống thực hành từ 9 sổ tay':n.label;
+    const link = first?workshop.u:n.url;
+    const button = first?'Vào xưởng':n.resume?'Học tiếp':'Bắt đầu học';
     return '<section class="hero"><div><h1>'+esc(title)+'</h1><p>'+esc(subtitle)+'</p>'+
       '<a href="'+esc(link)+'" class="primary">'+button+art('next')+'</a></div><img class="sprout" src="oli-sprout.svg" alt=""></section>';
   }
@@ -154,12 +163,12 @@
     const learn = page==='learn', play = page==='phong-choi';
     const items = learn ? DAO['lop-'+grade].so.slice().sort((a,b)=>order.indexOf(a.m)-order.indexOf(b.m)) :
       play ? Object.values(GAMES) : DAO['mo-rong'].so;
-    const subjects = learn ? [...items,GAMES['tv'+grade],chess] : play ? [chess,...items] : [code,chess,...items];
+    const subjects = learn ? [...items,GAMES['tv'+grade],chess] : play ? [chess,...items] : [workshop,code,chess,...items];
     const label = learn?'Môn học của em':play?'Cờ vua, Toán Vui và phòng thi':'Các môn mở rộng';
     const group = list => '<div class="subjects">'+list.map(b=>card(h,b)).join('')+'</div>';
     document.title = (learn?'Lớp '+grade:play?'Phòng chơi':'Khám phá')+' · Oli';
     $('#main').classList.toggle('compact',compact);
-    $('#main').innerHTML = (play?'<section id="mg-launch" class="mg-launch">'+gameShelf(h)+'</section>':banner(h, learn ? items.concat(CHUNG,chess) : [code,...items,chess], s))+
+    $('#main').innerHTML = (play?'<section id="mg-launch" class="mg-launch">'+gameShelf(h)+'</section>':banner(h, learn ? items.concat(CHUNG,chess) : [workshop,code,...items,chess], s))+
       '<div id="subjects" class="heading" tabindex="-1"><h2>'+label+'</h2><button class="view-mode" type="button" data-mode></button></div>'+
       group(subjects)+(learn?'<h2 class="extra">Năng khiếu và trải nghiệm</h2>'+group(CHUNG):'');
     updateMode();

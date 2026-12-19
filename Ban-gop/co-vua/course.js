@@ -8,7 +8,8 @@
     {name:'Nâng cao', icon:'Q', lessons:OliMaster},
     {name:'Siêu nâng cao', icon:'K', lessons:OliElite},
     {name:'Kiện tướng', icon:'k', lessons:OliLegends},
-    {name:'Đại kiện tướng', icon:'R', lessons:OliGrand}
+    {name:'Đại kiện tướng', icon:'R', lessons:OliGrand},
+    {name:'Phòng thủ', icon:'B', lessons:OliDefense, topic:true}
   ];
   const lessons = levels.flatMap(({lessons},level)=>lessons.map((l,i)=>({...l,level,i})));
   const key = 'bk.co-vua';
@@ -51,12 +52,13 @@
     const {l}=session;
     const q=l.tasks[index];
     const pos=R.read(q.fen==='start' ? R.START : q.fen);
-    const lines=q.lines || OliMates[l.id+'-'+index] || (q.accept || q.squares).map(m=>[m]);
-    return {q,pos,lines,side:pos.turn,assisted:false,steps:[{pos,move:''}],total:Math.ceil(lines[0].length/2)};
+    const label=l.id+'-'+index;
+    const lines=q.lines || OliMates[label] || (q.accept || q.squares).map(m=>[m]);
+    return {q,pos,lines,counters:q.defend?OliCounters[label]:null,side:pos.turn,assisted:false,steps:[{pos,move:''}],total:Math.ceil(lines[0].length/2)};
   }
   function step(state,m) {
     const valid=state.lines.filter(line=>line[0]===m);
-    if (!valid.length) return {wrong:true};
+    if (!valid.length) return {wrong:true,counter:state.counters?.[m]};
     const reply=valid[0][1];
     if (reply) state.lines=valid.filter(line=>line[1]===reply).map(line=>line.slice(2));
     return {reply,complete:valid[0].length<=2};

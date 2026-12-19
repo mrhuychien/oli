@@ -19,6 +19,30 @@ function solve(line){
     if(m.length===5)click('document',{promotion:m});
   }
 }
+route('#phong-thu');
+assert.match(el('#app').innerHTML,/Chuyên đề · 8 bài · 24 thử thách/);
+for(const l of C.lessons.filter(l=>C.levels[l.level].topic)){
+  route('#bai-'+l.id);
+  for(const [i,q] of l.tasks.entries()){
+    if(i)act('next');
+    const state=C.task({l},i), xp=env.OLI.trangThai().xp;
+    if(q.defend){
+      const wrong=Object.keys(state.counters)[0];
+      solve([wrong]);
+      assert.match(el('#controls').innerHTML,/Vua bị chiếu hết/);
+      act('trial');
+      assert.match(el('#controls').innerHTML,/Sau nước em thử/);
+      act('flip');act('trial');
+      assert.match(el('#controls').innerHTML,/Vua bị chiếu hết/);
+      act('returnToTask');
+      assert.equal(env.OLI.trangThai().xp,xp);
+      assert.equal(C.score(l),0);
+    }
+    solve(state.lines[0]);
+    assert.match(el('#controls').innerHTML,/Đúng rồi|Hoàn thành bài học/);
+  }
+  assert.equal(C.score(l),1);
+}
 route('#kien-tuong');
 assert.match(el('#app').innerHTML,/Chặng 5 · 12 bài · 24 thử thách/);
 route('#dai-kien-tuong');
@@ -66,7 +90,7 @@ const before=JSON.stringify(env.HS.doc(C.owner,'bk.co-vua',{})),xp=env.OLI.trang
 const task=C.task;
 let current;
 C.task=(...args)=>current=task(...args);
-for(let level=1;level<=6;level++){
+for(let level=1;level<=C.levels.length;level++){
   route('#on-'+level);
   const seen=new Set();
   for(let i=0;i<5;i++){
@@ -83,4 +107,4 @@ for(let level=1;level<=6;level++){
   assert.equal(env.OLI.trangThai().xp,xp);
   assert.equal(JSON.stringify(env.HS.doc(C.owner,'bk.co-vua',{})),before);
 }
-console.log('OK · 12 ván · 24 thử thách Đại kiện tướng · 6 lượt ôn · không đổi XP và tiến độ');
+console.log('OK · 12 ván · 24 thử thách Đại kiện tướng · 8 bài phòng thủ · 7 lượt ôn · không đổi XP và tiến độ');

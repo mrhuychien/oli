@@ -90,6 +90,7 @@ for(const [g,dir,n,khoa,ten] of [['g1','Lop1/Toan-Vui-1','lop-1','toan1Best','To
   if(loi.length){console.error('LỖI:\n'+loi.join('\n'));process.exit(1)}
   const ks=SACH.map(x=>x.k);if(new Set(ks).size!==ks.length)throw new Error('trùng khoá sổ tay');
   fs.writeFileSync(OUT+'/hs-data.js','/* Danh mục sổ tay của bản gộp – do tools/build-gop.js sinh ra, đừng sửa tay */\nwindow.HS_NHOM='+JSON.stringify(NHOM)+';\nwindow.HS_TRO='+JSON.stringify(TRO)+';\nwindow.HS_SACH='+JSON.stringify(SACH)+';\n');
+  execFileSync(process.execPath,[path.join(__dirname,'build-studio.cjs'),OUT],{stdio:'inherit'});
   /* ---------- 5. Không gọi máy chủ bên ngoài ----------
      Trang Quyền riêng tư cam kết: phông chữ, hình, script đều nằm trong gói; không quảng cáo, không công cụ đo lường của bên thứ ba.
      Vì vậy mọi địa chỉ ngoài xuất hiện trong tệp của gói đều làm hỏng lượt dựng, trừ danh sách cho phép dưới đây.

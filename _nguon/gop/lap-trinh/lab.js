@@ -4,7 +4,7 @@
   const main=document.querySelector('main'),dialog=document.querySelector('dialog');
   const $=s=>document.querySelector(s);
   const owner=HS.dang().id,key='bk.'+B.k;
-  const icons=['→','⌕','↻','?','A','±'];
+  const icons=['→','⌕','↻','?','A','±','✓','↺'];
   const arrows={U:'↑',R:'→',D:'↓',L:'←'};
   const star='<svg class="star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5L30 17L44 19L34 29L37 43L24 36L11 43L14 29L4 19L18 17Z" fill="#efa016" stroke="#efa016" stroke-width="6" stroke-linejoin="round"/><path d="M24 4L30 16L42 18L33 27L35 39L24 33L13 39L15 27L6 18L18 16Z" fill="#ffdb34" stroke="#ffdb34" stroke-width="4" stroke-linejoin="round"/><path d="M16 20L21 19L24 12" fill="none" stroke="#fff69e" stroke-width="4" stroke-linecap="round"/></svg>';
   const flag='<svg class="flag" viewBox="0 0 50 54" aria-hidden="true"><ellipse cx="21" cy="47" rx="15" ry="4" fill="#00685e" opacity=".22"/><path d="M15 45V7" stroke="#315b76" stroke-width="5" stroke-linecap="round"/><path d="M17 9Q25 3 34 9Q40 12 46 8V28Q39 33 32 28Q22 24 17 29Z" fill="#ff5a63"/><circle cx="15" cy="6" r="4" fill="#ffc421"/><path d="M24 18L28 22L37 15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -44,7 +44,7 @@
     const from=Math.max(0,lessons.findIndex(l=>l.id===state.last));
     const next=lessons.slice(from).find(l=>!score(l))||lessons.find(l=>!score(l))||lessons[0];
     main.innerHTML=`<section class="hero"><div><span class="tag">KHÁM PHÁ · LỚP 1–5</span>
-      <h1>Tư duy lập trình</h1><p>Ghép lệnh đưa rô-bốt Mầm qua 6 hòn đảo.</p>
+      <h1>Tư duy lập trình</h1><p>Ghép lệnh đưa rô-bốt Mầm qua ${units.length} hòn đảo.</p>
       <a class="btn primary" href="${link(next)}">${n===lessons.length?'Ôn lại':state.last?'Học tiếp':'Bắt đầu học'} ${oliIcon('next')}</a>
       </div><div class="scene" aria-hidden="true"><div class="island"></div><div class="cloud"></div><img src="bot.svg" alt=""><i>→</i><i>↻</i>${star}</div></section>
       <div class="summary"><h2>Hành trình của em</h2><span>${n}/${lessons.length} bài</span></div>
@@ -125,10 +125,10 @@
       cell.classList.toggle('got',f.got.includes(i));
       cell.classList.toggle('unlocked',!!Number(map[i])&&+map[i]===f.value);
     });
-    $('#count').innerHTML=(lesson.u===5?'<b>Biến = '+f.value+'</b>':'')+star+f.got.length+'/'+(map.split('*').length-1);
+    $('#count').innerHTML=(lesson.u>=5?'<b>Biến = '+f.value+'</b>':'')+star+f.got.length+'/'+(map.split('*').length-1);
   }
-  const label=op=>arrows[op]?'Đi '+M.names[op]:op==='A'?'Gọi A':op==='+'?'+1':op==='-'?'−1':op.startsWith('?')?'Nếu đi '+M.names[op[1]]+' được':'Lặp '+op+' lần';
-  const kind=op=>arrows[op]?'move':op==='A'?'call':op==='+'||op==='-'?'counter':op.startsWith('?')?'ask':'loop';
+  const label=op=>op==='T'?'Đến cờ':arrows[op]?'Đi '+M.names[op]:op==='A'?'Gọi A':op==='+'?'+1':op==='-'?'−1':op.startsWith('?')?'Nếu đi '+M.names[op[1]]+' được':'Lặp '+op+' lần';
+  const kind=op=>op==='T'?'until':arrows[op]?'move':op==='A'?'call':op==='+'||op==='-'?'counter':op.startsWith('?')?'ask':'loop';
   let gaps,nodes;
   function renderCode(seq,active){
     function gap(i){
@@ -139,7 +139,7 @@
       const at=nodes.push({seq,i,b})-1;
       const remove=btn('remove',b.y?'×':arrows[b.op]||label(b.op),b.y?'del':'chunk '+kind(b.op)+(active===b?' active':''),`data-i="${at}" title="Gỡ ${label(b.op)}" aria-label="Gỡ ${label(b.op)}"`);
       if(!b.y)return gap(i)+remove;
-      return gap(i)+`<div class="nested ${kind(b.op)}${active===b?' active':''}"><div>${btn('cycle',label(b.op)+' ▾','head','data-i="'+at+'"')}${remove}</div>
+      return gap(i)+`<div class="nested ${kind(b.op)}${active===b?' active':''}"><div>${b.op==='T'?'<span class="head">Đến cờ</span>':btn('cycle',label(b.op)+' ▾','head','data-i="'+at+'"')}${remove}</div>
         ${b.n?'<small>Thì</small>':''}${renderCode(b.y,active)}
         ${b.n?'<small>Nếu không</small>'+renderCode(b.n,active):''}</div>`;
     }).join('')+gap(seq.length)+'</div>';
@@ -159,16 +159,20 @@
     $('.edits').innerHTML=(cursor.seq!==program[tab]?btn('out','Xong nhóm','leave'):'')+btn('undo','↶ Hoàn tác','',disabled)+btn('reset','Làm lại');
     const cmd=op=>btn('add',arrows[op]||label(op),'chunk '+kind(op),`data-i="${op}" aria-label="${label(op)}" title="${label(op)}"`);
     const choice=(id,title,arr,v)=>`<select id="${id}" aria-label="${title}">${arr.map(o=>`<option value="${o}" ${o===v?'selected':''}>${arrows[o]||o}</option>`).join('')}</select>`;
-    $('#palette').innerHTML=`<div class="keys">${['L','U','D','R'].map(cmd).join('')}${lesson.u===5?cmd('+')+cmd('-'):''}</div>
+    $('#palette').innerHTML=`<div class="keys">${['L','U','D','R'].map(cmd).join('')}${lesson.u>=5?cmd('+')+cmd('-'):''}</div>
       ${lesson.u>=2?`<div class="sets"><div class="loop">${btn('add','Lặp','',`data-i="${repeat}" aria-label="Thêm vòng lặp"`)}${choice('repeat','Số lần lặp',[2,3,4,5,6],repeat)}</div>
         ${lesson.u>=3?`<div class="ask">${btn('add','Nếu','',`data-i="?${dir}" aria-label="Thêm điều kiện"`)}${choice('dir','Hướng cần kiểm tra',['R','U','D','L'],dir)}</div>`:''}
-        ${lesson.u>=4&&tab==='m'?cmd('A'):''}</div>`:''}`;
+        ${lesson.u>=4&&tab==='m'?cmd('A'):''}${lesson.u>=7||free?cmd('T'):''}</div>`:''}`;
   }
   function controls(){
     $('.mission').classList.toggle('watching',!!run);
-    $('#actions').innerHTML=playing?btn('pause','Tạm dừng','btn soft')+btn('stop','Dừng','btn'):
+    if(run?.inspect){
+      const last=run.at===run.inspect.frames.length-1;
+      $('#actions').innerHTML=btn('back','‹ Lùi','btn soft',run.at?'':'disabled')+
+        btn('forward','Tiến ›','btn soft',last?'disabled':'')+btn('stop','Sửa lệnh','btn primary');
+    }else $('#actions').innerHTML=playing?btn('pause','Tạm dừng','btn soft')+btn('stop','Dừng','btn'):
       won?btn('stop','Thử lại','btn')+(free?btn('paint','Vẽ tiếp','btn primary'):nextLink()):
-      (run?btn('stop','Từ đầu','btn'):'')+btn('step','Từng bước','btn soft')+btn('run',run?'Chạy tiếp':'▶ Chạy','btn primary');
+      (run?btn('stop','Từ đầu','btn'):lesson.maps.length>1?btn('test','Thử nhanh','btn'):'')+btn('step','Từng bước','btn soft')+btn('run',run?'Chạy tiếp':'▶ Chạy','btn primary');
     document.querySelectorAll('#palette button,#palette select,#tabs button,#blocks button,.edits button,#maps button,[data-act="hint"],.intro [data-act="paint"]').forEach(b=>{b.disabled=!!run||(b.dataset.act==='undo'&&!history.length)});
   }
   function nextLink(){
@@ -222,6 +226,48 @@
     show(error||(free?'Đã vượt thử thách của em! Hãy vẽ thêm một đường đi mới.':'Tuyệt lắm! '+lesson.why),error?'bad':'good');
     if(won&&!free)reward();
   }
+  function frame(trial){
+    const f=trial.frames[run.at];
+    const current=M.flatten(program.a).includes(f.block)?'a':'m';
+    if(tab!==current){tab=current;homeCursor()}
+    position(f);editor(f.block);
+    const error=run.at===trial.frames.length-1&&trial.error;
+    show('Bước '+run.at+' · '+(error||f.message),error?'bad':'');
+  }
+  function focusBoard(){
+    if(window.matchMedia?.('(max-width:790px)').matches){
+      $('.mission').classList.add('watching');
+      $('.desk').scrollIntoView({block:'start'});
+    }
+  }
+  function quickTest(){
+    if(!program.m.length)return show('Hãy thêm một lệnh vào chương trình chính.','bad');
+    // Xét toàn bộ chương trình, cả giới hạn khối và các lệnh bắt buộc, như khi bấm Chạy.
+    const result=M.grade(lesson,program);
+    if(result.ok){
+      mapIndex=lesson.maps.length-1;island();
+      position(result.trials[mapIndex].frames.at(-1));
+      return finish('');
+    }
+    const passed=result.trials.filter(t=>!t.error).length;
+    const rows=result.trials.map((t,i)=>{
+      const end=t.frames.at(-1);
+      const note=t.error||('Đã nhặt đủ '+end.got.length+' sao và dừng ở cờ.');
+      return `<li class="${t.error?'miss':'pass'}"><div><b>Bản đồ ${i+1} · ${t.error?'Cần sửa':'Đạt'}</b><p>${note}</p></div>`+
+        (t.error?btn('inspect','Xem lỗi','pill',`data-i="${i}" aria-label="Xem lỗi bản đồ ${i+1}"`):'')+'</li>';
+    });
+    modal('Đúng đường '+passed+'/'+lesson.maps.length,`<ol class="tests">${rows.join('')}</ol>
+      <p>${result.error||'Chọn Xem lỗi rồi bấm Lùi để tìm bước đầu tiên đi sai.'}</p>
+      ${btn('close','Sửa chương trình','btn primary')}`);
+  }
+  function inspect(i){
+    const trial=M.run(lesson.maps[i],program);
+    if(!trial.error)return;
+    dialog.close();mapIndex=i;island();
+    // Xem lại là chế độ chỉ đọc, không thể bỏ qua một bản đồ để nhận điểm.
+    run={inspect:trial,at:trial.frames.length-1};
+    frame(trial);controls();focusBoard();
+  }
   function advance(){
     if(!run)return;
     const trial=run.result.trials[mapIndex];
@@ -231,11 +277,8 @@
       mapIndex++;run.at=0;island();
       show('Đã qua bản đồ '+mapIndex+'. Thử tiếp bản đồ '+(mapIndex+1)+' nhé!');
     }else{
-      const f=trial.frames[++run.at];
-      const current=M.flatten(program.a).includes(f.block)?'a':'m';
-      if(tab!==current){tab=current;homeCursor()}
-      position(f);editor(f.block);
-      show('Bước '+run.at+' · '+f.message);
+      run.at++;
+      frame(trial);
       if(!playing&&run.at===trial.frames.length-1&&
          (trial.error||mapIndex===lesson.maps.length-1))return finish(trial.error||run.result.error);
     }
@@ -248,10 +291,7 @@
       if(paintMode)paint(false);
       mapIndex=0;island();
       run={result:M.grade(lesson,program),at:0};
-      if(window.matchMedia?.('(max-width:790px)').matches){
-        $('.mission').classList.add('watching');
-        $('.desk').scrollIntoView({block:'start'});
-      }
+      focusBoard();
     }
     playing=auto;
     advance();
@@ -269,6 +309,8 @@
       ${lesson.u>=3?'<p><b>Nếu</b> · Chọn hướng cần kiểm tra rồi bấm Nếu. Ghép lệnh khi đi được, bấm Xong nhóm rồi ghép lệnh khi bị chặn. Bấm Xong nhóm lần nữa để ra ngoài.</p>':''}
       ${lesson.u>=4?'<p><b>Hàm A</b> · Mở thẻ Hàm A để viết một nhóm lệnh. Về thẻ Chính, thêm Gọi A ở nơi muốn dùng nhóm đó.</p>':''}
       ${lesson.u>=5?'<p><b>Biến</b> · Bộ đếm bắt đầu từ 0 ở mỗi bản đồ. Dùng +1 hoặc −1 để thay đổi giá trị. Cổng chỉ mở khi số trên cổng bằng giá trị biến.</p>':''}
+      ${lesson.maps.length>1?'<p><b>Thử nhanh</b> · Kiểm tra tất cả bản đồ cùng lúc. Chọn Xem lỗi để xem từng bước đã chạy, sau đó bấm Sửa lệnh để trở lại.</p>':''}
+      ${lesson.u>=7||free?'<p><b>Đến cờ</b> · Trước mỗi lượt, nếu Mầm đã đứng ở cờ thì thoát nhóm, nếu chưa thì chạy cả nhóm. Mầm sẽ dừng thử sau tối đa 240 bước.</p>':''}
       ${free?'<p><b>Vẽ bản đồ</b> · Chọn Đất để xóa sao hoặc cổng. Chọn Mầm hoặc Cờ rồi chạm ô mới để dời vị trí.</p>':'<p>Tự giải được 3 sao, mở Gợi ý được 2 sao, lắp bài mẫu được 1 sao. Em có thể Làm lại để cải thiện kết quả.</p>'}
       ${btn('close','Em hiểu rồi','btn primary')}`);
   }
@@ -290,7 +332,8 @@
     const button=e.target.closest('button[data-act]');
     if(!button||button.disabled||!lesson)return;
     const {act,i}=button.dataset;
-    if(run&&!['pause','stop','step','run','close','guide'].includes(act))return;
+    if(run?.inspect&&!['back','forward','stop','close','guide'].includes(act))return;
+    if(run&&!run.inspect&&!['pause','stop','step','run','close','guide'].includes(act))return;
     switch(act){
       case 'close':dialog.close();break;
       case 'guide':if(playing){stop();controls()}guide();break;
@@ -329,6 +372,12 @@
       case 'paint':if(free)paint(!paintMode);break;
       case 'brush':brush=i;island();break;
       case 'tile':if(paintMode)place(+i);break;
+      case 'test':quickTest();break;
+      case 'inspect':inspect(+i);break;
+      case 'back':case 'forward':
+        if(!run?.inspect)break;
+        run.at=Math.max(0,Math.min(run.inspect.frames.length-1,run.at+(act==='back'?-1:1)));
+        frame(run.inspect);controls();break;
       case 'step':play(false);break;
       case 'run':play(true);break;
       case 'pause':stop();controls();break;

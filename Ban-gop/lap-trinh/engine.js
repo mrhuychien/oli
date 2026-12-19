@@ -4,7 +4,7 @@
   const dirs={R:1,L:-1,U:-6,D:6};
   const names={R:'phải',L:'trái',U:'lên',D:'xuống'};
   const grid=s=>typeof s==='string'&&/^[.SF#*1-5]{36}$/.test(s)&&s.split('S').length===2&&s.split('F').length===2;
-  const block=op=>op.startsWith('?')?{op,y:[],n:[]}:op.length===1&&'23456'.includes(op)?{op,y:[]}:{op};
+  const block=op=>op.startsWith('?')?{op,y:[],n:[]}:op.length===1&&'23456T'.includes(op)?{op,y:[]}:{op};
   // Dạng ngắn dùng cho bài mẫu, tiền tố ? chỉ hướng kiểm tra.
   function parse(text=''){
     let i=0;
@@ -40,7 +40,7 @@
     let length=0;
     function verify(seq,depth,func){
       return Array.isArray(seq)&&depth<=4&&seq.every(b=>{
-        if(++length>48||!b||typeof b.op!=='string'||!/^(?:[RLUD2-6A+-]|\?[LRUD])$/.test(b.op))return false;
+        if(++length>48||!b||typeof b.op!=='string'||!/^(?:[RLUD2-6AT+-]|\?[LRUD])$/.test(b.op))return false;
         if(func && b.op==='A')return false;
         const obj=block(b.op);
         return ['y','n'].every(k=>obj[k]?verify(b[k],depth+1,func):b[k]===undefined);
@@ -88,6 +88,21 @@
           const yes=open(target(pos,op[1]));
           snapshot(b,'Đi '+names[op[1]]+' được không? '+(yes?'Có, chạy nhánh Thì.':'Không, chạy nhánh Nếu không.'));
           visit(yes?b.y:b.n);
+        }else if(op==='T'){
+          // Chỉ kiểm tra cờ ở đầu lượt. Mỗi lượt đều tạo một khung,
+          // kể cả khi nhánh được chọn trống, để giữ giới hạn 240 bước.
+          while(!error){
+            if(frames.length>=241){error='Quá 240 bước. Kiểm tra xem Mầm có đi vòng mãi không nhé.';break}
+            const here=map[pos]==='F';
+            if(!here&&!b.y.length)error='Khối Đến cờ còn trống. Hãy đặt lệnh vào nhóm.';
+            snapshot(b,error||(here?'Đã ở cờ. Ra khỏi vòng lặp.':'Chưa ở cờ. Chạy một lượt trong nhóm.'));
+            if(error||here)break;
+            const oldPos=pos,oldValue=value;
+            visit(b.y);
+            if(!error&&oldPos===pos&&oldValue===value){
+              error='Sau một lượt, Mầm ở nguyên ô cũ với cùng số đếm. Hãy sửa nhóm Đến cờ để Mầm đi tiếp.';
+            }
+          }
         }else{
           if(!b.y.length)error='Khối lặp đang trống. Hãy đặt lệnh vào trong nhóm.';
           snapshot(b,error||'Lặp nhóm lệnh '+op+' lần.');
@@ -108,7 +123,7 @@
     const n=count(p);
     if(n>lesson.limit)error='Đúng đường rồi! Rút gọn còn '+lesson.limit+' khối để hoàn thành bài.';
     const required=Array.isArray(lesson.need)?lesson.need:[lesson.need];
-    const labels={'?':'khối Nếu',A:'lệnh Gọi A','+':'khối tăng biến','-':'khối giảm biến',loop:'khối lặp'};
+    const labels={T:'khối Đến cờ','?':'khối Nếu',A:'lệnh Gọi A','+':'khối tăng biến','-':'khối giảm biến',loop:'khối lặp'};
     for(const need of required){
       if(need&&!trials.some(t=>[...t.used].some(op=>need==='loop'?/^[2-6]$/.test(op):op.startsWith(need)))){
         error='Hãy dùng '+labels[need]+' trong chương trình.';

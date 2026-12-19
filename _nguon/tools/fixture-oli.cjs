@@ -30,7 +30,10 @@ function load(file, memory = new Map()) {
   const env = {
     Storage, localStorage:new Storage(), document, location:{hash:'',pathname:'/',search:''},
     history:{replaceState(_state,_title,url) {env.location.hash=new URL(url,'https://oli.test').hash}},
-    setTimeout(){},clearTimeout(){},scrollTo(){},addEventListener(name,fn){env[name]=fn}
+    setTimeout(){},clearTimeout(){},scrollTo(){},addEventListener(name,fn){
+      const prev=env[name];
+      env[name]=prev?(...args)=>{prev(...args);fn(...args)}:fn;
+    }
   };
   env.window=env;
   vm.createContext(env);

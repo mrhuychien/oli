@@ -1,4 +1,4 @@
-// Sáu hòn đảo. Mỗi đường thử ghi ô xuất phát (cột, hàng tính từ 0),
+// Mỗi đường thử ghi ô xuất phát (cột, hàng tính từ 0),
 // các bước, vị trí sao theo số bước và các ô đất hoặc cổng bổ sung.
 ((root)=>{
   const units=[
@@ -7,7 +7,9 @@
     ['Vòng lặp','Nhận ra một nhóm hành động lặp lại nhiều lần.','grape'],
     ['Nếu… thì…','Một chương trình xử lý được nhiều bản đồ.','blue'],
     ['Hàm của em','Đặt tên A cho một nhóm lệnh và gọi lại khi cần.','sun'],
-    ['Bộ đếm bí mật','Dùng biến để mở cổng, kết hợp hàm, lặp và điều kiện.','teal']
+    ['Bộ đếm bí mật','Dùng biến để mở cổng, kết hợp hàm, lặp và điều kiện.','teal'],
+    ['Phòng kiểm thử','So sánh ba lần chạy để tìm lỗi ẩn và sửa một chương trình cho cả ba bản đồ.','indigo'],
+    ['Lặp đến cờ','Không biết trước độ dài đường đi? Hãy cho Mầm tự kiểm tra lúc nào cần dừng.','coral']
   ];
   function map(path){
     const [start,route,stars='',extras='']=path.split(' ');
@@ -29,11 +31,11 @@
     return blocks.join('');
   }
   const lessons=[];
-  function add(title,path,solution,intro,hint,why,starter='',limit=0){
+  function add(title,path,solution,intro,hint,why,starter='',limit=0,requires){
     const i=lessons.length,u=Math.floor(i/6),idx=i%6;
     const [main,fn='']=solution.split('|');
     const [m,a='']=starter.split('|');
-    const need=['','','loop','?','A',idx===2?'-':idx===5?['+','?','A','loop']:'+'][u];
+    const need=requires??['','','loop','?','A',idx===2?'-':idx===5?['+','?','A','loop']:'+'][u];
     lessons.push({id:'dao-'+(u+1)+'-'+(idx+1),u,idx,title,maps:path.split(';').map(map),
       demo:[main,fn],start:[m,a],limit:limit||main.length,need,intro,hint,why});
   }
@@ -109,5 +111,68 @@
     'Tăng bộ đếm lên 1. Phía phải mở thì đi qua cổng, nếu không hãy đi vòng lên trên.','Nếu kiểm tra trước khi tăng, cả hai cổng đều đóng.','Điều kiện đi được phụ thuộc vào cả đường đi và giá trị biến.','',8);
   add('Ngày hội rô-bốt','05 RURURURU 2,6 151,242,333,424;05 URURURUR 2,6 041,132,223,314','4(A)|+?R(RU:UR)',
     'Tạo hàm tăng biến rồi chọn lối qua cổng. Gọi hàm bốn lần để vượt cả hai đảo.','Trong A, tăng một rồi hỏi phía phải. Đi phải, lên nếu mở. Nếu không, đi lên, phải.','Em vừa kết hợp thứ tự, vòng lặp, lựa chọn, hàm và biến để giải hai bản đồ bằng một chương trình.','',8);
+  // Mỗi bài kiểm thử có một chương trình qua được bản đồ đầu nhưng sai ở hai bản đồ sau.
+  add('Một đường chưa đủ','03 RRUR 1,3;03 URRR 1,2;03 RURR 1,3','4(?R(R:U))',
+    'Đoán xem đường nào hợp với bốn mũi tên có sẵn. Bấm Thử nhanh để so sánh, rồi viết quy tắc dùng được cho cả ba đường.',
+    'Cả ba đường dài bốn bước. Ở mỗi ô, hãy xem bên phải có đất không. Nếu bị chặn thì đi lên.',
+    'Một lần đúng chưa đủ để biết quy tắc có hợp với đường khác. Thay thứ tự rẽ là một cách thử chương trình.',
+    'RRUR',4,'?');
+  add('Bẫy đường tắt','04 RRRU 1,2;04 RURR 2 24,34;04 URRR 1,3 14,24,34','4(?U(U:R))',
+    'Mầm đến cờ trên cả ba bản đồ. Vậy vì sao có bản đồ vẫn trượt? Bấm Thử nhanh rồi xem những ngôi sao còn lại.',
+    'Khi cả hai lối đều mở, sao nằm trên lối phía trên. Đổi hướng kiểm tra và đổi chỗ hai mũi tên trong khối Nếu.',
+    'Một phép thử cần kiểm tra đủ mục tiêu. Ở đây, nhìn vị trí cuối thôi sẽ bỏ sót lỗi quên sao.',
+    '4(?R(R:U))',4,'?');
+  add('Hỏi quá sớm','12 RDRR 1,3;12 RURR 2,3;12 RDRR 2 11','R?U(U:D)RR',
+    'Ở bản đồ 3, ô đất thừa ngay trên Mầm có làm em đổi ý? Tìm ô mà tại đó Mầm thật sự cần chọn đường.',
+    'Đi phải trước khi đặt câu hỏi. Chỉ để bước lên hoặc xuống ở trong khối Nếu, rồi thêm hai bước phải bên ngoài.',
+    'Đặt câu hỏi ngay tại ngã rẽ giúp Mầm bỏ qua những ô đánh lạc hướng ở vạch xuất phát.',
+    '?U(RURR:RDRR)',6,'?');
+  add('Sửa một hàm, qua ba cầu','50 DLDLDL 2,5;50 LDLDLD 1,4;50 DLLDDL 1,3,5','3(A)|?D(DL:LD)',
+    'Mỗi cầu có ba đoạn. Độ dài mỗi đoạn bằng nhau nhưng hướng đi đầu tiên có thể đổi. Hãy sửa Hàm A.',
+    'Trong A, nếu đi xuống được thì xuống rồi trái. Nếu bị chặn thì đi trái rồi xuống. Giữ ba lượt gọi A.',
+    'Sau mỗi lượt gọi, Mầm luôn ở thấp hơn một hàng và lệch trái một cột. Đó là điều cả hai nhánh đều làm được.',
+    '3(A)|DL',7,['A','?','loop']);
+  add('Đổi số đúng lúc','05 URRR 1,3;05 RRUR 3 151,252;05 RURR 2 151,243,253','3(+?R(R:U))R',
+    'Bản đồ 1 không có cổng. Hai bản đồ còn lại sẽ bắt được lỗi gì? Xem bộ đếm khi Mầm hỏi về cổng số 1.',
+    'Di chuyển khối +1 lên đầu mỗi lượt lặp, trước khi hỏi đường. Bước phải cuối vẫn nằm ngoài vòng lặp.',
+    'Khối Nếu đọc giá trị ngay lúc kiểm tra. Tăng sau khi hỏi là quá muộn dù cuối vòng bộ đếm vẫn ra cùng số.',
+    '3(?R(R:U)+)R',6,['+','?','loop']);
+  add('Trả chìa khóa','05 RURURU 2,4 151;05 RURURU 2,4 151,241,331;05 URRUUR 2,4 041,241,221','3(A)|+?R(RU:UR)-',
+    'Mỗi lần vào hàm, Mầm nhận thêm một chìa khóa. Cổng nào cũng chỉ mở với đúng một chìa. Làm sao để dùng lại hàm ba lần?',
+    'Giữ +1 trước khi chọn đường. Thêm −1 vào cuối hàm, sau cả hai nhánh, để trả chìa khóa trước lần gọi kế tiếp.',
+    'Hàm có thể thay đổi biến dùng chung. Đưa bộ đếm về 0 ở cuối hàm giúp lần gọi sau bắt đầu giống lần đầu.',
+    '3(A)|+?R(RU:UR)',9,['+','-','?','A','loop']);
+
+  // Lặp theo điều kiện dừng. Các đường trong cùng bài có độ dài khác nhau.
+  add('Ba độ dài','01 RR 1;01 RRR 2;01 RRRRR 1,4','T(R)',
+    'Thay Lặp 2 bằng Đến cờ. Đặt một mũi tên trong nhóm. Trước mỗi lượt, Mầm nhìn xem mình đã ở cờ chưa.',
+    'Dùng khối Đến cờ và chỉ một bước phải bên trong. Chạy từng bước để đếm số lượt trên mỗi đường.',
+    'Cùng hai khối, Mầm đi 2, 3 hoặc 5 bước. Vị trí lá cờ quyết định số lần lặp.',
+    '2(R)',2,'T');
+  add('Đủ một bậc','05 UR 1;05 URURUR 1,5;05 URURURURUR 1,4,7,9','T(UR)',
+    'Mầm chỉ kiểm tra cờ trước mỗi lượt, nên phải làm hết nhóm dù đã chạm cờ giữa chừng. Chạy thử đường ngắn nhất.',
+    'Một bậc gồm lên rồi phải. Gỡ bước lên thừa ở cuối nhóm.',
+    'Nếu bước cuối của mỗi lượt đặt Mầm đúng cuối bậc, mỗi lần kiểm tra cờ đều diễn ra đúng chỗ.',
+    'T(URU)',3,'T');
+  add('Thoát vòng lặp đứng yên','50 LD 1;50 DDLDLLL 2,5;50 LDDLLDLDD 1,4,7','T(?L(L:D))',
+    'Một nhánh trong chương trình đang trống. Khi bên trái là nước, Mầm sẽ làm gì để đến gần cờ hơn?',
+    'Đặt bước xuống vào nhánh Nếu không. Như vậy mỗi lượt đều đi được một ô.',
+    'Khi cả vị trí và bộ đếm giữ nguyên, Mầm sẽ lặp lại y hệt. Cho mỗi nhánh một bước tiến giúp thoát vòng lặp này.',
+    'T(?L(L:))',4,['T','?']);
+  add('Chìa khóa theo hàng','15 UU 1;15 UUU 2 141;15 UUUUU 3 141,132,114','T(+U)',
+    'Cổng trên đường lên được đánh số theo bước. Chỉ dùng ba khối để Mầm tự chọn số chìa khóa và dừng đúng độ cao.',
+    'Trong Đến cờ, tăng bộ đếm một đơn vị rồi đi lên. Giữ thứ tự này kể cả khi ô trước mặt là sao.',
+    'Sau mỗi lượt, bộ đếm bằng số bước đã đi. Trước bước thứ tư, Mầm chuẩn bị số 4 nên qua được cổng 4.',
+    '',3,['T','+']);
+  add('Hàm qua ngã rẽ','00 DR 1;00 RDDRRD 1,4;00 DRDRRDRDDR 1,5,8','T(A)|?D(DR:RD)',
+    'Tách hai việc. Chương trình chính lo khi nào dừng, Hàm A lo cách đi hết một góc đường.',
+    'Lặp Gọi A đến cờ. Trong A, đi xuống rồi phải nếu bên dưới mở. Nếu bị chặn thì đi phải rồi xuống.',
+    'Mỗi lượt gọi A đi hết một góc. Khi đường dài hơn, em chỉ cần gọi lại cùng hàm cho tới lúc thấy cờ.',
+    '',7,['T','A','?']);
+  add('Hành trình xuyên đảo','50 DL 1 402;50 LDDLLD 2,4 401,422,223;50 DLLDLDDLLD 2,4,6,8 511,312,223,244,045','T(A)|+?L(LD:DL)',
+    'Ba đảo có 1, 3 và 5 đoạn. Mỗi đoạn qua trái và xuống, theo thứ tự tùy cổng. Mở cổng theo số thứ tự đoạn rồi dừng ở cờ.',
+    'Lặp Gọi A đến cờ. Trong A, tăng biến rồi kiểm tra bên trái. Nếu mở, đi trái rồi xuống. Nếu đóng, đi xuống rồi trái.',
+    'Bộ đếm chọn chìa khóa, điều kiện chọn lối đi, hàm hoàn thành một đoạn và vòng lặp quyết định khi nào dừng. Thử vẽ đảo bốn đoạn trong Xưởng sáng tạo nhé!',
+    '',8,['T','A','?','+']);
   root.OliCoding={units,lessons};
 })(globalThis);
