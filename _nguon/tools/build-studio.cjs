@@ -8,7 +8,8 @@ const root = path.resolve(process.argv[2] || path.join(__dirname,'../../Ban-gop'
 const out = path.join(root,'xuong');
 const catalog = {window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(root,'hs-data.js'),'utf8'),catalog);
-const subjects = catalog.window.HS_SACH.filter(s=>s.n==='mo-rong');
+// Sổ mở rộng chưa có tệp tình huống (ví dụ Chính tả) thì chưa có lối vào xưởng.
+const subjects = catalog.window.HS_SACH.filter(s=>s.n==='mo-rong' && fs.existsSync(path.join(src,s.k.replace(/^sotay-/,'')+'.js')));
 const books = {}, b = [], ids = new Set(), questions = new Set();
 const files = ['index.html','studio.js','studio.css','model.js','bridge.js','materials.js'];
 const pages = new Map();

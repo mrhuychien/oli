@@ -1,4 +1,4 @@
-OLI – TỦ SỔ TAY HỌC TẬP TIỂU HỌC, PHẦN DỰNG MỚI (cập nhật 2026-12-16)
+OLI – TỦ SỔ TAY HỌC TẬP TIỂU HỌC, PHẦN DỰNG MỚI (cập nhật 2026-12-19)
 Tên dự án từ 14/12/2026 là Oli (tên cũ: Tủ sách Chip Gấu Kiến, trước nữa: Bơ Khoai). Oli cũng là tên chú mầm cây linh vật.
 
 Gói này gồm Tủ sổ tay (hub) bản mới, 36 app do Claude dựng thêm, một BẢN GỘP chạy trong một trang và bộ phiếu in:
@@ -12,7 +12,7 @@ Gói này gồm Tủ sổ tay (hub) bản mới, 36 app do Claude dựng thêm, 
   - Phieu-du-an-lien-mon.pdf: 16 trang A4 (8 mẫu phiếu + 14 thẻ dự án) in kèm Sổ tay Dự án liên môn
 
 BẢN GỘP (thư mục Ban-gop) – nên dùng bản này làm cửa vào chính
-  - Một trang duy nhất chứa Tủ sổ tay + 34 sổ tay + 2 trò chơi Toán Vui lớp 1–2 + 15 app lớp 3–5 bản gốc (thư mục app/, từ 16/12/2026); liên kết giữa các trang là tương đối nên chỉ cần chia sẻ MỘT liên kết.
+  - Một trang duy nhất chứa Tủ sổ tay + 36 sổ tay + khóa Bảng cửu chương + 2 trò chơi Toán Vui lớp 1–2 + 15 app lớp 3–5 bản gốc (thư mục app/, từ 16/12/2026); liên kết giữa các trang là tương đối nên chỉ cần chia sẻ MỘT liên kết.
   - Trang học mở lớp của bé hoặc lớp 1 nếu chưa chọn lớp. Nút chọn lớp ở góc trái chỉ đổi lớp đang xem.
   - Bản đồ các đảo ở ban-do.html. Trên điện thoại, chọn «Thêm» rồi «Bản đồ».
   - Có hồ sơ riêng cho từng bé (tối đa 8). Bấm hình đại diện ở góc phải trang học, chọn «Xem tiến độ và quản lý hồ sơ» để
@@ -24,6 +24,30 @@ BẢN GỘP (thư mục Ban-gop) – nên dùng bản này làm cửa vào chín
     không tính XP của Oli và chưa nằm trong tệp sao lưu (xem mục «15 APP LỚP 3–5 BẢN GỐC» bên dưới).
   - Mở Ban-gop/index.html trực tiếp trên máy tính cũng chạy (không cần mạng).
   - Các trang rời (mỗi sổ tay một artifact) vẫn giữ nguyên; tiến độ ở trang rời và ở bản gộp là hai nơi lưu khác nhau.
+
+BA KHÓA HỌC THÊM (từ 19/12/2026) – chỉ có trong bản gộp, chưa có bản rời và chưa có artifact riêng
+  - «Sẵn sàng vào lớp 1» (st/vl1.html, khoá sotay-vl1, 40 bài, 7 chủ đề): tiền tiểu học cho bé 5–6 tuổi. Thẻ đầu tiên của trang Lớp 1.
+    Đếm và số đến 10, hình – màu – so sánh, vị trí và thời gian, 29 chữ cái (16 + 13), cầm bút và tô nét, nề nếp lớp 1.
+    Bé chưa biết đọc: câu do máy sinh đều có lời đọc riêng (say), chọn giữa các hình bằng số 1, 2, 3 in ngay trong tranh, lựa chọn toàn số
+    thì xếp từ bé đến lớn; mỗi lượt luyện mở đầu bằng một phần tập tô (bài tô nét thì hai phần). Không dạy trước chương trình lớp 1.
+    Tiếng mẫu của mỗi chữ cái không mở đầu bằng chữ ghép (ch, gh, kh…); các chữ nghe giống nhau (c – k – q, s – x, d – r, i – y) không làm nhiễu cho nhau.
+  - «Bảng cửu chương» (cuu-chuong/index.html, khoá bk.cuu-chuong + ccwork, 30 bài, 9 chặng): trang Lớp 2, 3, 4 và Khám phá.
+    Thứ tự bảng 2, 5, 3, 4, 6, 7, 8, 9; mỗi bảng ba bài (đọc bảng, nhân không theo thứ tự, chia), sau mỗi hai bảng một bài trộn, cuối cùng hai bài tổng.
+    Bé gõ đáp án. Phép sai quay lại một lần ở cuối lượt, không tính thêm điểm. Mức thuộc từng phép: đúng +1 (tối đa 3), sai về 1, đúng nhờ gợi ý giữ nguyên.
+    #bang là bảng theo dõi 80 phép, #yeu luyện phép yếu của các bảng đã mở, #dua là thử thách 60 giây (hai mục sau chỉ +3 XP, không ghi sao).
+    Không vào Vườn trí nhớ. Các ngưỡng (3 sao từ 9/10, 2 sao từ 6/10) là lựa chọn thiết kế, chưa thử với trẻ thật.
+  - «Sổ tay Chính tả» (st/ct.html, khoá sotay-ct, 27 bài, 6 chủ đề): sổ thứ mười của Đảo Mở rộng, dùng từ lớp 2.
+    Kho 559 mục chia 19 nhóm trong shared/gen-mr-ct.js; mỗi mục một chỗ cần chọn, viết {đúng|sai|sai}. Bốn kiểu câu: điền chữ hoặc tiếng,
+    chọn từ viết đúng, tìm từ viết sai, viết hoa tên riêng. Chính tả theo sách hiện hành (kĩ, lí, khoẻ, hoà); «sông Hồng», «hồ Gươm» viết thường từ gọi chung.
+    Sổ này chưa có tình huống trong Xưởng thực hành (build-studio.cjs bỏ qua sổ không có tệp nguồn ở gop/xuong).
+  - Đã kiểm bằng máy: tools/build-times.cjs tự giải lại 90.000 phép; tools/test-courses.cjs tự giải lại 14.400 câu của «Sẵn sàng vào lớp 1» từ chính hình vẽ
+    của từng câu, đối chiếu 12.960 câu chính tả với kho và soát kho theo quy tắc (e – ê – i, vần có âm đệm, hai nhóm dấu của từ láy, vị trí dấu thanh, viết hoa);
+    tools/ct-dict.cjs đối chiếu kho với danh sách từ Viet74K (không nằm trong repo): 390 cách viết đúng có trong danh sách, không cách viết sai nào có trong đó,
+    94 mục là cụm «từ chỉ loại + tên» hoặc câu thì người soạn tự đọc lại. Hai bài kiểm tra mới đã được thử bằng cách cố ý làm hỏng mã 53 chỗ:
+    bắt được 52, chỗ còn lại là đổi một phát biểu soạn tay từ đúng sang sai, việc máy không tự biết được.
+    CHƯA có: giáo viên đọc duyệt, thử với trẻ thật, thử trên điện thoại thật. Phát biểu đúng – sai và thẻ học soạn tay chỉ có người soạn đọc lại.
+  - Danh mục: KHOA trong gop/catalog.js (khóa gắn theo lớp), thêm một mục trong DAO['mo-rong'].so; hai sổ tay được build-courses.cjs ghi thêm vào hs-data.js.
+    Trên bản đồ các đảo, chỉ Sổ tay Chính tả có đảo riêng (ở Đảo Mở rộng); hai khóa kia vào từ trang học.
 
 OLI – NHIỆM VỤ, THÚC ĐẨY, PHẦN THƯỞNG (chỉ có trong bản gộp, vì chỉ ở đó các sổ tay mới dùng chung một nơi lưu)
   - Mỗi bé một bộ số riêng, lưu cùng hồ sơ của bé và đi theo tệp Sao lưu.
@@ -170,7 +194,7 @@ Nội dung – điều cần biết
     và không có hai từ đồng âm (tools/ph-pron.py + tools/test-ph.js: 0 lỗi trên 154.800 đề). Lời tả cách đọc bằng tiếng Việt chỉ là gần đúng;
     tiếng đọc là giọng tiếng Anh có sẵn trên máy, máy nào không có giọng tiếng Anh thì không có đề nghe.
     Kĩ năng sống, Đọc tin thông minh, Nói và trình bày, Dự án liên môn: câu hỏi soạn tay, chưa có giáo viên đọc duyệt.
-  - Chưa làm: tiền tiểu học; đưa tiến độ của 15 app lớp 3–5 bản gốc vào trang Hồ sơ và tệp sao lưu; các sửa đổi sách năm 2026 (nếu có) chưa được rà.
+  - Chưa làm: đưa tiến độ của 15 app lớp 3–5 bản gốc vào trang Hồ sơ và tệp sao lưu; các sửa đổi sách năm 2026 (nếu có) chưa được rà.
   - Các thư mục app trong gói này được dựng lại bằng vỏ sổ tay mới nhất (móc ghi nhật kí cho hồ sơ, hai móc báo cho Oli, sửa xếp cột đáp án có số tiền).
     Các trang rời đã xuất bản đang chạy vỏ cũ hơn một chút; nội dung bài học giống hệt, và các móc ấy vốn không có tác dụng ở trang rời.
 
@@ -178,6 +202,7 @@ Mã nguồn (_nguon)
   shared/   khung dùng chung: sotay.js|css (vỏ sổ tay), sotay-toan.js + gen-toan.js + vis-extra.js (Toán), tv.js (Tiếng Việt),
             sotay-kt.js (môn kiến thức), sotay-en.js (Tiếng Anh), tts.js (giọng đọc),
             sotay-mr.js + gen-mr.js + gen-mr-toan.js + gen-mr-may.js + gen-mr-tien.js + gen-mr-khoa.js (sổ tay mở rộng: khung, hình SVG, bộ sinh đề),
+            gen-mr-vl1.js (bộ sinh cho «Sẵn sàng vào lớp 1»), gen-mr-ct.js (kho và bộ sinh chính tả),
             sotay-ph.js (Phonics)
   hub/      dao-ve.js (bộ vẽ Đảo Lớp: nền đảo SVG, bốn bố cục, đặt ảnh nhân vật và cảnh vật; kèm 14 nhân vật SVG dự phòng),
             nv/*.webp (25 ảnh đã cắt nền), nv/_kt.json (kích thước ảnh), nv/cfg.json (xê dịch từng nhân vật)
@@ -193,4 +218,6 @@ Mã nguồn (_nguon)
             t-oli.js đi trọn các tình huống của Oli qua nhiều ngày bằng cách dời đồng hồ của trang;
             t-rieng.js thử phần quyền riêng tư: không gọi máy chủ ngoài, cổng phụ huynh, chuyển máy, nhận hồ sơ, xoá sạch;
             t-appcu.js thử 15 app lớp 3–5 bản gốc trong Ban-gop/app), chuyen_app_cu.py (đưa 15 app ấy từ gói gốc vào Ban-gop/app)
+            build-times.cjs + test-times.cjs (Bảng cửu chương), build-courses.cjs + test-courses.cjs + ct-dict.cjs (hai sổ tay thêm ngày 19/12/2026);
+            các tệp .cjs chạy thẳng trong kho mã bằng Node, không cần /home/claude/bk
             Đường dẫn trong các tệp đang trỏ /home/claude/bk – sửa lại khi chạy ở máy khác; build-tv.js và build-hub.js cần bản gốc trong zip cũ.

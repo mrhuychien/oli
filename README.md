@@ -1,6 +1,6 @@
 # Oli – tủ sổ tay học tập tiểu học
 
-Bộ web tĩnh cho học sinh lớp 1–5: bản đồ các đảo lớp, 34 sổ tay (990 bài), Toán Vui lớp 1–2, 15 app lớp 3–5 bản gốc (sổ tay Toán, Tiếng Việt, Khoa học, Lịch sử và Địa lí, Tin học 3–4, Toán Vui 3–5, Phòng thi), hồ sơ từng bé và nhiệm vụ hằng ngày.
+Bộ web tĩnh cho học sinh lớp 1–5: bản đồ các đảo lớp, 36 sổ tay (1057 bài, kể cả «Sẵn sàng vào lớp 1» cho bé 5–6 tuổi và Sổ tay Chính tả), khóa Bảng cửu chương, Toán Vui lớp 1–2, 15 app lớp 3–5 bản gốc (sổ tay Toán, Tiếng Việt, Khoa học, Lịch sử và Địa lí, Tin học 3–4, Toán Vui 3–5, Phòng thi), hồ sơ từng bé và nhiệm vụ hằng ngày.
 Không cần máy chủ hay cơ sở dữ liệu; tiến độ học lưu ngay trong trình duyệt.
 
 Bản artifact trên claude.ai: https://claude.ai/artifact/NF4ZJwztNWjvWQ6ehhHGcK (dựng ngày 15/12/2026; ở đó 15 app lớp 3–5 bản gốc vẫn là liên kết ngoài).
@@ -18,9 +18,9 @@ Hai hình dùng dữ liệu mẫu và bộ hình SVG của Oli. Hãy chạy tran
 
 Mở [Vườn trí nhớ](Ban-gop/st/vuon.html) từ trang học, từ kết quả của sổ tay hoặc từ [Hồ sơ](Ban-gop/ho-so.html). Chọn lớp, môn, bài cụ thể hoặc để Oli xen kẽ các môn. Mỗi lượt có tối đa 3, 5 hoặc 7 câu chính. Mỗi câu chưa nhớ quay lại một lần ở cuối lượt.
 
-- 990 bài trong 34 sổ dùng bộ sinh câu hỏi của bài gốc. Tách bộ sinh trong một khung cục bộ để giữ nguyên trạng thái trang chính. Cờ vua, Tư duy lập trình và Xưởng thực hành dùng dữ liệu của 184 bài. Riêng 12 mục môn học trong nhóm ứng dụng cũ lớp 3–5 có 36 bài ôn bổ sung và 108 câu riêng. Vườn không nhập điểm cũ của nhóm này.
+- 1057 bài trong 36 sổ dùng bộ sinh câu hỏi của bài gốc. Tách bộ sinh trong một khung cục bộ để giữ nguyên trạng thái trang chính. Cờ vua, Tư duy lập trình và Xưởng thực hành dùng dữ liệu của 184 bài. Riêng 12 mục môn học trong nhóm ứng dụng cũ lớp 3–5 có 36 bài ôn bổ sung và 108 câu riêng. Vườn không nhập điểm cũ của nhóm này.
 - Mỗi bài có một cây. Nhật ký làm bài gốc giúp xếp lịch theo bài. Trong Vườn, nếu trả lời sai, Oli lưu số khởi tạo và vị trí câu để tạo lại vào hôm sau. Chỉ tính lần trả lời đầu của mỗi bài khi đến lịch và đã sang ngày khác. Các khoảng ôn là 1, 3, 7, 14 và 30 ngày theo giờ máy. Nếu sai, giữ cây và hẹn lại sau 1 ngày. Mốc này là lựa chọn thiết kế. Chỉ số bảy ngày ở Hồ sơ đếm số lần đúng ngay trên số lượt ôn cách ngày đến hạn.
-- Một bài trả lời đúng hoặc sửa đúng nhận 1 giọt và 3 XP, tối đa 5 bài mỗi ngày. Giọt mở 6 bạn và các phong cảnh. Lượt ôn không ghi thêm sao, Elo hay số bài hoàn thành. Nút luyện lại câu sai ở kết quả của 34 sổ tay giữ nguyên điểm gốc.
+- Một bài trả lời đúng hoặc sửa đúng nhận 1 giọt và 3 XP, tối đa 5 bài mỗi ngày. Giọt mở 6 bạn và các phong cảnh. Lượt ôn không ghi thêm sao, Elo hay số bài hoàn thành. Nút luyện lại câu sai ở kết quả của 36 sổ tay giữ nguyên điểm gốc. Bảng cửu chương không vào Vườn vì đã có mục «Luyện phép yếu» riêng.
 - Trạng thái `vuon` nằm theo từng hồ sơ, tham gia sao lưu, nhận và xóa hồ sơ. Khóa bài phải ổn định khi thêm dữ liệu. Giữ nguyên thứ tự câu hỏi cũ trong các bộ thẻ tĩnh để có thể tìm lại câu từng sai.
 
 Chạy `node _nguon/tools/build-garden.cjs` sau khi sửa `_nguon/gop/vuon/`. Lệnh chép cả trang học, hồ sơ và mã sổ tay dùng chung sang bản gộp. Chạy các tệp `_nguon/tools/test-garden*.cjs` bằng Node để kiểm tra lịch, câu hỏi, giới hạn thưởng và cách ly hồ sơ.
@@ -46,6 +46,21 @@ Mỗi môn có 6 tình huống, chia đều cho ba mức gợi ý lớp 1–2, l
 Một bước được tính là tự giải khi đúng ngay lần kiểm tra đầu và chưa dùng gợi ý. Để hoàn thành, bé cần làm đúng cả ba bước. Bé nhận 1 sao nếu tự giải 0–1 bước, 2 sao cho 2 bước và 3 sao cho 3 bước. Xưởng chỉ ghi nhật ký và cộng XP khi đạt kỉ lục mới. Hộp tự đánh giá không tính điểm. Mỗi hồ sơ giữ riêng kỉ lục trong `bk.xuong`, bước đang làm, gợi ý và tự đánh giá trong `xuongwork`. Hai mục đi theo bản sao lưu trên trang Hồ sơ. Các lựa chọn nháp và thao tác trên mô hình chỉ tồn tại trong bước đang xem.
 
 Sửa nội dung trong `_nguon/gop/xuong/`, giữ mã tình huống cố định. Chạy `node _nguon/tools/build-studio.cjs` để kiểm tra cấu trúc, dựng danh mục, gắn lối vào 9 sổ tay và đồng bộ trang học, hồ sơ cùng xưởng vào bản gộp. Chạy `node _nguon/tools/test-studio.cjs` và `node _nguon/tools/test-home.cjs` để kiểm tra tương tác và tiến độ.
+
+## Ba khóa học thêm (19/12/2026)
+
+| Khóa | Lối vào | Nội dung |
+|---|---|---|
+| [Sẵn sàng vào lớp 1](Ban-gop/st/vl1.html) | Thẻ đầu tiên của trang Lớp 1 | 40 bài cho bé 5–6 tuổi: đếm và số đến 10, hình, màu, so sánh, vị trí, thời gian, 29 chữ cái, tô nét, nề nếp lớp 1 |
+| [Bảng cửu chương](Ban-gop/cuu-chuong/index.html) | Trang Lớp 2, 3, 4 và Khám phá | 30 bài theo thứ tự bảng 2, 5, 3, 4, 6, 7, 8, 9: đọc bảng, nhân, chia, trộn bảng; bảng theo dõi 80 phép, luyện phép yếu, thử thách 60 giây |
+| [Sổ tay Chính tả](Ban-gop/st/ct.html) | Khám phá, sổ thứ mười của Đảo Mở rộng | 27 bài: c/k/q, g/gh, ng/ngh, l – n, ch – tr, s – x, r – d – gi, hỏi – ngã, iu – iêu, ưu – ươu, vị trí dấu thanh, cặp từ dễ lẫn, viết hoa |
+
+- **Sẵn sàng vào lớp 1** dành cho bé chưa biết đọc: câu nào do máy sinh cũng có lời đọc riêng, lựa chọn giữa các hình được đánh số 1, 2, 3 ngay trong tranh, mỗi lượt luyện mở đầu bằng một phần tập tô. Khóa chỉ làm quen (đếm đến 10, nhận mặt chữ, tô nét), không dạy trước chương trình lớp 1. Nội dung ở `_nguon/data/vl1.js`, bộ sinh ở `_nguon/shared/gen-mr-vl1.js`.
+- **Bảng cửu chương** cho bé gõ đáp án bằng bàn phím số thay vì chọn. Phép sai quay lại một lần ở cuối lượt và không tính thêm điểm. Đúng nhờ gợi ý vẫn qua câu nhưng không tăng mức thuộc. Sao lưu trong `bk.cuu-chuong`, mức thuộc từng phép và kỉ lục 60 giây trong `ccwork`; cả hai đi theo tệp sao lưu. Nguồn ở `_nguon/gop/cuu-chuong/`.
+- **Sổ tay Chính tả** sinh câu từ kho 559 mục trong `_nguon/shared/gen-mr-ct.js`. Mỗi mục có đúng một chỗ cần chọn, viết `{cách đúng|cách sai}`. Chính tả theo sách giáo khoa hiện hành (kĩ, lí, khoẻ, hoà).
+- Thẻ học, câu hỏi và kho từ đều tự biên soạn, chưa có giáo viên đọc duyệt. Giọng đọc là giọng tiếng Việt có sẵn trên máy; máy không có giọng tiếng Việt thì «Sẵn sàng vào lớp 1» cần người lớn đọc giúp.
+
+Sửa xong chạy `node _nguon/tools/build-times.cjs` (Bảng cửu chương; tự giải lại 90.000 phép) hoặc `node _nguon/tools/build-courses.cjs` (hai sổ tay; ghi thêm vào `hs-data.js`, chép `catalog.js`, `art.js` rồi dựng lại trang học). Kiểm tra bằng `node _nguon/tools/test-times.cjs` và `node _nguon/tools/test-courses.cjs`. Bài kiểm tra thứ hai tự giải lại từng câu sinh ra từ chính hình vẽ của câu đó và soát kho chính tả theo quy tắc. Nếu thêm từ vào kho, chạy thêm `node _nguon/tools/ct-dict.cjs <tệp danh sách từ>` với một danh sách từ tiếng Việt (ví dụ Viet74K): cách viết sai mà có trong danh sách là một từ có nghĩa, phải bỏ.
 
 ## Tư duy lập trình
 
@@ -90,7 +105,7 @@ Vào **Phòng chơi**, chọn môn, bài và trò. Trong mỗi bài cũng có n�
 | Tàu ghép đáp án | Bấm nối chữ, số hoặc cụm từ. Chạm lại để gỡ toa hoặc dùng gợi ý. |
 | Lật thẻ song ngữ | Nhớ vị trí thẻ, ghép từ tiếng Anh với nghĩa tiếng Việt trong các bài Tiếng Anh và Phonics. |
 
-Ba trò đầu dùng câu hỏi của 34 sổ tay. Trong bản gộp, hoàn thành một ván có ít nhất một câu đúng hoặc ghép đủ các cặp được 3 XP và duy trì chuỗi ngày học. Trò chơi không thay đổi số sao, nhật ký hoàn thành bài hay số lượt luyện. Bản rời chơi được và không tính XP. Các ứng dụng gốc ở `Ban-gop/app/` dùng khung riêng.
+Ba trò đầu dùng câu hỏi của 36 sổ tay (bỏ qua phần tập tô của «Sẵn sàng vào lớp 1»). Trong bản gộp, hoàn thành một ván có ít nhất một câu đúng hoặc ghép đủ các cặp được 3 XP và duy trì chuỗi ngày học. Trò chơi không thay đổi số sao, nhật ký hoàn thành bài hay số lượt luyện. Bản rời chơi được và không tính XP. Các ứng dụng gốc ở `Ban-gop/app/` dùng khung riêng.
 
 Để mở thẳng một trò, dùng đường dẫn dạng `st/toan1.html#choi-1-race`. Bốn mã là `race`, `reveal`, `train` và `pairs`. Tệp nguồn là `_nguon/shared/mini.js` và `mini.css`. Khi sửa, đồng bộ sang `Ban-gop/st/` và các sổ tay rời như với `sotay.js`. Chạy `node _nguon/tools/test-mini.cjs` để kiểm tra các lượt chơi theo bài.
 
@@ -118,7 +133,7 @@ python3 -m http.server 8000 --directory Ban-gop
 Chạy `node _nguon/tools/test-home.cjs` từ gốc kho mã. Bài kiểm tra dùng Node.js để đọc danh mục, tạo HTML bài học, mô phỏng luyện tập, đổi bé và kiểm tra tiến độ. Kiểm tra bố cục và thao tác cảm ứng riêng trên trình duyệt.
 
 - `_nguon/gop/` chứa trang học, hình minh họa, giao diện hồ sơ và phần thưởng. Khi sửa, cập nhật cả bản tĩnh cùng tên trong `Ban-gop/`. Trang học và bản đồ dùng chung `catalog.js`.
-- `_nguon/shared/sotay.js` và `sotay.css` dùng chung cho `Ban-gop/st/` và 34 sổ tay rời.
+- `_nguon/shared/sotay.js` và `sotay.css` dùng chung cho `Ban-gop/st/` và 34 sổ tay rời. Hai sổ thêm ngày 19/12/2026 (`vl1`, `ct`) và Bảng cửu chương chỉ có trong bản gộp, chưa có bản rời.
 - `play.css` dùng cho Toán Vui. `classic.css` điều chỉnh các ứng dụng lớp 3–5 ở `app/`. Các tệp ảnh bản đồ và vùng bấm đi cùng nhau.
 - Có thể chạy trực tiếp `Ban-gop/`. Bộ công cụ dựng cũ cần thêm nguồn bên ngoài kho mã, kể cả thư mục ứng dụng gốc. Xem ghi chú cuối trang.
 

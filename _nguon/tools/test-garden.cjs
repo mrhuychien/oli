@@ -6,8 +6,8 @@ const {env,el,click,route}=load(file,storage);
 const {HS,OLI,OliGarden:G}=env;
 const me=HS.dang().id, math='sotay-toan1~1', d=G.today();
 const ids=[...G.skills.keys()];
-assert.equal(G.books.size,49);
-assert.equal(G.skills.size,1210);
+assert.equal(G.books.size,51);
+assert.equal(G.skills.size,1277);
 for (const item of G.skills.values()) {
   assert.match(item.id,/^[a-z0-9-]+~[a-z0-9-]+$/i);
   assert(!item.url.includes('..'));
@@ -64,7 +64,7 @@ assert.equal(weak.days[d].delayed,2);
 const full=G.clean();
 for (const id of ids) G.record(full,id,true,9,2);
 assert.equal(full.drops,5);
-assert.equal(full.days[d].tried,1210);
+assert.equal(full.days[d].tried,1277);
 assert(JSON.stringify(full).length<600000);
 const log=G.clean(), now=Date.now();
 const history=[[now-120000000,'sotay-toan1','1',8,8,3],
@@ -158,6 +158,6 @@ async function play() {
   act('start'); act('exit'); await wait(); assert.match(html(),/Lịch chăm cây/);
   for(const [,src] of read(file).matchAll(/<(?:script src|link rel="stylesheet" href)="([^"]+)"/g))
     assert(read('st/'+src).length);
-  console.log('OK · 1.210 bài, lịch 55 ngày, chuyển hồ sơ, sao lưu, sửa sai, xếp từ, giới hạn thưởng và thử tải lại');
+  console.log('OK · 1.277 bài, lịch 55 ngày, chuyển hồ sơ, sao lưu, sửa sai, xếp từ, giới hạn thưởng và thử tải lại');
 }
 play().catch(e=>{console.error(e);process.exitCode=1});

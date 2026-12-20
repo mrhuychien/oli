@@ -18,6 +18,8 @@
   group('tdm', 'gen-mr', 'gen-mr-may', 'sotay-mr');
   group('khoa', 'gen-mr', 'gen-mr-khoa', 'sotay-mr');
   group('tien', 'gen-mr', 'gen-mr-tien', 'sotay-mr');
+  group('ct', 'gen-mr', 'gen-mr-ct', 'sotay-mr');
+  group('vl1', 'gen-mr', 'gen-mr-vl1', 'sotay-mr');
 
   const books = new Map(), loaded = new Set();
   let frame, state = 0, queue = Promise.resolve();

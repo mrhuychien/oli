@@ -14,14 +14,24 @@ for(const key of ['lop-1','lop-2','lop-3','lop-4','lop-5','mo-rong','phong-choi'
   const urls=key==='phong-choi'?subjectUrls.filter(u=>!u.includes('#choi-')):subjectUrls.slice(1);
   if(key==='phong-choi') assert.equal(hrefs().filter(u=>u.includes('#choi-')).length,4);
   const d=env.DAO[key];
+  // Khóa học hiện theo lớp: Sẵn sàng vào lớp 1 ở lớp 1, Bảng cửu chương ở lớp 2 – 4 và ở Khám phá.
+  const courses=key==='mo-rong' ? env.KHOA.filter(k=>k.id==='cuu-chuong') :
+    env.KHOA.filter(k=>k.lop.includes(Number(key.slice(4))));
   const expected=key==='phong-choi' ? Object.values(env.GAMES) :
-    d.so.concat(key==='mo-rong'?[]:[...env.CHUNG,env.GAMES[d.choi[0]]]);
+    d.so.concat(courses,key==='mo-rong'?[]:[...env.CHUNG,env.GAMES[d.choi[0]]]);
   assert.deepEqual(urls.sort(),Array.from(expected,b=>b.u).concat('co-vua/index.html',key==='mo-rong'?['lap-trinh/index.html','xuong/index.html']:[]).sort(),key);
   assert.match(el('#navigation').innerHTML,/co-vua\/index\.html/);
   assert.doesNotMatch(el('#main').innerHTML,/undefined|NaN|href="https?:/);
   urls.forEach(u=>all.add(u.split('#')[0]));
 }
-assert.equal(all.size,54);
+assert.equal(all.size,57);
+route('#lop-1');
+assert.equal(hrefs().filter(u=>!u.startsWith('st/vuon.html'))[1],'st/vl1.html');
+assert.match(el('#main').innerHTML,/0 \/ 40 bài/);
+route('#lop-3');
+assert.match(el('#main').innerHTML,/0 \/ 30 bài/);
+route('#lop-5');
+assert.doesNotMatch(el('#main').innerHTML,/cuu-chuong|vl1\.html/);
 route('#lop-1');
 assert.equal(hrefs()[0],'st/toan1.html#bai-1');
 click('document',{panel:'grades'});

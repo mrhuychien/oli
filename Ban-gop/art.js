@@ -52,6 +52,9 @@ window.oliIcon = (() => {
     tien:dot(orange,32,35,27)+dot(yellow,32,31,27)+dot(orange,32,31,21)+dot('#ffde5c',32,32,19)+face,
     chess:dot('#99f2dd',32,32,29)+path(navy,'M14 53Q13 45 23 37L29 31L19 35Q15 36 12 32L8 26Q7 24 10 21L23 10V4L32 9Q56 11 51 53Z')+
       path('#486189','M32 13Q51 18 45 46H32Q41 39 38 25Z')+dot(white,21,21,3)+rect('#05897b',9,49,46,11,5)+rect('#27c9a2',9,46,46,9,4)+line(white,'M16 49H27',2),
+    vl1:rect('#087f5b',12,21,40,38,11)+rect('#12b886',12,17,40,38,11)+line('#087f5b','M23 19V11Q23 5 32 5T41 11V19',5)+rect('#fff3bf',20,32,24,15,5)+line('#087f5b','M20 39H44',3)+dot(yellow,32,39,4),
+    cc:rect('#b23f02',8,13,48,46,13)+rect('#f76707',8,8,48,46,13)+line(white,'M22 21L42 41M42 21L22 41',7)+dot('#ffe066',53,12,9)+dot('#fab005',53,12,5),
+    ct:rect('#c2255c',9,11,40,49,7)+rect(white,9,7,40,49,7)+rect('#f783ac',9,7,40,11,7)+line('#f1aec7','M17 27H41M17 36H41M17 45H31',3)+turn(38,rect(yellow,37,10,10,36,2)+path(navy,'M37 46L42 57L47 46Z')+rect(red,37,5,10,8,3)),
     settings:line('#95a8ba','M32 9V55M9 32H55M16 16L48 48M16 48L48 16',11)+dot('#95a8ba',32,32,22)+dot(white,32,32,10),
     bear:dot('#a45d37',13,17,11)+dot('#a45d37',51,17,11)+rect('#d68c55',5,12,54,45,21)+dot(navy,21,32,3.2)+dot(navy,43,32,3.2)+dot('#ffdfb1',32,42,10)+rect('#643720',27,36,10,7,4)+line('#643720','M32 40V45',2),
     more:dot(navy,12,32,5)+dot(navy,32,32,5)+dot(navy,52,32,5),

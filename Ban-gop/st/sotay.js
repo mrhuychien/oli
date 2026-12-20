@@ -93,7 +93,7 @@ function drawQ(){const q=S.qs[S.qi],n=S.qs.length;S.locked=false;S.ink=0;
   if(q.type==='order')paintOrder();if(q.type==='trace')initTrace(q);
   if(P.read||q.auto)sayQ()}
 function sayQ(){const q=S.qs[S.qi];if(!q)return;if(q.en){say(q.en,{lang:'en'});return}if(LANG!=='vi')return;let t=q.say||q.q;
-  if(q.type==='mc'&&q.view.every(o=>o.t.length<26&&!/^[<>=]$/.test(o.t)&&/[a-zà-ỹ0-9]/i.test(o.t)))t+='. '+q.view.map((o,i)=>'ABCD'[i]+': '+o.t).join('. ');
+  if(q.type==='mc'&&!q.quiet&&q.view.every(o=>o.t.length<26&&!/^[<>=]$/.test(o.t)&&/[a-zà-ỹ0-9]/i.test(o.t)))t+='. '+q.view.map((o,i)=>'ABCD'[i]+': '+o.t).join('. ');
   say(t)}
 function finish(ok,ansText){const q=S.qs[S.qi];S.locked=true;S.res.push(ok);if(ok)S.right++;if(!S.retry&&window.OLI&&OLI.cau)OLI.cau(ok);
   const fb=$('#st-fb'),last=S.qi>=S.qs.length-1;

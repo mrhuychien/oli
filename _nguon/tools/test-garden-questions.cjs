@@ -53,8 +53,8 @@ function session(failOnce) {
 }
 
 async function test() {
-  assert.equal(books.length, 34);
-  assert.equal(lessons.length, 990);
+  assert.equal(books.length, 36);
+  assert.equal(lessons.length, 1057);
   const {api, files, check} = session();
   await assert.rejects(api.get('../bad', 1, 0));
   await assert.rejects(api.get('__proto__', 1, 0));
