@@ -4,9 +4,9 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const src = path.join(__dirname,'../gop/co-vua');
 const out = path.resolve(process.argv[2] || path.join(__dirname,'../../Ban-gop'),'co-vua');
 const R = require(src+'/rules.js'), solve = require('./chess-mate.cjs');
-for (const name of ['basics','tactics','master','elite','legends','grand','defense']) require(src+'/'+name+'.js');
-const levels = [OliBasics,OliTactics,OliMaster,OliElite,OliLegends,OliGrand,OliDefense];
-const book = {t:'Cờ vua',k:'co-vua',u:'co-vua/index.html',m:'#00a586',n:'chung',b:[]};
+for (const name of ['basics','tactics','master','elite','legends','grand','defense','openings','combinations','endgames']) require(src+'/'+name+'.js');
+const levels = [OliBasics,OliTactics,OliMaster,OliElite,OliLegends,OliGrand,OliDefense,OliOpenings,OliCombinations,OliEndgames];
+const book = {t:'Cờ vua',k:'co-vua',u:'co-vua/index.html',m:'#00a586',n:'chung',b:[],counts:[]};
 const answers = {}, counters = {};
 // Bài phòng thủ chỉ xét nguy cơ chiếu hết ở lượt đáp ngay sau nước đi.
 // Với mỗi cách đỡ sai, ghi một nước phản đòn thật để trẻ xem trên bàn.
@@ -32,6 +32,7 @@ for (const lesson of levels.flat()) {
   assert.match(lesson.id,/^[a-z0-9-]{1,20}$/);
   assert(!book.b.some(([id])=>id===lesson.id),'Trùng mã '+lesson.id);
   assert(lesson.tasks.length>=2 && lesson.title && lesson.intro);
+  book.counts.push(lesson.tasks.length);
   book.b.push([lesson.id,lesson.title,0]);
   for (const [i,t] of lesson.tasks.entries()) {
     const label = lesson.id+'-'+i;
@@ -60,6 +61,12 @@ for (const lesson of levels.flat()) {
     }
     const lines = t.defend ? answers[label]=defend(p,label) : t.mateIn || t.mate ? answers[label]=solve(p,t.mateIn || 1,t.checksOnly) : t.lines || t.accept.map(m=>[m]);
     assert(lines.length,label);
+    if(t.opening || /^(tc|ph)-/.test(lesson.id)){
+      // Vườn trí nhớ cần ít nhất hai phương án khác với mọi nước đầu đúng.
+      const correct=new Set(lines.map(line=>line[0]));
+      assert(R.legal(p).filter(m=>!correct.has(m)).length>=2,label+' · thiếu lựa chọn');
+      assert.equal(new Set(lines.map(line=>line.join(' '))).size,lines.length,label+' · trùng biến');
+    }
     const replies = new Map();
     for (const line of lines) {
       let pos=p, prefix='';

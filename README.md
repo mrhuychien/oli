@@ -18,7 +18,7 @@ Hai hình dùng dữ liệu mẫu và bộ hình SVG của Oli. Hãy chạy tran
 
 Mở [Vườn trí nhớ](Ban-gop/st/vuon.html) từ trang học, từ kết quả của sổ tay hoặc từ [Hồ sơ](Ban-gop/ho-so.html). Chọn lớp, môn, bài cụ thể hoặc để Oli xen kẽ các môn. Mỗi lượt có tối đa 3, 5 hoặc 7 câu chính. Mỗi câu chưa nhớ quay lại một lần ở cuối lượt.
 
-- 1057 bài trong 36 sổ dùng bộ sinh câu hỏi của bài gốc. Tách bộ sinh trong một khung cục bộ để giữ nguyên trạng thái trang chính. Cờ vua, Tư duy lập trình và Xưởng thực hành dùng dữ liệu của 184 bài. Riêng 12 mục môn học trong nhóm ứng dụng cũ lớp 3–5 có 36 bài ôn bổ sung và 108 câu riêng. Vườn không nhập điểm cũ của nhóm này.
+- 1057 bài trong 36 sổ dùng bộ sinh câu hỏi của bài gốc. Tách bộ sinh trong một khung cục bộ để giữ nguyên trạng thái trang chính. Cờ vua, Tư duy lập trình và Xưởng thực hành dùng dữ liệu của 220 bài. Riêng 12 mục môn học trong nhóm ứng dụng cũ lớp 3–5 có 36 bài ôn bổ sung và 108 câu riêng. Vườn không nhập điểm cũ của nhóm này.
 - Mỗi bài có một cây. Nhật ký làm bài gốc giúp xếp lịch theo bài. Trong Vườn, nếu trả lời sai, Oli lưu số khởi tạo và vị trí câu để tạo lại vào hôm sau. Chỉ tính lần trả lời đầu của mỗi bài khi đến lịch và đã sang ngày khác. Các khoảng ôn là 1, 3, 7, 14 và 30 ngày theo giờ máy. Nếu sai, giữ cây và hẹn lại sau 1 ngày. Mốc này là lựa chọn thiết kế. Chỉ số bảy ngày ở Hồ sơ đếm số lần đúng ngay trên số lượt ôn cách ngày đến hạn.
 - Một bài trả lời đúng hoặc sửa đúng nhận 1 giọt và 3 XP, tối đa 5 bài mỗi ngày. Giọt mở 6 bạn và các phong cảnh. Lượt ôn không ghi thêm sao, Elo hay số bài hoàn thành. Nút luyện lại câu sai ở kết quả của 36 sổ tay giữ nguyên điểm gốc. Bảng cửu chương không vào Vườn vì đã có mục «Luyện phép yếu» riêng.
 - Trạng thái `vuon` nằm theo từng hồ sơ, tham gia sao lưu, nhận và xóa hồ sơ. Khóa bài phải ổn định khi thêm dữ liệu. Giữ nguyên thứ tự câu hỏi cũ trong các bộ thẻ tĩnh để có thể tìm lại câu từng sai.
@@ -70,7 +70,7 @@ Sửa trong `_nguon/gop/lap-trinh/`, chạy `node _nguon/tools/build-code.cjs` v
 
 ## Cờ vua cùng Oli
 
-Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. Cả sáu chặng và chuyên đề Phòng thủ đều mở sẵn. Bé có thể bắt đầu ở bài đầu hoặc chọn đúng kỹ năng muốn luyện.
+Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. Cả sáu chặng và bốn chuyên đề đều mở sẵn. Bé có thể bắt đầu ở bài đầu hoặc chọn đúng kỹ năng muốn luyện.
 
 | Chặng | Bài | Thử thách | Nội dung |
 |---|---:|---:|---|
@@ -81,8 +81,11 @@ Mở **Cờ vua** trên trang học hoặc vào `Ban-gop/co-vua/index.html`. C�
 | Kiện tướng | 12 | 24 | Phân tích các đoạn ván đấu, xem lại và thử biến |
 | Đại kiện tướng | 12 | 24 | Thế cờ nghiên cứu, biến mẫu và chuỗi chiếu bắt buộc |
 | [Phòng thủ](Ban-gop/co-vua/index.html#phong-thu) | 8 | 24 | Tìm đòn chiếu hết, đổi vai cứu vua rồi xử lý thế biến đổi |
+| [Khai cuộc thực chiến](Ban-gop/co-vua/index.html#khai-cuoc) | 12 | 36 | Luyện kế hoạch bằng cả hai màu quân, có thể xem từ đầu ván |
+| [Chuỗi đòn phối hợp](Ban-gop/co-vua/index.html#phoi-hop) | 12 | 36 | Tìm nước trung gian, cắt đường bảo vệ và ghép các đòn chiếu |
+| [Tàn cuộc thực chiến](Ban-gop/co-vua/index.html#tan-cuoc) | 12 | 36 | Đổi quân, đua phong cấp, chặn tốt và tránh hòa bí |
 
-Cả khóa có 82 bài và 190 thử thách. Trong các bài cứu vua, mọi nước hợp lệ chặn được chiếu hết ngay lượt đáp đều được chấp nhận. Khi đi sai, bé có thể xem đối thủ chiếu hết thế nào rồi quay lại thử tiếp. Bài chỉ xét mối đe dọa ở lượt đáp kế tiếp. Với bài nhiều nước, hai nút mũi tên sau khi giải cho phép xem lại từng lượt mà vẫn giữ nguyên kết quả.
+Cả khóa có 118 bài và 298 thử thách. Trong các bài cứu vua, mọi nước hợp lệ chặn được chiếu hết ngay lượt đáp đều được chấp nhận. Khi đi sai, bé có thể xem đối thủ chiếu hết thế nào rồi quay lại thử tiếp. Bài chỉ xét mối đe dọa ở lượt đáp kế tiếp. Với bài nhiều nước, hai nút mũi tên sau khi giải cho phép xem lại từng lượt mà vẫn giữ nguyên kết quả.
 
 
 - Chạm ô ở hai bài đầu. Trong các bài đi quân, chọn quân rồi chọn đích. Có thể kéo bằng chuột hoặc dùng phím mũi tên và Enter. Nút Quân cờ mở hình và cách đi của sáu loại quân. Nhấn Gợi ý một lần để xem hướng dẫn, lần nữa để xem ô cần chọn.
@@ -91,7 +94,16 @@ Cả khóa có 82 bài và 190 thử thách. Trong các bài cứu vua, mọi n�
 - Vào `#dau-tap` để đấu với Oli ở ba mức hoặc chơi hai người chung thiết bị. Máy chạy tại chỗ, giới hạn thời gian suy nghĩ và không có xếp hạng Elo. Chế độ này có đi lại, gợi ý và xoay bàn. [Đấu xếp hạng](Ban-gop/co-vua/index.html#elo) dùng điểm Elo nội bộ trên thiết bị, chưa hiệu chuẩn theo Elo FIDE. Các trường hợp hòa được xử lý gồm hòa bí, thiếu quân thông dụng, lặp thế cờ và số nước không bắt quân hay đi tốt.
 - Liên kết thẳng có dạng `co-vua/index.html#bai-quan-ma`. Mỗi bài có mã cố định để giữ tiến độ khi đổi tên.
 
-Sửa nội dung và giao diện trong `_nguon/gop/co-vua/`. Chạy `node _nguon/tools/build-chess.cjs` để kiểm tra thế cờ, cập nhật bản tĩnh, danh mục `book.js` và lời giải `answers.js`. Chạy lần lượt `node _nguon/tools/test-chess-rules.cjs`, `node _nguon/tools/test-chess-course.cjs`, `node _nguon/tools/test-chess-opponent.cjs`, `node _nguon/tools/test-chess-elo.cjs` và `node _nguon/tools/test-chess-review.cjs` để kiểm tra luật, lộ trình, điểm, sao lưu, đối thủ và xem lại nước đi.
+### Phòng luyện trí nhớ
+
+Mở [Luyện nhớ](Ban-gop/co-vua/index.html#luyen-nho). Mỗi lượt ôn tối đa 3, 5 hoặc 7 thế tùy lựa chọn và số thế có sẵn. Bấm **Ghim thế này** khi học để tự tạo danh sách. **Thế khó** ghi nhận từng câu cần gợi ý hoặc đi sai. Mỗi lần xem nước mẫu trong bài tính là dùng trợ giúp. Ở **Xem rồi đi lại**, bé tự điều khiển từng bước, sau đó chơi lại trên bàn xuất phát. Các lượt trong phòng luyện giữ nguyên XP, sao, Elo và ván xếp hạng.
+
+- [Nhớ vị trí](Ban-gop/co-vua/index.html#nho-vi-tri) dùng các thế đã học nếu đủ quân phù hợp. Bé tự chọn lúc ẩn 1–3 quân, sau đó chạm ô để đặt lại lần lượt.
+- [Mã tìm sao](Ban-gop/co-vua/index.html#ma-tim-sao) có ba mức 2, 3 hoặc 4 bước. Bàn trống chấp nhận mọi đường ngắn nhất.
+- Mỗi hồ sơ lưu `chessmemo` theo mã bài và số thứ tự thế cờ, có trong bản sao lưu. Giữ nguyên mã và thứ tự khi thêm bài. Dữ liệu trước phiên bản này chỉ có kết quả chung theo bài. Không suy ra chính xác thế sai từ số sao.
+- Bài mới được hẹn sau 1 ngày. Mỗi lần tự giải ngay khi đến hẹn sẽ tăng khoảng cách lên 3, 7, 14 rồi 30 ngày. Dùng trợ giúp hoặc đi sai hẹn lại sau 1 ngày. Học lại ngay trong ngày không tăng bậc. Hồ sơ chỉ thống kê lần đầu khi tới hạn trong 7 ngày gần đây. Lịch ôn trên bàn độc lập với câu trắc nghiệm ở Vườn trí nhớ.
+
+Sửa nội dung và giao diện trong `_nguon/gop/co-vua/`. Chạy `node _nguon/tools/build-chess.cjs` để kiểm tra thế cờ, cập nhật bản tĩnh, danh mục `book.js` và lời giải `answers.js`. Chạy lần lượt `node _nguon/tools/test-chess-rules.cjs`, `node _nguon/tools/test-chess-course.cjs`, `node _nguon/tools/test-chess-opponent.cjs`, `node _nguon/tools/test-chess-elo.cjs`, `node _nguon/tools/test-chess-review.cjs` và `node _nguon/tools/test-chess-memory.cjs` để kiểm tra luật, lộ trình, điểm, sao lưu, đối thủ và xem lại nước đi.
 
 
 ## Chơi theo bài học

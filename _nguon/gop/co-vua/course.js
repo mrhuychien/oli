@@ -9,7 +9,10 @@
     {name:'Siêu nâng cao', icon:'K', lessons:OliElite},
     {name:'Kiện tướng', icon:'k', lessons:OliLegends},
     {name:'Đại kiện tướng', icon:'R', lessons:OliGrand},
-    {name:'Phòng thủ', icon:'B', lessons:OliDefense, topic:true}
+    {name:'Phòng thủ', icon:'B', lessons:OliDefense, topic:true},
+    {name:'Khai cuộc thực chiến', icon:'n', lessons:OliOpenings, topic:true},
+    {name:'Chuỗi đòn phối hợp', icon:'b', lessons:OliCombinations, topic:true},
+    {name:'Tàn cuộc thực chiến', icon:'K', lessons:OliEndgames, topic:true}
   ];
   const lessons = levels.flatMap(({lessons},level)=>lessons.map((l,i)=>({...l,level,i})));
   const key = 'bk.co-vua';

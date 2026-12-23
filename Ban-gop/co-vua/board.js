@@ -79,10 +79,10 @@
       grid.addEventListener('pointercancel',drop);
       grid.addEventListener('pointerleave',e=>{if(drag && !drag.active)drag=null});
     }
-    paint({pos,flip,last='',hint='',locked=false,tap=false}) {
+    paint({pos,flip,last='',hint='',locked=false,tap=false,puzzle=false}) {
       if (pos!==this.pos || locked || flip!==this.flip || hint!==this.hint) this.selected='';
-      if (pos!==this.pos) this.moves=R.legal(pos);
-      Object.assign(this,{pos,flip,last,hint,locked,tap});
+      if (pos!==this.pos || puzzle!==this.puzzle) this.moves=puzzle?[]:R.legal(pos);
+      Object.assign(this,{pos,flip,last,hint,locked,tap,puzzle});
       const ranks=flip?'12345678':'87654321', cols=flip?'hgfedcba':files;
       const labels=s=>[...s].map(c=>'<b>'+c+'</b>').join('');
       this.el.querySelector('.ranks').innerHTML=labels(ranks);
@@ -105,7 +105,7 @@
     draw() {
       const {selected,pos,last,hint}=this;
       const targets=this.moves.filter(m=>from(m)===selected).map(to);
-      const check=R.check(pos);
+      const check=!this.puzzle && R.check(pos);
       this.tab();
       for (const c of this.cells) {
         const s=c.dataset.square,p=pos.board[s];

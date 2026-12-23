@@ -31,7 +31,7 @@ const {get} = page.OliSpecial;
 
 function checkChess(id,cards) {
   const lessons = [page.OliBasics,page.OliTactics,page.OliMaster,page.OliElite,page.OliLegends,
-    page.OliGrand,page.OliDefense].flat();
+    page.OliGrand,page.OliDefense,page.OliOpenings,page.OliCombinations,page.OliEndgames].flat();
   const lesson = lessons.find(l => l.id === id);
   assert.equal(lesson.tasks.length,cards.length);
   lesson.tasks.forEach((t,i) => {
@@ -120,7 +120,7 @@ async function main() {
   await assert.rejects(get('xuong','tdt-day-co',1),/Chưa tải/);
   assert.equal((await get('xuong','tdt-day-co',1)).length,3);
   const books = [page.OliChessBook,page.OliCodeBook,page.OliStudioBook];
-  assert.deepEqual(books.map(b => b.b.length),[82,48,54]);
+  assert.deepEqual(books.map(b => b.b.length),[118,48,54]);
   const all = books.flatMap(book => book.b.map(([id]) => [book.k,id]));
   const total = {};
   await Promise.all(all.map(async ([key,id]) => {
@@ -148,7 +148,7 @@ async function main() {
     }
   }));
   assert.equal(new Set(files).size,files.length);
-  assert.equal(files.length,22);
+  assert.equal(files.length,25);
   for (const key of [...books.map(b => b.k),'unknown']) assert.equal((await get(key,'unknown',0)).length,0);
   console.log('Đã kiểm tra',all.length,'bài, 5 hạt giống và lượt lặp lại.',total);
 }

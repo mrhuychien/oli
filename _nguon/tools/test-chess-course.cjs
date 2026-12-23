@@ -7,7 +7,7 @@ const {load,read} = require('./fixture-oli.cjs');
 const memory = new Map();
 function open(storage=memory) {
   const {env} = load('index.html',storage);
-  for (const name of ['rules','basics','tactics','master','elite','legends','grand','defense','answers','course']) {
+  for (const name of ['rules','basics','tactics','master','elite','legends','grand','defense','openings','combinations','endgames','answers','course']) {
     const filename = 'co-vua/'+name+'.js';
     vm.runInContext(read(filename),env,{filename});
   }
@@ -218,4 +218,4 @@ for (let loop=1;loop<=4;loop++) {
   if (loop<4) assert.equal(C.outcome(pos,keys),'');
 }
 assert.match(C.outcome(pos,keys),/5 lần/);
-console.log('OK · 6 cấp và chuyên đề phòng thủ ·',C.lessons.length,'bài ·',tasks,'thử thách ·',variants,'lời giải ·',replies,'nước đáp ·',saves,'cách đỡ ·',counters,'phản đòn · 2 hồ sơ · sao lưu, XP và kết quả ván');
+console.log('OK · 6 cấp và 4 chuyên đề ·',C.lessons.length,'bài ·',tasks,'thử thách ·',variants,'lời giải ·',replies,'nước đáp ·',saves,'cách đỡ ·',counters,'phản đòn · 2 hồ sơ · sao lưu, XP và kết quả ván');

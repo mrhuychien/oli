@@ -21,7 +21,7 @@ function solve(line){
 }
 route('#phong-thu');
 assert.match(el('#app').innerHTML,/Chuyên đề · 8 bài · 24 thử thách/);
-for(const l of C.lessons.filter(l=>C.levels[l.level].topic)){
+for(const l of C.lessons.filter(l=>l.level===6)){
   route('#bai-'+l.id);
   for(const [i,q] of l.tasks.entries()){
     if(i)act('next');
@@ -107,4 +107,4 @@ for(let level=1;level<=C.levels.length;level++){
   assert.equal(env.OLI.trangThai().xp,xp);
   assert.equal(JSON.stringify(env.HS.doc(C.owner,'bk.co-vua',{})),before);
 }
-console.log('OK · 12 ván · 24 thử thách Đại kiện tướng · 8 bài phòng thủ · 7 lượt ôn · không đổi XP và tiến độ');
+console.log('OK · 12 ván · 24 thử thách Đại kiện tướng · 8 bài phòng thủ · 10 lượt ôn · không đổi XP và tiến độ');

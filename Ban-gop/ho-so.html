@@ -7,6 +7,7 @@
 <script>window.OLI_TRANG={hoSo:1}</script>
 <script src="oli.js"></script>
 <script src="oli-ui.js"></script>
+<script src="co-vua/recall.js"></script>
 <title>Hồ sơ học tập · Oli</title>
 <meta name="claude:search" content="Hồ sơ học tập của từng bé trong Oli: tạo và đổi hồ sơ, xem chuỗi ngày học, điểm XP, ngọc, huy hiệu, số sao, số bài đã học, những bài cần luyện thêm và tiến độ từng sổ tay theo lớp. Cuối trang có mục dành cho phụ huynh để chuyển hồ sơ sang máy khác, sao lưu, nhận hồ sơ và xoá dữ liệu, sau một phép tính dành cho người lớn.">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -255,6 +256,12 @@ function ve(){
     '<p>'+n+' ván xếp hạng · '+e.w+' thắng · '+e.d+' hòa · '+e.l+' thua · Cao nhất '+e.peak+'</p>'+
     '<p class="note">Điểm luyện tập nội bộ, chưa hiệu chuẩn theo Elo FIDE.</p>'+
     '<a href="co-vua/#elo" style="color:#00755c;font-weight:800">'+(e.active?'Tiếp tục ván xếp hạng':'Xem bảng Elo và đấu xếp hạng')+' →</a>';
+  if(window.OliRecall){
+    var memo=OliRecall.summary(h.id);
+    $('#chess-rank').innerHTML+='<p><b>Ôn trên bàn cờ</b> · '+memo.due+' thế đến hẹn · '+memo.hard+' thế cần luyện thêm</p>'+
+      '<p class="note">'+(memo.attempts?'7 ngày qua, bé tự giải đúng ngay '+memo.correct+'/'+memo.attempts+' thế khi ôn cách ngày đến hẹn.':'Chưa có lượt ôn thế cờ cách ngày đến hẹn trong 7 ngày qua.')+'</p>'+
+      '<a href="co-vua/index.html#luyen-nho" style="color:#00755c;font-weight:800">Mở phòng luyện trí nhớ →</a>';
+  }
   /* bảy ngày */
   var now=new Date(),cnt=[],mx=1;for(var i=6;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=ngay(d.getTime()),n=T.nk.filter(function(r){return Array.isArray(r)&&ngay(r[0])===k}).length;cnt.push([d,n]);mx=Math.max(mx,n)}
   $('#tuan').innerHTML=cnt.map(function(c,i){return '<div'+(i===6?' class="nay"':'')+'><b>'+(c[1]||'')+'</b><i class="'+(c[1]?'':'k')+'" style="height:'+Math.max(3,Math.round(c[1]/mx*78))+'px"></i><span>'+(i===6?'Nay':THU[c[0].getDay()])+'</span></div>'}).join('');

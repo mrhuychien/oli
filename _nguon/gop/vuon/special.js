@@ -153,10 +153,10 @@
   async function chess(id,seed) {
     // legends.js và grand.js dựng thế cờ bằng bộ luật ngay khi nạp.
     await load('co-vua/rules');
-    await Promise.all(['pieces','basics','tactics','master','elite','legends','grand','defense','answers']
+    await Promise.all(['pieces','basics','tactics','master','elite','legends','grand','defense','openings','combinations','endgames','answers']
       .map(name => load('co-vua/'+name)));
     const lesson = [window.OliBasics,window.OliTactics,window.OliMaster,window.OliElite,window.OliLegends,
-      window.OliGrand,window.OliDefense].flat().find(l => l.id === id);
+      window.OliGrand,window.OliDefense,window.OliOpenings,window.OliCombinations,window.OliEndgames].flat().find(l => l.id === id);
     return lesson ? lesson.tasks.map((t,i) => chessCard(lesson,t,i,seed+i)) : [];
   }
 
