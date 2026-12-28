@@ -120,7 +120,7 @@ async function main() {
   await assert.rejects(get('xuong','tdt-day-co',1),/Chưa tải/);
   assert.equal((await get('xuong','tdt-day-co',1)).length,3);
   const books = [page.OliChessBook,page.OliCodeBook,page.OliStudioBook];
-  assert.deepEqual(books.map(b => b.b.length),[118,48,54]);
+  assert.deepEqual(books.map(b => b.b.length),[129,48,54]);
   const all = books.flatMap(book => book.b.map(([id]) => [book.k,id]));
   const total = {};
   await Promise.all(all.map(async ([key,id]) => {

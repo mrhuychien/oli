@@ -26,10 +26,10 @@ const storage=new Map(), {env,route,act,train,tap,solve,el}=open(storage);
 const {OliCourse:C,OliRecall:M,OliTrainer:T,OliBoard:B,HS,OLI}=env;
 const owner=C.owner, day=M.today(), html=()=>el('#app').innerHTML, controls=()=>el('#controls').innerHTML;
 const all=M.all(), first=all[0].id;
-assert.equal(C.lessons.length,118);
-assert.equal(all.length,298);
-assert.equal(new Set(all.map(i=>i.id)).size,298);
-assert.equal(env.OliChessBook.counts.reduce((a,b)=>a+b,0),298);
+assert.equal(C.lessons.length,129);
+assert.equal(all.length,331);
+assert.equal(new Set(all.map(i=>i.id)).size,331);
+assert.equal(env.OliChessBook.counts.reduce((a,b)=>a+b,0),331);
 assert.match(html(),/#luyen-nho/);
 const old={s:Object.fromEntries(C.lessons.slice(0,82).map(l=>[l.id,3])),last:C.lessons[81].id};
 env.localStorage.setItem('bk.co-vua',JSON.stringify(old));
@@ -127,9 +127,9 @@ for(const {origin,index,id} of all){
   assert.match(controls(),/Đã ôn xong/,id);
   assert.match(controls(),origin.level>=7?/Tự giải 0\/1/:/Tự giải 1\/1/,id);
 }
-assert.equal(demos,108);
+assert.equal(demos,141);
 assert.equal(snapshot(),before);
-assert.equal(Object.keys(M.read(owner).cards).length,298);
+assert.equal(Object.keys(M.read(owner).cards).length,331);
 // Trò nhớ vị trí. Vua có thể bị ẩn, bàn quan sát không được báo chiếu.
 let painting;
 const paint=B.prototype.paint;
@@ -190,9 +190,9 @@ assert.match(profile.el('#chess-rank').innerHTML,/0\/1 thế/);
 const backup=JSON.parse(JSON.stringify(profile.env.HS.xuat(owner)));
 assert(backup.dl.chessmemo);
 const imported=profile.env.HS.nhap(backup).hoSo;
-assert.equal(Object.keys(M.read(imported.id).cards).length,298);
+assert.equal(Object.keys(M.read(imported.id).cards).length,331);
 HS.chon(kid);
 assert(!M.record(owner,first,'miss'));
 assert.equal(M.summary(kid).hard,0);
 assert.equal(HS.doc(kid,M.key,null),null);
-console.log('OK · 298 thế luyện riêng · 108 lượt xem mẫu · lịch 55 ngày · 18 vòng quan sát · 64 ô mã · sao lưu và tách điểm');
+console.log('OK · 331 thế luyện riêng · 141 lượt xem mẫu · lịch 55 ngày · 18 vòng quan sát · 64 ô mã · sao lưu và tách điểm');

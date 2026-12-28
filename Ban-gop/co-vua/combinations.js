@@ -324,5 +324,260 @@ globalThis.OliCombinations = [
         why:'Mã d2 đẩy vua đến a1. Hậu lấy tốt a2 buộc vua bắt lại. Xe a6 khóa cột a, mã canh b1 và b3, còn tốt b2 tự chặn vua.'
       }
     ]
+  },
+  // Bổ sung chủ đề từ đề cương Lichess Practice và Puzzle Themes; các thế và lời giảng do Oli tự tạo.
+  {
+    "id": "ph-ghim-hau",
+    "title": "Ghim vào hậu: nhìn quân phía sau",
+    "intro": "Khác ghim vào vua, quân bị ghim vào hậu vẫn được phép đi. Nhưng phải tính xem hậu có bị mất nếu quân ấy rời đường không.",
+    "tasks": [
+      {
+        "fen": "4q2k/3n4/B7/8/8/8/8/6K1 w - - 0 1",
+        "prompt": "Đưa tượng lên đường chéo b5–e8 để ghim mã d7 vào hậu e8.",
+        "hint": "Từ a6, tượng có thể đến b5.",
+        "why": "Tượng b5 đánh mã d7; nếu mã rời đường chéo, hậu e8 có thể bị bắt. Mã vẫn được phép đi vì hậu không phải vua.",
+        "accept": [
+          "a6b5"
+        ]
+      },
+      {
+        "fen": "1k4q1/5n2/8/8/4B3/8/8/7K w - - 0 1",
+        "prompt": "Đưa tượng đến d5 để ghim mã f7 vào hậu g8.",
+        "hint": "Nhìn đường d5–e6–f7–g8.",
+        "why": "Nếu mã f7 rời đường mà không tạo mối đe dọa mạnh hơn, hậu g8 có thể bị bắt.",
+        "accept": [
+          "e4d5"
+        ]
+      },
+      {
+        "fen": "6K1/3Q4/4N3/8/8/7b/8/k7 b - - 0 1",
+        "prompt": "Cầm Đen, đưa tượng tới g4 để ghim mã e6 vào hậu d7.",
+        "hint": "Đường chéo g4–f5–e6–d7.",
+        "why": "Mã trắng có quyền đi nhưng phải cân nhắc hậu d7 ở phía sau.",
+        "accept": [
+          "h3g4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ph-xuyen-tuyen",
+    "title": "Nhìn xuyên qua quân cản",
+    "intro": "Đừng chỉ đếm quân đứng ngay cạnh ô đổi quân. Quân ở xa có thể tiếp sức ngay khi đường đi mở ra.",
+    "tasks": [
+      {
+        "fen": "k3q3/8/8/4r3/8/8/1B6/4R2K w - - 0 1",
+        "prompt": "Dùng xe bắt xe e5. Nếu hậu đen bắt lại, hãy lấy hậu bằng tượng.",
+        "hint": "Tượng b2 nhìn qua c3 và d4 tới e5.",
+        "why": "Xe đổi trước trên e5; khi hậu đen vào e5, tượng bắt lại. Đây là biến mẫu, không phải lời khẳng định Đen buộc phải bắt bằng hậu. Xe tấn công quân đứng trước; quân giá trị hơn nằm ngay phía sau cùng đường (sức ép xuyên tuyến).",
+        "lines": [
+          [
+            "e1e5",
+            "e8e5",
+            "b2e5"
+          ]
+        ]
+      },
+      {
+        "fen": "4r2k/1b6/8/8/4R3/8/8/K3Q3 b - - 0 1",
+        "prompt": "Dùng xe bắt xe e4. Nếu hậu trắng bắt lại, hãy lấy hậu bằng tượng.",
+        "hint": "Tượng b7 nhìn qua c6 và d5 tới e4.",
+        "why": "Xe đổi trước trên e4; khi hậu trắng vào e4, tượng bắt lại. Đây là biến mẫu, không phải lời khẳng định Trắng buộc phải bắt bằng hậu. Xe tấn công quân đứng trước; quân giá trị hơn nằm ngay phía sau cùng đường (sức ép xuyên tuyến).",
+        "lines": [
+          [
+            "e8e4",
+            "e1e4",
+            "b7e4"
+          ]
+        ]
+      },
+      {
+        "fen": "7k/8/8/8/R4r1q/8/8/K1B5 w - - 0 1",
+        "prompt": "Bắt xe f4 bằng xe. Nếu hậu bắt lại ở f4, hãy bắt hậu bằng tượng.",
+        "hint": "Đường chéo c1–d2–e3–f4.",
+        "why": "Tượng ở xa vẫn bảo vệ điểm đổi quân f4 theo đường chéo. Đối thủ có thể chọn cách đáp khác; bài đang diễn tập một biến. Xe tấn công quân đứng trước; quân giá trị hơn nằm ngay phía sau cùng đường (sức ép xuyên tuyến).",
+        "lines": [
+          [
+            "a4f4",
+            "h4f4",
+            "c1f4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ph-arabian",
+    "title": "Chiếu hết kiểu Arabian",
+    "intro": "Xe và mã phối hợp rất mạnh khi vua đối thủ ở góc: một quân chiếu, quân kia khóa lối thoát và bảo vệ điểm chiếu.",
+    "tasks": [
+      {
+        "fen": "7k/8/5N2/8/8/8/8/K5R1 w - - 0 1",
+        "prompt": "Chiếu hết bằng xe và mã trong một nước.",
+        "hint": "Mã f6 giữ g8 và h7; đưa xe tới hàng cuối.",
+        "why": "Mã f6 khóa h7 và g8, xe khóa các lối còn lại. Đây là mẫu xe–mã góc (Arabian mate).",
+        "mate": true
+      },
+      {
+        "fen": "k5r1/8/8/8/8/5n2/8/7K b - - 0 1",
+        "prompt": "Chiếu hết bằng xe và mã trong một nước.",
+        "hint": "Mã f3 giữ g1 và h2; đưa xe tới hàng cuối.",
+        "why": "Mã f3 khóa h2 và g1, xe khóa các lối còn lại. Đây là mẫu xe–mã góc (Arabian mate).",
+        "mate": true
+      },
+      {
+        "fen": "7k/1R6/5N2/8/8/8/8/K7 w - - 0 1",
+        "prompt": "Đưa xe tới h7 để chiếu hết, nhờ mã bảo vệ.",
+        "hint": "Mã f6 bảo vệ h7.",
+        "why": "Xe h7 chiếu sát vua; mã bảo vệ xe và giữ g8, còn xe kiểm soát g7.",
+        "mate": true
+      }
+    ]
+  },
+  {
+    "id": "ph-anastasia",
+    "title": "Chiếu hết kiểu Anastasia",
+    "intro": "Mã khóa đường từ vua ra giữa bàn; xe chiếu theo cột mép. Quân của đối thủ đôi khi vô tình đóng cửa thoát.",
+    "tasks": [
+      {
+        "fen": "7k/4N1p1/8/8/8/8/K7/R7 w - - 0 1",
+        "prompt": "Tìm chiếu hết trong một nước dọc cột h.",
+        "hint": "Mã e7 canh g8; tốt đen tự chặn g7.",
+        "why": "Xe đặt trên cột h, vua không thể chạy xuống cột ấy. Mã chặn g8, còn tốt của Đen chắn g7. Mẫu Anastasia.",
+        "mate": true
+      },
+      {
+        "fen": "r7/k7/8/8/8/8/4n1P1/7K b - - 0 1",
+        "prompt": "Tìm chiếu hết trong một nước dọc cột h.",
+        "hint": "Mã e2 canh g1; tốt trắng tự chặn g2.",
+        "why": "Xe đặt trên cột h, vua không thể chạy xuống cột ấy. Mã chặn g1, còn tốt của Trắng chắn g2. Mẫu Anastasia.",
+        "mate": true
+      },
+      {
+        "fen": "7k/4N1p1/8/8/8/1R6/K7/8 w - - 0 1",
+        "prompt": "Chiếu hết vua ở góc bằng xe.",
+        "hint": "Đưa xe lên cột h; mã giữ g8.",
+        "why": "Xe chiếu trên cột h và mã giữ cửa ngang g8; tốt đen che mất g7.",
+        "mate": true
+      }
+    ]
+  },
+  {
+    "id": "ph-boden",
+    "title": "Chiếu hết kiểu Boden",
+    "intro": "Hai tượng trên hai màu ô có thể cùng dựng một chiếc lưới. Hãy nhìn cả các ô đang bị quân của đối thủ chặn.",
+    "tasks": [
+      {
+        "fen": "2kr4/3p4/8/8/5B2/8/4B3/7K w - - 0 1",
+        "prompt": "Chiếu hết bằng cặp tượng trong một nước.",
+        "hint": "Tượng f4 giữ c7 và b8. Tượng còn lại phải nhìn chéo b7–c8.",
+        "why": "Tượng a6 chiếu qua b7; tượng f4 khóa c7 và b8. Xe d8 và tốt d7 chắn lối của vua đen. Mẫu Boden.",
+        "mate": true
+      },
+      {
+        "fen": "7k/4b3/8/5b2/8/8/3P4/2KR4 b - - 0 1",
+        "prompt": "Chiếu hết bằng cặp tượng trong một nước.",
+        "hint": "Tượng f5 giữ c2 và b1. Tượng còn lại phải nhìn chéo b2–c1.",
+        "why": "Tượng a3 chiếu qua b2; tượng f5 khóa c2 và b1. Xe d1 và tốt d2 chắn lối của vua trắng. Mẫu Boden.",
+        "mate": true
+      },
+      {
+        "fen": "2kr4/3p4/8/8/5B2/3B4/8/7K w - - 0 1",
+        "prompt": "Dùng tượng chưa khóa b8 để chiếu hết.",
+        "hint": "Tượng d3 có đường chéo tới a6.",
+        "why": "Hai đường chéo đan nhau; một tượng chiếu, tượng kia khóa lối, quân đen tự cản đường.",
+        "mate": true
+      }
+    ]
+  },
+  {
+    "id": "ph-duoi-en",
+    "title": "Chiếu hết kiểu đuôi én",
+    "intro": "Hậu đứng sát vua đối phương, quân mình bảo vệ hậu; những ô chéo phía sau vua bị quân của đối thủ làm tắc.",
+    "tasks": [
+      {
+        "fen": "8/8/2p1p3/3k4/Q7/4K3/8/8 w - - 0 1",
+        "prompt": "Tìm chiếu hết trong một nước bằng hậu được vua bảo vệ.",
+        "hint": "Đưa hậu đến gần vua đen, nơi vua trắng bảo vệ hậu.",
+        "why": "Hậu d4 chiếu và khóa các ô kề. Hai tốt đen chiếm c6 và e6; vua trắng bảo vệ hậu. Mẫu đuôi én (Dovetail).",
+        "mate": true
+      },
+      {
+        "fen": "8/8/4k3/q7/3K4/2P1P3/8/8 b - - 0 1",
+        "prompt": "Tìm chiếu hết trong một nước bằng hậu được vua bảo vệ.",
+        "hint": "Đưa hậu đến gần vua trắng, nơi vua đen bảo vệ hậu.",
+        "why": "Hậu d5 chiếu và khóa các ô kề. Hai tốt trắng chiếm c3 và e3; vua đen bảo vệ hậu. Mẫu đuôi én (Dovetail).",
+        "mate": true
+      },
+      {
+        "fen": "8/8/2p1p3/3k4/8/4K3/1Q6/8 w - - 0 1",
+        "prompt": "Chiếu hết trong một nước bằng hậu tiến chéo tới sát vua đen.",
+        "hint": "Hậu có đường chéo b2–c3–d4.",
+        "why": "Hậu d4 được vua e3 bảo vệ, các ô chạy xa phía sau bị hai tốt đen chiếm.",
+        "mate": true
+      }
+    ]
+  },
+  {
+    "id": "ph-chieu-tra",
+    "title": "Đỡ chiếu bằng chiếu trả",
+    "intro": "Khi bị chiếu, trước hết phải bảo vệ vua. Nếu nước hợp lệ ấy còn chiếu vua đối thủ, đối thủ phải dành lượt tiếp theo để xử lý.",
+    "tasks": [
+      {
+        "fen": "8/8/8/8/8/8/R3r2k/4K3 w - - 0 1",
+        "prompt": "Vua trắng đang bị chiếu. Hãy bắt xe đen bằng xe trắng và đồng thời chiếu lại vua đen.",
+        "hint": "Xe trắng đi ngang từ a2 tới e2.",
+        "why": "Xe a2 bắt xe đang chiếu ở e2. Từ e2, xe trắng chiếu ngang tới h2: vừa đỡ chiếu vừa phản công.",
+        "accept": [
+          "a2e2"
+        ]
+      },
+      {
+        "fen": "4k3/r3R2K/8/8/8/8/8/8 b - - 0 1",
+        "prompt": "Vua đen đang bị chiếu. Hãy bắt xe trắng bằng xe đen và đồng thời chiếu lại vua trắng.",
+        "hint": "Xe đen đi ngang từ a7 tới e7.",
+        "why": "Xe a7 bắt xe đang chiếu ở e7. Từ e7, xe đen chiếu ngang tới h7: vừa đỡ chiếu vừa phản công.",
+        "accept": [
+          "a7e7"
+        ]
+      },
+      {
+        "fen": "8/p7/7k/8/8/2B5/3b4/4K3 w - - 0 1",
+        "prompt": "Thoát chiếu bằng tượng bắt quân đang chiếu, đồng thời chiếu trả.",
+        "hint": "Tượng c3 đi sang d2; nhìn d2–e3–f4–g5–h6.",
+        "why": "Tượng trắng bắt tượng đen d2 đang chiếu vua e1. Từ d2 tượng chiếu vua h6 theo đường chéo.",
+        "accept": [
+          "c3d2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ph-nuoc-yen",
+    "title": "Nước yên lặng trước chiếu hết",
+    "intro": "Không phải đòn nào cũng bắt đầu bằng chiếu. Đôi khi nước không chiếu mới khóa lối thoát để có chiếu hết ở lượt sau.",
+    "tasks": [
+      {
+        "fen": "8/8/3K4/k2B4/8/8/8/3R4 w - - 0 1",
+        "prompt": "Tìm chiếu hết trong đúng hai nước Trắng, bắt đầu bằng nước không chiếu.",
+        "hint": "Thử đưa vua đến c5 để chuẩn bị lưới chiếu.",
+        "why": "Nước Kc5 chưa chiếu nhưng khóa thêm lối thoát. Các nhánh chiếu hết: a5→a6, rồi d1→a1; a5→a4, rồi d1→a1.",
+        "mateIn": 2
+      },
+      {
+        "fen": "5B2/2K5/8/k7/8/6R1/8/8 w - - 0 1",
+        "prompt": "Tìm chiếu hết trong đúng hai nước Trắng, bắt đầu bằng nước không chiếu.",
+        "hint": "Thử đưa vua đến c6 để chuẩn bị lưới chiếu.",
+        "why": "Nước Kc6 chưa chiếu nhưng khóa thêm lối thoát. Các nhánh chiếu hết: a5→a6, rồi g3→a3; a5→a4, rồi g3→a3.",
+        "mateIn": 2
+      },
+      {
+        "fen": "8/7R/8/5B2/1K6/8/k7/8 w - - 0 1",
+        "prompt": "Tìm chiếu hết trong đúng hai nước Trắng, bắt đầu bằng nước không chiếu.",
+        "hint": "Thử đưa vua đến c3 để chuẩn bị lưới chiếu.",
+        "why": "Nước Kc3 chưa chiếu nhưng khóa thêm lối thoát. Các nhánh chiếu hết: a2→a3, rồi h7→a7; a2→a1, rồi h7→a7.",
+        "mateIn": 2
+      }
+    ]
   }
 ];

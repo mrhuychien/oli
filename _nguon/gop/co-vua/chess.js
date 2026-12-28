@@ -87,7 +87,7 @@
       ${T.strip()}
       <div class="section-heading"><h2>Lộ trình của em</h2><span>${count}/${total} bài đã học</span></div>
       <div class="chips" role="group" aria-label="Chọn chặng">${C.levels.map((l,i)=>`<button data-stage="${i}">${l.name}</button>`).join('')}</div>
-      <div class="levels">${levels}</div>`;
+      <div class="levels">${levels}</div><p class="source-note">Chủ đề nâng cao được tham khảo từ <a href="https://lichess.org/practice" target="_blank" rel="noopener noreferrer">Lichess Practice</a> và <a href="https://lichess.org/training/themes" target="_blank" rel="noopener noreferrer">Puzzle Themes</a>. Thế cờ và lời giảng bổ sung do Oli tự soạn.</p>`;
     showStage(featured?index:resume.level);
     if(featured)document.title=featured.name+' · Cờ vua cùng Oli';
   }

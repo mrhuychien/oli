@@ -323,5 +323,120 @@ globalThis.OliEndgames = [
         why:'Vua đen chỉ có thể bắt xe ở c8. Tốt b7 chiếu, hậu khóa d8 và tượng khóa b8. Vua c6 chặn cả ba lối ở hàng 7.'
       }
     ]
+  },
+  // Bổ sung chủ đề từ đề cương Lichess Practice và Puzzle Themes; các thế và lời giảng do Oli tự tạo.
+  {
+    "id": "tc-tuong-sai-mau",
+    "title": "Tượng sai màu và tốt biên",
+    "intro": "Tàn cuộc tượng cộng tốt cột a hoặc h có thể hòa dù hơn quân nếu tượng không khống chế ô phong cấp và vua phòng thủ vào được góc.",
+    "tasks": [
+      {
+        "fen": "1k6/8/P7/2K5/8/8/8/2B5 b - - 0 1",
+        "prompt": "Đen đi: đưa vua về ô phong cấp của tốt biên.",
+        "hint": "Vua đen có thể đi tới a8. Tượng trắng ở c1 không kiểm soát ô a8.",
+        "why": "Vua đen vào a8. Tượng trắng không khống chế ô a8; khi phòng thủ đúng, bên có tượng sai màu và tốt cột a không thể ép vua ra khỏi góc.",
+        "accept": [
+          "b8a8"
+        ]
+      },
+      {
+        "fen": "2b5/8/8/8/2k5/p7/8/1K6 w - - 0 1",
+        "prompt": "Trắng đi: đưa vua về ô phong cấp của tốt biên.",
+        "hint": "Vua trắng có thể đi tới a1. Tượng đen ở c8 không kiểm soát ô a1.",
+        "why": "Vua trắng vào a1. Tượng đen không khống chế ô a1; khi phòng thủ đúng, bên có tượng sai màu và tốt cột a không thể ép vua ra khỏi góc.",
+        "accept": [
+          "b1a1"
+        ]
+      },
+      {
+        "fen": "6k1/8/7P/5K2/8/8/8/5B2 b - - 0 1",
+        "prompt": "Đen đi: đưa vua về góc phong cấp của tốt h.",
+        "hint": "Ô h8 không cùng màu với tượng f1.",
+        "why": "Vua chiếm h8; tượng trắng sai màu không trục xuất được vua nếu Đen giữ đúng cách phòng thủ.",
+        "accept": [
+          "g8h8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tc-hau-chan-tot",
+    "title": "Hậu gặp tốt áp chót",
+    "intro": "Hậu rất mạnh nhưng phải chú ý lượt đi, vua hộ tống và ô phong cấp. Kiểm tra nước bắt ngay trước khi tìm chuỗi chiếu; tốt biên hoặc tốt cột tượng có trường hợp cứu hòa.",
+    "tasks": [
+      {
+        "fen": "5k2/8/8/8/Q7/8/2p5/7K w - - 0 1",
+        "prompt": "Trắng đi: bắt ngay tốt c2 đang cách phong cấp một ô.",
+        "hint": "Đường chéo a4–b3–c2.",
+        "why": "Tốt c2 chưa được vua đen bảo vệ. Bắt tốt trước khi nó tiến; không phải mọi thế hậu chống tốt áp chót đều thắng.",
+        "accept": [
+          "a4c2"
+        ]
+      },
+      {
+        "fen": "7k/2P5/8/q7/8/8/8/5K2 b - - 0 1",
+        "prompt": "Đen đi: bắt ngay tốt c7 đang cách phong cấp một ô.",
+        "hint": "Đường chéo a5–b6–c7.",
+        "why": "Tốt c7 chưa được vua trắng bảo vệ. Bắt tốt trước khi nó tiến; không phải mọi thế hậu chống tốt áp chót đều thắng.",
+        "accept": [
+          "a5c7"
+        ]
+      },
+      {
+        "fen": "6k1/8/8/8/3Q4/8/1p6/7K w - - 0 1",
+        "prompt": "Tốt b2 đang dọa phong cấp. Bắt nó bằng hậu theo đường chéo.",
+        "hint": "d4–c3–b2.",
+        "why": "Tốt b2 không được vua đen bảo vệ. Hậu bắt được tốt, còn hai vua và hậu; tàn cuộc vẫn phải chiếu hết đúng cách.",
+        "accept": [
+          "d4b2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tc-hau-ky-thuat",
+    "title": "Hậu trước tốt được vua hộ tống",
+    "intro": "Khi vua đối thủ bảo vệ tốt chỉ còn một bước phong cấp, không thể bắt vội. Dùng các nước chiếu để tách vua khỏi tốt; cũng phải nhận ra bẫy hòa bí của tốt cột tượng.",
+    "tasks": [
+      {
+        "fen": "8/8/3Q4/8/8/8/4pk2/K7 w - - 0 1",
+        "prompt": "Thực hành biến mẫu: chiếu từ f4, nếu vua đi g1 hãy chiếu từ e3; khi vua đi h2 hãy bắt tốt.",
+        "hint": "Từ f4 hậu chiếu dọc. Từ e3 hậu chiếu chéo và nhắm tốt e2.",
+        "lines": [
+          [
+            "d6f4",
+            "f2g1",
+            "f4e3",
+            "g1h2",
+            "e3e2"
+          ]
+        ],
+        "why": "Hậu tách vua khỏi tốt e2 bằng hai lần chiếu rồi bắt tốt. Bảng tàn cuộc Lichess xác nhận các nước trong biến đều giữ kết quả thắng cho Trắng; đối thủ còn các cách đỡ khác."
+      },
+      {
+        "fen": "k7/4PK2/8/8/8/3q4/8/8 b - - 0 1",
+        "prompt": "Đổi màu: chiếu từ f5, nếu vua đi g8 hãy chiếu từ e6; khi vua đến h7 hãy bắt tốt.",
+        "hint": "Từ e6 hậu nhắm tốt e7 và chiếu chéo vua g8.",
+        "lines": [
+          [
+            "d3f5",
+            "f7g8",
+            "f5e6",
+            "g8h7",
+            "e6e7"
+          ]
+        ],
+        "why": "Cùng một ý tưởng ở phía đối diện: đưa hậu vào vị trí vừa kiểm soát tốt vừa chiếu vua. Chỉ là biến mẫu, không kết luận vua bắt buộc đáp đúng biến."
+      },
+      {
+        "fen": "8/8/8/8/2Q5/8/2p5/k6K w - - 0 1",
+        "prompt": "Bài nhận diện bẫy (không phải tìm nước thắng): hãy thực hiện nước bắt tốt c2 làm ván cờ hòa bí ngay.",
+        "hint": "Sau khi hậu bắt tốt, vua a1 có còn ô hợp lệ không? Vua có bị chiếu không?",
+        "accept": [
+          "c4c2"
+        ],
+        "why": "Qxc2 làm vua a1 không bị chiếu nhưng hết mọi nước hợp lệ. Hòa bí ngay! Tránh suy luận hơn hậu chắc chắn thắng hoặc cứ bắt tốt là tốt nhất."
+      }
+    ]
   }
 ];
